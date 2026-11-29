@@ -38,9 +38,20 @@ html.tr *,html.tr *::before,html.tr *::after{transition:background-color .2s,col
 .dock .pill{pointer-events:auto}
 .dock::before{bottom:0;height:calc(40px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);opacity:0}
 .dock.on::before{opacity:1}
-.fab{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:52px;height:52px;margin-left:-26px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(8,14,20,.34),0 2px 6px rgba(8,14,20,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--eo),opacity .3s ease,box-shadow .2s}
-.fab svg{width:24px;height:24px}
-.fab:active{transform:scale(.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(8,14,20,.32),0 1px 4px rgba(8,14,20,.26)}
+.fab{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:132px;height:52px;margin-left:-66px;padding:0;border:0;border-radius:26px;display:flex;align-items:stretch;overflow:hidden;color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(8,14,20,.34),0 2px 6px rgba(8,14,20,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--eo),opacity .3s ease,box-shadow .2s}
+.fab .fh{flex:1;min-width:0;height:100%;padding:0;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.fab .fh:active{background:rgba(26,18,6,.16)}.fab .fh svg{grid-area:1/1;width:25px;height:25px;transition:opacity .3s var(--eio),transform .3s var(--eo)}
+.fab .fsep{flex:none;width:1px;margin:12px 0;background:rgba(26,18,6,.3)}.fab .ic2{opacity:0;transform:rotate(-45deg) scale(.6)}.fab.x .ic1{opacity:0;transform:rotate(45deg) scale(.6)}.fab.x .ic2{opacity:1;transform:none}
+.fabs{position:fixed;inset:0;z-index:4;background:rgba(5,12,18,.34)}.fabs-enter-active,.fabs-leave-active{transition:opacity .3s var(--eio)}.fabs-enter-from,.fabs-leave-to{opacity:0}
+.fabm{position:absolute;left:calc(50% + 33px);bottom:calc(14px + 52px + 18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:14px;pointer-events:none}
+.fmb{width:54px;height:54px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;background:var(--noise),color-mix(in srgb,var(--bg) 88%,#fff);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 10px 24px var(--sh);opacity:0;transform:translateY(26px) scale(.5);transition:opacity .3s var(--eo),transform .3s var(--eo)}
+.fabm.open{pointer-events:auto}.fabm.open .fmb{opacity:1;transform:none}.fabm.open .fmb:nth-child(2){transition-delay:.05s}.fmb:active{transform:scale(.92)!important}
+html.kbd .fabm,html.kbd .fabs{opacity:0;pointer-events:none}
+.ocrp{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(5,12,18,.5)}
+.ocrc{width:min(88vw,380px);padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}.ocrc .bar{margin:2px 0}.ocrc p{margin:0;min-height:2.8em;font-size:14.5px}.ocrc .btn{align-self:stretch}
+@media (pointer:coarse){.ocrc.g{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--noise),color-mix(in srgb,var(--bg) 92%,#fff)}}
+.ocr-enter-active,.ocr-leave-active{transition:opacity .3s var(--eio)}.ocr-enter-from,.ocr-leave-to{opacity:0}
+.ocrw div+div{margin-top:4px}
 /* кнопка-бургер слева от панели разделов и боковая панель «Меню» */
 .bur,.thb{position:absolute;z-index:6;width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:auto;transition:transform .15s var(--eo),background-color .3s var(--eio)}
 .bur:active,.thb:active{transform:scale(.93)}
@@ -411,10 +422,24 @@ input::placeholder{font-size:16px;font-weight:400;color:var(--mut);opacity:.75}
 .bsh .s-tt th{font-size:12.5px}
 .bsh .s-gap{height:8px}
 .bsh tbody.s-sp td{border:0;padding:0;height:6px;line-height:0;font-size:0;background:#fff}
+/* лист «За сегодня / За месяц»: книжный А4 (794×1123), как бумажная форма */
+.bsh.bsd{width:794px;height:1123px;padding:30px 32px 16px}
+.bsh .d-t{text-align:center;font-weight:700;font-size:18px;line-height:24px;margin:0 0 6px;white-space:nowrap}
+.bsh .d-t u{font:600 17px/1 "Segoe UI",Roboto,Arial,"Liberation Sans",sans-serif;color:#142a72;text-decoration:none;border-bottom:1px solid #222;padding:0 10px;margin:0 2px}
+.bsh .d-tb th{font-weight:700;font-size:12.5px;line-height:14px;height:34px;white-space:normal;padding:0 3px}
+.bsh .d-tb td{font-size:12.5px;height:20px;line-height:18px;padding:0 5px}
+.bsh .d-tb td.d-n{text-align:left}
+.bsh .d-tb td.d-u{font-size:11.5px;color:#333;padding:0}
+.bsh .d-tb td.d-r{text-align:center}
+.bsh .d-tb td.d-b{text-align:left;font-weight:700}
+.bsh .d-tb tr.d-ih td{font-weight:700;background:#e9e9e9;border-top:1.6px solid #111}
+.bsh .d-tb td.s-v{font-size:14px}
+.bsh .d-gap{height:20px}
 /* окно просмотра бланка в приложении */
 .pvh{margin:2px 0 14px;font-size:13px}
 .pvz{margin:0 0 4px;touch-action:pan-x pan-y}.pvz.big{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .pgb{width:1123px;margin:0 0 12px;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 8px 22px var(--sh)}
+.pgb.pd{width:794px;margin-left:auto;margin-right:auto}
 .bkb{margin:0 0 14px}.bkb .btn{font-size:16px;padding:12px 6px;white-space:nowrap}.bkb .btn.pri{flex:1.3}
 @media(max-width:359px){.bkb .btn{font-size:15px;padding:12px 4px}}
 .bkc{padding:14px 14px 4px;margin:4px 0 12px}.bkc label{margin-bottom:12px}.bkc input:not([type=checkbox]){font-size:19px;padding:11px 14px}
@@ -493,6 +518,7 @@ textarea.err{border-color:#d9534f;box-shadow:0 0 0 3px #d9534f44}
 .ddo:focus-visible{outline:2px solid #d8923a;outline-offset:-2px}
 @media print{
  @page{size:A4 landscape;margin:0}
+ @page port{size:A4 portrait;margin:0}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
  body>*:not(#prn){display:none!important}
  body::before,body::after{display:none!important}
@@ -500,6 +526,8 @@ textarea.err{border-color:#d9534f;box-shadow:0 0 0 3px #d9534f44}
  #prn .pgbox{width:297mm;height:210mm;overflow:hidden;break-after:page;page-break-after:always}
  #prn .pgbox:last-child{break-after:auto;page-break-after:auto}
  #prn .bsh{width:297mm;height:210mm;zoom:1}
+ #prn .pgbox.pd{page:port;width:210mm;height:297mm}
+ #prn .bsh.bsd{width:210mm;height:297mm}
  #prn .lpg{width:210mm;height:296mm;break-after:page;page-break-after:always}
  #prn .lpg:last-child{break-after:auto;page-break-after:auto}
  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -509,7 +537,7 @@ textarea.err{border-color:#d9534f;box-shadow:0 0 0 3px #d9534f44}
 /* ===== версия для ПК: широкий экран (от 1000 px). Телефон не затрагивается ===== */
 .dnav,.ox,.keys{display:none}
 @media (min-width:1000px){
- .top,.dock,.fab{display:none!important}
+ .top,.dock,.fab,.fabm,.fabs{display:none!important}
  .dnav{display:flex;align-items:center;justify-content:center;position:absolute;top:0;left:0;right:0;z-index:6;height:60px;padding:0 max(39px,calc((100% - 1240px)/2));background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
  .dnav .bur{left:max(39px,calc((100% - 1240px)/2));top:11px}.dnav .thb{right:max(39px,calc((100% - 1240px)/2));top:11px}
  .dnav .pill{pointer-events:auto}.dnav .pill button{font-size:15px;padding:7px 22px}
@@ -638,6 +666,261 @@ const BRAKS=[{v:'pcs',t:'Заготовки и вес'},{v:'kg',t:'Сразу к
 const loadPrefs=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(PK))}catch(e){}return{input:d&&['one','three','six'].includes(d.input)?d.input:'one',brak:d&&d.brak==='kg'?'kg':'pcs'}};
 const prefs=reactive(loadPrefs());
 const blankO=()=>({customer:'',order:'',tech:'',len:'',wid:'',plan:'',fact:'',bq:'',bw:'',bkg:'',rm:'',pf:''});
+/*OCR-BEGIN*/
+// Распознавание бланка «Техническая спецификация гофролинии» по фото: PaddleOCR (onnxruntime-web) прямо в браузере. Собрано скриптом ocr/port.py
+const OCR=(()=>{
+/* ====== геометрия: поиск текста (DB) ====== */
+// P - карта вероятностей [H*W]; возвращает ориентированные рамки в координатах исходного изображения
+function postDet(P,W,H,sx,sy,o){
+ o=Object.assign({thr:.3,boxThr:.6,unclip:1.5,minPix:12,minSide:4},o||{});
+ const N=W*H,vis=new Uint8Array(N),stack=new Int32Array(N),order=new Int32Array(N),boxes=[];let pos=0;
+ for(let s0=0;s0<N;s0++){
+  if(vis[s0]||!(P[s0]>o.thr))continue;
+  const start=pos;let sp=0;stack[sp++]=s0;vis[s0]=1;order[pos++]=s0;
+  let cnt=0,sumP=0,sxs=0,sys=0,sxx=0,sxy=0,syy=0;
+  while(sp){
+   const i=stack[--sp],x=i%W,y=(i-x)/W;cnt++;sumP+=P[i];sxs+=x;sys+=y;sxx+=x*x;sxy+=x*y;syy+=y*y;
+   for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;
+    for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx;if(xx<0||xx>=W)continue;const j=yy*W+xx;
+     if(!vis[j]&&P[j]>o.thr){vis[j]=1;stack[sp++]=j;order[pos++]=j}}}
+  }
+  if(cnt<o.minPix)continue;
+  const score=sumP/cnt;if(score<o.boxThr)continue;
+  const mx=sxs/cnt,my=sys/cnt,cxx=sxx/cnt-mx*mx,cyy=syy/cnt-my*my,cxy=sxy/cnt-mx*my;
+  const tr=cxx+cyy,dt=Math.sqrt(Math.max(0,(cxx-cyy)*(cxx-cyy)/4+cxy*cxy)),l1=tr/2+dt,l2=Math.max(1e-6,tr/2-dt);
+  let th=l1/l2<2?0:.5*Math.atan2(2*cxy,cxx-cyy);
+  const c=Math.cos(th),s=Math.sin(th);let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
+  for(let k=start;k<pos;k++){const i=order[k],x=i%W,y=(i-x)/W,u=(x-mx)*c+(y-my)*s,v=-(x-mx)*s+(y-my)*c;
+   if(u<u0)u0=u;if(u>u1)u1=u;if(v<v0)v0=v;if(v>v1)v1=v}
+  let lu=u1-u0+1,lv=v1-v0+1;const uc=(u0+u1)/2,vc=(v0+v1)/2,cx=mx+uc*c-vc*s,cy=my+uc*s+vc*c;
+  const d=lu*lv*o.unclip/(2*(lu+lv));lu+=2*d;lv+=2*d;                 // расширение «сжатой» области DB
+  if(Math.min(lu,lv)<o.minSide)continue;
+  // обратно в координаты исходной картинки (масштаб по осям может отличаться)
+  const ax=c*lu*sx,ay=s*lu*sy,bx=-s*lv*sx,by=c*lv*sy;
+  boxes.push({cx:cx*sx,cy:cy*sy,lu:Math.hypot(ax,ay),lv:Math.hypot(bx,by),th:Math.atan2(ay,ax),score});
+ }
+ return boxes}
+function boxBounds(b){const c=Math.cos(b.th),s=Math.sin(b.th),hx=Math.abs(c)*b.lu/2+Math.abs(s)*b.lv/2,hy=Math.abs(s)*b.lu/2+Math.abs(c)*b.lv/2;return{x0:b.cx-hx,x1:b.cx+hx,y0:b.cy-hy,y1:b.cy+hy}}
+function boxCorners(b){const c=Math.cos(b.th),s=Math.sin(b.th),ax=c*b.lu/2,ay=s*b.lu/2,bx=-s*b.lv/2,by=c*b.lv/2;return[[b.cx-ax-bx,b.cy-ay-by],[b.cx+ax-bx,b.cy+ay-by],[b.cx+ax+bx,b.cy+ay+by],[b.cx-ax+bx,b.cy-ay+by]]}
+function cropBox(cv,b){const w=Math.max(4,Math.round(b.lu)),h=Math.max(4,Math.round(b.lv)),c=document.createElement('canvas');c.width=w;c.height=h;
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.translate(w/2,h/2);g.rotate(-b.th);g.translate(-b.cx,-b.cy);g.drawImage(cv,0,0);return c}
+function rotateCanvas(cv,a){a=((a%360)+360)%360;if(!a)return cv;const w=cv.width,h=cv.height,r=document.createElement('canvas'),sw=a===90||a===270;
+ r.width=sw?h:w;r.height=sw?w:h;const g=r.getContext('2d');g.translate(r.width/2,r.height/2);g.rotate(a*Math.PI/180);g.drawImage(cv,-w/2,-h/2);return r}
+
+/* ====== распознавание строки (CTC) ====== */
+function buildChars(dict,C){const a=['',...dict,' '];if(a.length===C)return a;const b=['',...dict];if(b.length===C)return b;return null}
+function ctcDecode(data,T,C,chars){
+ let last=0,text='',sc=0,n=0,prob=null;
+ for(let t=0;t<T;t++){
+  const o=t*C;let bi=0,bv=-Infinity;for(let c=0;c<C;c++){const v=data[o+c];if(v>bv){bv=v;bi=c}}
+  if(prob===null){let sum=0;for(let c=0;c<C;c++)sum+=data[o+c];prob=Math.abs(sum-1)<.02&&bv<=1.0001}   // выход уже вероятности или «сырые» значения
+  if(bi!==0&&bi!==last){text+=chars[bi]||'';if(prob)sc+=bv;else{let z=0;for(let c=0;c<C;c++)z+=Math.exp(data[o+c]-bv);sc+=1/z}n++}
+  last=bi}
+ return{text,score:n?sc/n:0}}
+function recInput(c,H){const W=Math.min(1600,Math.max(8,Math.ceil(H*c.width/c.height))),t=document.createElement('canvas');t.width=W;t.height=H;
+ const g=t.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(c,0,0,W,H);
+ const d=g.getImageData(0,0,W,H).data,N=W*H,f=new Float32Array(3*N);
+ for(let i=0;i<N;i++){f[i]=d[i*4+2]/127.5-1;f[N+i]=d[i*4+1]/127.5-1;f[2*N+i]=d[i*4]/127.5-1}   // BGR, (x/255-0.5)/0.5
+ return{f,W}}
+
+/* ====== разбор бланка по шаблону ====== */
+const LAT={a:'а',b:'в',c:'с',e:'е',h:'н',k:'к',m:'м',o:'о',p:'р',t:'т',x:'х',y:'у'};
+const norm=s=>[...String(s).toLowerCase().replace(/ё/g,'е')].map(ch=>LAT[ch]||ch).join('').replace(/[^а-я0-9]/g,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+ for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+function fz(text,label){const a=norm(text),b=norm(label);if(!a||!b)return 0;if(a.includes(b))return 1;if(a.length<=b.length)return sim(a,b);
+ let best=0;for(let i=0;i+b.length<=a.length;i++)best=Math.max(best,sim(a.slice(i,i+b.length),b));return best}
+const num=x=>{const m=String(x).replace(/\s/g,'').match(/\d+(?:[.,]\d+)?/);return m?parseFloat(m[0].replace(',','.')):NaN};
+const fixDate=s=>s.replace(/,/g,'.');
+const L2C={A:'А',B:'В',C:'С',E:'Е',H:'Н',K:'К',M:'М',O:'О',P:'Р',T:'Т',X:'Х',Y:'У'};
+const toCyr=s=>String(s).replace(/[ABCEHKMOPTXY]/g,c=>L2C[c]);   // заглавные латинские двойники → кириллица, длина строки не меняется
+const fixMaker=s=>toCyr(s.trim()).replace(/([А-ЯЁ])3/g,'$1З').replace(/3([А-ЯЁ])/g,'З$1');   // AK3 → АКЗ
+function parseSpec(lines){
+ const L=lines.map(l=>{const b=l.x0!==undefined?l:Object.assign({},l,boxBounds(l));return{t:String(l.text??l.t??''),s:l.score??l.s??0,cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,h:b.y1-b.y0}});
+ const R={fields:{},layers:[],checks:[],profile:''};
+ const put=(k,v,l)=>{if(v!==''&&v!=null&&!R.fields[k])R.fields[k]={v,s:l?l.s:0,src:l?l.t:''}};
+ const same=(a,b)=>Math.abs(a.cy-b.cy)<=0.6*Math.min(a.h,b.h)+2;
+const firstNum=(boxes,re)=>{for(const o of boxes){const m=o.t.match(re);if(m)return m[0].replace(/\s/g,'')}return''};
+ const rowRight=l=>L.filter(o=>o!==l&&same(l,o)&&o.x0>=l.x0+(l.x1-l.x0)*.5&&o.cx>l.cx).sort((a,b)=>a.cx-b.cx);
+ const findLabel=(label,not)=>{let best=null,bs=.72;for(const l of L){if(not&&not.test(norm(l.t)))continue;const s=fz(l.t,label);if(s>bs){bs=s;best=l}}return best};
+ let m;
+ for(const l of L){
+  const C=toCyr(l.t);
+  if(!R.fields.order&&(m=C.match(/ЗАЯ?В[^\d]{0,4}(\d{3,6})/i)))put('order',m[1],l);
+  if(!R.fields.tk&&(m=C.match(/(?:^|[\s;:,.])ТК\s*[:№#]?\s*(\d{1,6}[A-Za-zА-Яа-я]?)(?!\d)/)))put('tk',m[1],l);
+  if(!R.fields.shift&&(m=C.match(/СМЕН\S*\s*[:;]?\s*(\d{1,2}[.,]\d{1,2}[.,]\d{2,4})/i)))put('shift',fixDate(m[1]),l);
+  if(!R.fields.date&&(m=C.match(/ДАТА\s*[:;]\s*(\d{1,2}[.,]\d{1,2}[.,]\d{2,4})/i)))put('date',fixDate(m[1]),l);
+ }
+ // заказчик
+ for(const l of L){if(R.fields.customer)break;const mm=l.t.match(/З[АA]К[АA]З[ЧЧ4][ИI]К\s*[:;.]?\s*(.*)$/i);if(!mm)continue;
+  let v=mm[1].trim();if(!v){const r=rowRight(l)[0];if(r)v=r.t.trim()}if(v)put('customer',v,l)}
+ // размер заготовки и количество
+ const sizeRe=/(\d{3,4})\s*[*xхX×·]?\s*(\d{2,4})/;
+ const ls=findLabel('Размеры заготовки, мм');
+ if(ls){const txt=rowRight(ls).map(o=>o.t).join(' ');const mm=txt.match(/(\d{3,4})\s*[*xхX×·]\s*(\d{2,4})/)||txt.match(sizeRe);if(mm)put('size',mm[1]+'×'+mm[2],ls)}
+ if(!R.fields.size){for(const l of L){const mm=l.t.match(/(\d{3,4})\s*[*xхX×]\s*(\d{2,4})/);if(mm){put('size',mm[1]+'×'+mm[2],l);break}}}
+ const lq=findLabel('Кол-во заготовок, шт',/форм|заготовокпо/);
+ const la=findLabel('Площадь заготовки, м2',/общ/),lt=findLabel('Общ площадь заготовок, м2');
+ const area=la?num(firstNum(rowRight(la),/\d+(?:[.,]\d+)?/)):NaN,totA=lt?num(firstNum(rowRight(lt),/\d+(?:[.,]\d+)?/)):NaN;
+ // план: в строке бывают призрачные числа от оборотной стороны листа. Берём число из колонки «Лоток»,
+ // а если по общей площади сходятся только некоторые числа — выбираем из них.
+ const lk=findLabel('Лоток');
+ // справа от таблицы «Продукция» стоит таблица «Материал» (её подписи: Плотность, Цвет слоя, Производитель…): её числа в строку плана/массы не берём
+ const matX=Math.min(Infinity,...L.filter(l=>['Плотность','Цвет слоя','Производитель','Профиль гофра'].some(t=>fz(l.t,t)>=.8)).map(l=>l.x0));
+ if(lq){
+  const cand=rowRight(lq).filter(o=>o.cx<matX&&/^\d[\d ]*$/.test(o.t.trim())&&o.t.replace(/\s/g,'').length>=2);
+  const val=o=>Number(o.t.replace(/\s/g,'')),good=cand.filter(o=>area>0&&totA>0&&Math.abs(val(o)*area-totA)/totA<.02);
+  const pool=[...(good.length?good:cand)].sort((a,b)=>(lk?Math.abs(a.cx-lk.cx)-Math.abs(b.cx-lk.cx):0)||b.s-a.s||a.cx-b.cx);
+  if(pool.length)put('plan',pool[0].t.replace(/\s/g,''),pool[0])}
+ // масса одной заготовки, кг (колонка «Лоток»)
+ const lms=findLabel('Масса заготовки, кг',/общ/);
+ if(lms){const cd=rowRight(lms).filter(o=>o.cx<matX&&/^\d+(?:[.,]\d+)?$/.test(o.t.trim())).sort((a,b)=>(lk?Math.abs(a.cx-lk.cx)-Math.abs(b.cx-lk.cx):0)||b.s-a.s||a.cx-b.cx);
+  if(cd.length)put('mass',cd[0].t.trim().replace(',','.'),cd[0])}
+ // таблица материалов: столбцы = слои (заголовки «Лицо / Гофра / Клеевой»)
+ const KINDS=['лицо','гофра','клеевой'];
+ const heads=L.filter(l=>KINDS.some(k=>sim(norm(l.t),k)>=.75));
+ let cols=[];
+ for(const h of heads){const grp=heads.filter(o=>same(h,o)).sort((a,b)=>a.cx-b.cx);if(grp.length>cols.length)cols=grp}
+ const ROWS=[['mark','Марка'],['dens','Плотность, г/м2'],['color','Цвет слоя'],['maker','Производитель'],['prof','Профиль гофра'],['fmt','Формат, мм']];
+ if(cols.length>=3){
+  const hy=cols.reduce((a,c)=>a+c.cy,0)/cols.length,gap=cols.length>1?(cols[cols.length-1].cx-cols[0].cx)/(cols.length-1):80;
+  const KN={лицо:'Лицо',гофра:'Гофра',клеевой:'Клеевой'};
+  const layer=cols.map(c=>({kind:KN[KINDS.map(k=>[k,sim(norm(c.t),k)]).sort((a,b)=>b[1]-a[1])[0][0]],mark:'',dens:'',color:'',maker:'',prof:'',fmt:''}));
+  for(const [k,lab] of ROWS){
+   const lb=L.filter(l=>l.cy>hy&&l.x1<cols[0].cx+gap*.3).map(l=>({l,s:fz(l.t,lab)})).filter(z=>z.s>=.72).sort((a,b)=>b.s-a.s)[0];if(!lb)continue;
+   for(const o of L){if(o===lb.l||!same(lb.l,o)||o.cx<=lb.l.cx)continue;
+    let bi=-1,bd=1e9;cols.forEach((c,i)=>{const d=Math.abs(c.cx-o.cx);if(d<bd){bd=d;bi=i}});
+    if(bd<gap*.7){layer[bi][k]=(layer[bi][k]?layer[bi][k]+' ':'')+o.t.trim()}}}
+  R.layers=layer.filter(x=>x.mark||x.dens);R.layers.forEach(x=>{x.mark=toCyr(x.mark);x.maker=fixMaker(x.maker)});
+  const letters=[];R.layers.forEach(x=>{for(const ch of x.prof.toUpperCase().replace(/В/g,'B').replace(/Е/g,'E').replace(/С/g,'C'))if(/[BCE]/.test(ch)&&!letters.includes(ch))letters.push(ch)});
+  R.profile=letters.join('');
+  if(R.profile)put('prof',R.profile+(R.profile==='BE'?' (C)':''),null);
+ }
+ // проверки
+ const sz=R.fields.size?R.fields.size.v.split('×').map(Number):null,pl=R.fields.plan?Number(R.fields.plan.v):NaN;
+ if(sz&&area>0){const calc=sz[0]*sz[1]/1e6,ok=Math.abs(calc-area)/area<.02;R.checks.push({ok,t:'Размер '+sz[0]+'×'+sz[1]+' = '+calc.toFixed(3).replace('.',',')+' м²; в бланке '+String(area).replace('.',',')+' м²'+(ok?' — сходится':' — не сходится')})}
+ if(area>0&&pl>0&&totA>0){const calc=area*pl,ok=Math.abs(calc-totA)/totA<.02;R.checks.push({ok,t:'План × площадь = '+Math.round(calc)+' м²; в бланке '+Math.round(totA)+' м²'+(ok?' — сходится':' — не сходится'+(Math.abs(totA/area-Math.round(totA/area))<.02*totA/area?' (по площади выходит ≈'+Math.round(totA/area)+' шт)':''))})}
+ if(!R.checks.length)R.checks.push({ok:null,t:'Проверка по площади невозможна: площадь или размер не распознаны'});
+ return R}
+
+/* ====== загрузка движка и моделей (один раз, дальше из кэша) ====== */
+const ORT_VER='1.20.1',ORT_BASES=['https://cdn.jsdelivr.net/npm/onnxruntime-web@'+ORT_VER+'/dist/','https://unpkg.com/onnxruntime-web@'+ORT_VER+'/dist/'];
+const HF='https://huggingface.co/monkt/paddleocr-onnx/resolve/main/';
+const URL_DET=HF+'detection/v3/det.onnx',URL_REC=HF+'languages/eslav/rec.onnx',URL_DICT=HF+'languages/eslav/dict.txt';
+const WORK_MAX=2400,DET_SIZE=1600,CACHE='ocr-models-v1';
+const tick=()=>new Promise(r=>setTimeout(r,0));
+const fmtMB=n=>(n/1048576).toFixed(1).replace('.',',')+' МБ';
+class Stop extends Error{}
+let ortP=null,CHARS=null,DICT=null,recH=48;const SESS={};
+function loadOrt(){
+ if(typeof ort!=='undefined'&&ort.InferenceSession)return Promise.resolve(ort);
+ if(ortP)return ortP;
+ ortP=(async()=>{let last;for(const base of ORT_BASES){
+   try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+'ort.min.js';s.onload=ok;s.onerror=()=>no(new Error('не загрузилось '+s.src));document.head.appendChild(s)});
+    ort.env.wasm.wasmPaths=base;ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||2):1;ort.env.wasm.proxy=false;ort.env.logLevel='error';return ort}
+   catch(e){last=e}}
+  ortP=null;throw new Error('Не удалось загрузить движок распознавания. Проверьте интернет')})();
+ return ortP}
+async function fetchBuf(url,label,onP,sig){
+ try{const hit=await caches.match(url);if(hit)return await hit.arrayBuffer()}catch(e){}
+ const res=await fetch(url);if(!res.ok)throw new Error('Не загрузилась модель '+label+' ('+res.status+')');
+ const total=+res.headers.get('content-length')||0;let buf;
+ if(res.body&&res.body.getReader){const rd=res.body.getReader(),parts=[];let got=0;
+  for(;;){if(sig&&sig.stop){try{rd.cancel()}catch(e){}throw new Stop('Отменено')}
+   const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onP&&onP('Загрузка модели «'+label+'»: '+fmtMB(got)+(total?' из '+fmtMB(total):''),total?got/total:0)}
+  buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}buf=buf.buffer}
+ else buf=await res.arrayBuffer();
+ try{const c=await caches.open(CACHE);await c.put(url,new Response(buf.slice(0)))}catch(e){}
+ return buf}
+async function getSession(url,label,onP,sig){
+ if(SESS[url])return SESS[url];
+ const buf=await fetchBuf(url,label,(m,p)=>onP&&onP(m,.02+.2*p),sig);
+ onP&&onP('Подготовка модели «'+label+'»…',.22);await tick();
+ return SESS[url]=await ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:['wasm'],graphOptimizationLevel:'all'})}
+async function getDict(onP,sig){
+ if(DICT)return DICT;
+ const b=await fetchBuf(URL_DICT,'словарь',onP,sig),a=new TextDecoder('utf-8').decode(b).split('\n').map(l=>l.replace(/\r$/,''));if(a.length&&a[a.length-1]==='')a.pop();return DICT=a}
+
+/* ====== конвейер: фото → строки → поля ====== */
+async function runDet(det,cv,maxSide){
+ const W0=cv.width,H0=cv.height,sc=Math.min(1,maxSide/Math.max(W0,H0));
+ const W=Math.max(32,Math.round(W0*sc/32)*32),H=Math.max(32,Math.round(H0*sc/32)*32);
+ const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(cv,0,0,W,H);
+ const d=g.getImageData(0,0,W,H).data,N=W*H,f=new Float32Array(3*N),M=[.485,.456,.406],S=[.229,.224,.225];
+ for(let i=0;i<N;i++){f[i]=(d[i*4+2]/255-M[0])/S[0];f[N+i]=(d[i*4+1]/255-M[1])/S[1];f[2*N+i]=(d[i*4]/255-M[2])/S[2]}
+ await tick();
+ const out=await det.run({[det.inputNames[0]]:new ort.Tensor('float32',f,[1,3,H,W])});
+ const P=out[det.outputNames[0]].data;if(P.length<N)throw new Error('Неожиданный выход детектора');
+ return postDet(P,W,H,W0/W,H0/H)}
+async function recOne(rec,crop){
+ for(let attempt=0;attempt<2;attempt++){
+  const{f,W}=recInput(crop,recH);
+  try{const out=await rec.run({[rec.inputNames[0]]:new ort.Tensor('float32',f,[1,3,recH,W])});const o=out[rec.outputNames[0]],d=o.dims;
+   let T,C;if(d.length===3){if(d[0]!==1&&d[1]===1){T=d[0];C=d[2]}else{T=d[1];C=d[2]}}else throw new Error('Неожиданная форма выхода распознавателя');
+   if(!CHARS){CHARS=buildChars(DICT,C);if(!CHARS)throw new Error('Словарь не подходит к модели')}
+   return ctcDecode(o.data,T,C,CHARS)}
+  catch(e){const m=/Expected:\s*(\d+)/.exec(String(e.message||e));if(attempt===0&&m&&+m[1]!==recH&&+m[1]<200){recH=+m[1];continue}throw e}}}
+function readingOrder(items){
+ const a=[...items].sort((p,q)=>p.cy-q.cy),rows=[];
+ for(const it of a){const r=rows[rows.length-1];if(r&&Math.abs(it.cy-r.cy)<=.5*Math.max(it.h,r.h)){r.items.push(it);r.cy=(r.cy*(r.items.length-1)+it.cy)/r.items.length;r.h=Math.max(r.h,it.h)}else rows.push({cy:it.cy,h:it.h,items:[it]})}
+ return rows.flatMap(r=>r.items.sort((p,q)=>p.cx-q.cx))}
+async function autoAngle(det,rec,base,chk){
+ const stat=async a=>{const cv=rotateCanvas(base,a),bx=await runDet(det,cv,960);let h=0,all=0;for(const b of bx){const w=b.lu*b.lv;all+=w;if(Math.abs(Math.sin(b.th))<.7071===(b.lu>=b.lv))h+=w}
+  return{a,cv,bx,fr:all?h/all:0}};
+ const A=await stat(0);chk();const B=A.fr>=.9?null:await stat(90);chk();const best=!B||A.fr>=B.fr?A:B;
+ const cands=[best.a,(best.a+180)%360],sc=[];
+ for(const a of cands){const flip=a!==best.a,cv=flip?rotateCanvas(base,a):best.cv,bx=flip?best.bx.map(b=>({...b,cx:best.cv.width-b.cx,cy:best.cv.height-b.cy})):best.bx;
+  const top=[...bx].sort((p,q)=>q.lu-p.lu).slice(0,8);let sum=0,n=0;
+  for(const b of top){chk();const r=await recOne(rec,cropBox(cv,b));sum+=r.score*Math.max(1,r.text.length);n+=Math.max(1,r.text.length)}
+  sc.push(n?sum/n:0)}
+ return sc[0]>=sc[1]?cands[0]:cands[1]}
+async function decode(f){
+ let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){try{bmp=await createImageBitmap(f)}catch(e2){return null}}
+ const k=Math.min(1,WORK_MAX/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);try{bmp.close()}catch(e){}return c}
+// base - холст с фото; o.onP(сообщение, доля 0..1); o.sig={stop:true} прерывает
+async function run(base,o){
+ o=o||{};const sig=o.sig||{},P=(m,p)=>o.onP&&o.onP(m,p),chk=()=>{if(sig.stop)throw new Stop('Отменено')};
+ P('Загрузка движка…',.01);await loadOrt();chk();
+ const det=await getSession(URL_DET,'поиск текста',P,sig);chk();const rec=await getSession(URL_REC,'распознавание',P,sig);chk();await getDict(P,sig);chk();
+ recH=48;P('Определяю поворот…',.3);await tick();
+ const ang=await autoAngle(det,rec,base,chk),cv=rotateCanvas(base,ang);
+ P('Ищу текст…',.4);await tick();const boxes=await runDet(det,cv,DET_SIZE);chk();
+ if(!boxes.length)throw new Error('Текст на фото не найден');
+ const lines=[];
+ for(let i=0;i<boxes.length;i++){chk();const r=await recOne(rec,cropBox(cv,boxes[i]));
+  if(r.text.trim()){const b=boxes[i],bb=boxBounds(b);lines.push(Object.assign({},b,bb,{text:r.text,score:r.score,cx:(bb.x0+bb.x1)/2,cy:(bb.y0+bb.y1)/2,h:bb.y1-bb.y0}))}
+  if(i%3===0){P('Читаю строки: '+(i+1)+' из '+boxes.length,.45+.55*(i+1)/boxes.length);await tick()}}
+ const ordered=readingOrder(lines);
+ return{angle:ang,lines:ordered,parsed:parseSpec(ordered)}}
+return{run,decode,parseSpec,fz,sim,norm,Stop,postDet,ctcDecode,buildChars,boxBounds,readingOrder,URLS:{det:URL_DET,rec:URL_REC,dict:URL_DICT},CACHE}
+
+})();
+// результат разбора → заказ приложения + предупреждения для проверки
+function ocrOrder(p,known){
+ const f=k=>p.fields[k]?S(p.fields[k].v):'',sc=k=>p.fields[k]?p.fields[k].s:0,o=blankO(),warn=[];
+ let cu=f('customer').trim();
+ if(cu){const n=nk(cu);let best='',bs=0;for(const c of known||[]){const s=OCR.sim(nk(c),n);if(s>bs){bs=s;best=c}}if(bs>=.84)cu=best}   // «ТПК Мастерпак» → как уже записано в списке заказчиков
+ o.customer=cu;o.order=f('order');o.tech=f('tk');
+ const z=f('size').split('×');o.len=z[0]||'';o.wid=z[1]||'';o.plan=f('plan');
+ const m=parseFloat(f('mass'));if(m>0&&m<100)o.bw=String(Math.round(m*1000));   // «Масса заготовки, кг» → вес заготовки, г
+ // профиль гофры (B / E) берётся из строки «Профиль гофра»; два гофрослоя (в бланке заполнены все 5 колонок) — это ТВЕ, «C»
+ o.pf=p.layers.filter(l=>S(l.mark).trim()&&S(l.dens).trim()).length>=5?'C':({E:'E',B:'B',BE:'C',EB:'C',C:'C'})[S(p.profile).replace(/[^BCE]/g,'')]||'';
+ // сырьё: одна строка на слой; если марка, плотность, цвет и производитель у всех слоёв одинаковые — пишем одной строкой (разные форматы через «/»)
+ const sig=l=>[l.mark,l.dens,l.color,l.maker].map(x=>S(x).trim().toUpperCase().replace(/\s+/g,' ')).join('|');
+ let LY=p.layers.filter(l=>S(l.mark).trim()||S(l.dens).trim());
+ if(LY.length>1&&LY.every(l=>sig(l)===sig(LY[0])))LY=[Object.assign({},LY[0],{fmt:[...new Set(LY.map(l=>S(l.fmt).trim()).filter(Boolean))].join('/')})];
+ o.rm=LY.map(l=>[l.mark,l.dens,l.color,l.maker,l.fmt].map(x=>S(x).trim()).filter(Boolean).join(' ')).filter(Boolean).join('\n').toUpperCase();
+ const NM={customer:'заказчик',order:'номер заказа',len:'размер',wid:'размер',plan:'план',pf:'профиль гофры'},miss=[...new Set(Object.keys(NM).filter(k=>!S(o[k]).trim()).map(k=>NM[k]))];
+ if(miss.length)warn.push('Не распознано: '+miss.join(', '));
+ for(const c of p.checks||[])if(c.ok===false)warn.push('Проверьте числа: '+c.t.replace(/ — не сходится.*$/,' не сходится с бланком'));
+ const weak=[['order','номер заказа'],['tk','техкарта'],['plan','план'],['size','размер']].filter(([k])=>p.fields[k]&&sc(k)>0&&sc(k)<.8).map(x=>x[1]);
+ if(weak.length)warn.push('Неуверенно прочитано: '+weak.join(', '));
+ if(!o.rm)warn.push('Сырьё не распознано');
+ return{o,warn}}
+
+/*OCR-END*/
 
 const D10=/^\d{4}-\d{2}-\d{2}$/,S=v=>v==null?'':String(v);
 const PF=v=>{v=S(v).trim().toUpperCase();v=({'В':'B','Е':'E','С':'C'})[v]||v;return v==='B'||v==='E'||v==='C'?v:''};   // профиль: B -> ТВ, E -> ТЕ, C -> ТВЕ
@@ -998,7 +1281,7 @@ const GAP=.6;      // белый разрыв между заказами в с�
 function paginate(items,cap){cap=cap||CAP;const pages=[];let cur=[],used=0;
  for(const it of items){const base=it.rawRows+it.gzRows;if(cur.length&&used+base+GAP>cap){pages.push(cur);cur=[];used=0}used+=base+(cur.length?GAP:0);cur.push(it)}
  pages.push(cur);return pages}
-// итого за смену (на последнем листе): брак в штуках, брак заготовок и рулонные отходы в кг, общий брак (= «Брак за смену» в приложении)
+// итого за смену (на последнем листе): два показателя в кг - «Брак и отходы» (= «Брак» в приложении: брак заказов + отходы смены) и «Рулонные отходы» (в брак не входят)
 function blankTotals(orders,waste,roll){let kg=0;
  for(const o of orders)kg+=brk(o);
  const f=v=>v>0?String(r2(v)).replace('.',','):'',k=r2(kg),w=r2(num(waste));
@@ -1028,29 +1311,49 @@ function sheetHTML(m,items,idx,N,tot){
   h+='</tbody>'}
  h+='</table>';
  if(last){const t=tot||{};
-  h+='<div class="s-gap"></div><table class="s-tt"><colgroup><col><col style="width:170px"><col style="width:170px"><col style="width:170px"></colgroup>'+
-   '<tbody class="s-blk"><tr><td class="s-tl" rowspan="2">Итого за смену:</td><th>Брак заготовок, кг</th><th>Отходы заготовок, кг</th><th>Рулонные отходы, кг</th></tr>'+
-   '<tr><td class="s-v">'+v(t.kg)+'</td><td class="s-v">'+v(t.all)+'</td><td class="s-v">'+v(t.roll)+'</td></tr></tbody></table>'}
+  h+='<div class="s-gap"></div><table class="s-tt"><colgroup><col><col style="width:200px"><col style="width:200px"></colgroup>'+
+   '<tbody class="s-blk"><tr><td class="s-tl" rowspan="2">Итого за смену:</td><th>Брак и отходы, кг</th><th>Рулонные отходы, кг</th></tr>'+
+   '<tr><td class="s-v">'+v(t.all)+'</td><td class="s-v">'+v(t.roll)+'</td></tr></tbody></table>'}
  return h+'</div>'}
+// Лист «За сегодня / За месяц» (книжный А4, как бумажная форма участка). Заполняются только дата и строка «Гофроагрегат» (день и месяц), остальное остаётся пустым для записи от руки.
+// vals: {m2,ord,sh,brak} - строками, null - строка пустая
+const SUM_ROWS=[['Гофроагрегат','М²'],['Викинг','М²'],['АПВЛ/Гофроагрегат','М²'],['АПВЛ/ Викинг','М²'],['ФСА','шт.'],['Решеточник','комплекты'],['Картонажники /кол-во людей','шт.'],['Паллетообмотчик','паллеты'],['Макулатурный пресс','кг']];
+const SUM_IDLE=[['Простой Решеточник'],['Простой Гофроагрегат:','РМЦ','Склад','Заказы'],['Простой Викинг:','РМЦ','Заказы'],['Простой АПВЛ:','РМЦ','Заказы'],['Простой ФСА']];   // первый элемент - заголовок, остальные - строки под ним; без вложенных - строка сама
+const isPort=h=>S(h).indexOf('<div class="bsh bsd"')===0;
+function sumTable(ttl,vals){const v=escH,F=x=>{const n=num(x);return n>0?fmt(r2(n)):''},E='<td></td><td></td><td></td><td></td>';
+ let h=ttl+'<table class="d-tb"><colgroup><col style="width:218px"><col style="width:86px"><col style="width:124px"><col style="width:96px"><col style="width:84px"><col></colgroup>'+
+  '<thead><tr><th>Участок</th><th>Ед.изм.</th><th>Количество (про-во)</th><th>Кол-во заказов</th><th>Кол-во смен</th><th>Брак в кг</th></tr></thead><tbody>';
+ SUM_ROWS.forEach(([n,u],i)=>{h+='<tr><td class="d-n">'+v(n)+'</td><td>'+v(u)+'</td>'+(i===0&&vals?['m2','ord','sh','brak'].map(k=>'<td class="s-v">'+v(F(vals[k]))+'</td>').join(''):E)+'</tr>'});
+ h+='<tr class="d-ih"><td colspan="6">Простой:</td></tr>';
+ SUM_IDLE.forEach(([n,...sub])=>{
+  if(!sub.length)h+='<tr><td class="d-b">'+v(n)+'</td><td class="d-u">(ч:мин)</td>'+E+'</tr>';
+  else{h+='<tr><td class="d-b" colspan="6">'+v(n)+'</td></tr>';sub.forEach(s=>{h+='<tr><td class="d-r">'+v(s)+'</td><td class="d-u">(ч:мин)</td>'+E+'</tr>'})}});
+ return h+'</tbody></table>'}
+function sumSheetHTML(date,day,month){
+ const d=/^\d{4}-\d{2}-\d{2}$/.test(S(date))?S(date):'',mn=d?MI[+d.slice(5,7)-1].toUpperCase():'',y=d?d.slice(0,4):'',v=escH;
+ return '<div class="bsh bsd">'+
+  sumTable('<div class="d-t">За сегодня, «<u>'+v(d?String(+d.slice(8)):'  ')+'</u>» <u>'+v(mn||'        ')+'</u> <u>'+v(y||'    ')+'</u> г.</div>',day)+
+  '<div class="d-gap"></div>'+
+  sumTable('<div class="d-t">За <u>'+v(mn||'        ')+'</u> <u>'+v(y||'    ')+'</u> г.</div>',month)+'</div>'}
 // PDF без библиотек: лист -> SVG foreignObject -> canvas -> JPEG -> PDF, написанный вручную (по странице на лист)
 const SHEETCSS=()=>{const out=[];for(const sh of document.styleSheets){let r;try{r=sh.cssRules}catch(e){continue}for(const x of r){if(x.selectorText&&/^\.bsh/.test(x.selectorText))out.push(x.cssText)}}return out.join('\n')};
 function sheetToCanvas(html,scale){return new Promise((res,rej)=>{
  const box=document.createElement('div');box.innerHTML=html;const c=box.firstElementChild;if(!c){rej(new Error('empty'));return}
  c.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
- const xml=new XMLSerializer().serializeToString(c),css=SHEETCSS().replace(/</g,'&lt;');
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+SHEET_W*scale+'" height="'+SHEET_H*scale+'" viewBox="0 0 '+SHEET_W+' '+SHEET_H+'"><foreignObject x="0" y="0" width="'+SHEET_W+'" height="'+SHEET_H+'"><style>'+css+'</style>'+xml+'</foreignObject></svg>';
- const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=SHEET_W*scale;cv.height=SHEET_H*scale;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);res(cv)};
+ const xml=new XMLSerializer().serializeToString(c),css=SHEETCSS().replace(/</g,'&lt;'),SW=isPort(html)?SHEET_H:SHEET_W,SH=isPort(html)?SHEET_W:SHEET_H;   // книжный лист - те же А4, повёрнутые
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+SW*scale+'" height="'+SH*scale+'" viewBox="0 0 '+SW+' '+SH+'"><foreignObject x="0" y="0" width="'+SW+'" height="'+SH+'"><style>'+css+'</style>'+xml+'</foreignObject></svg>';
+ const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=SW*scale;cv.height=SH*scale;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);res(cv)};
  img.onerror=()=>rej(new Error('render'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 const canvasJpeg=cv=>new Promise((res,rej)=>cv.toBlob(b=>b?b.arrayBuffer().then(a=>res({bytes:new Uint8Array(a),w:cv.width,h:cv.height})):rej(new Error('jpeg')),'image/jpeg',.93));
 function buildPdf(imgs){
  const enc=new TextEncoder(),parts=[],off=[];let len=0;
  const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
  const obj=(n,body)=>{off[n]=len;put(n+' 0 obj\n');put(body);put('\nendobj\n')};
- const n=imgs.length,PW=841.89,PH=595.28;
+ const n=imgs.length,A=841.89,B=595.28;   // страница по картинке: широкая - альбомная А4, высокая - книжная
  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
  obj(2,'<</Type/Pages/Kids['+imgs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']/Count '+n+'>>');
- imgs.forEach((im,i)=>{const p=3+i*3,c=p+1,x=p+2;
+ imgs.forEach((im,i)=>{const p=3+i*3,c=p+1,x=p+2,PW=im.w<im.h?B:A,PH=im.w<im.h?A:B;
   obj(p,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 '+x+' 0 R>>>>/Contents '+c+' 0 R>>');
   const cs='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';obj(c,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');
   off[x]=len;put(x+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+im.w+'/Height '+im.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+im.bytes.length+'>>\nstream\n');put(im.bytes);put('\nendstream\nendobj\n')});
@@ -1066,7 +1369,7 @@ setup(){
  const fold=reactive({sett:false,cust:false,bk:false}),toggleFold=k=>{fold[k]=!fold[k]};
  const tab=ref('rep'),pg=ref('rep'),swn=ref('sw'),dragging=ref(false),scrollEl=ref(null),sheetEl=ref(null),fileEl=ref(null),topHidden=ref(false),menu=ref(false),drwEl=ref(null);
  const sheet=ref(''),open=ref(false),oc=ref(0),calcOpen=ref(false),syncInp=ref('');
- const W=reactive({bk0:'',mode:'new',layout:'one',more:false,q:[],qi:0,step:0,id:null,err:'',o:{},auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:false}),dateF=reactive({isNew:false,v:'',err:false}),D=reactive({orig:null,date:'',m2:'',ord:'',sh:'',brak:'',err:''});
+ const W=reactive({bk0:'',mode:'new',layout:'one',more:false,ph:null,q:[],qi:0,step:0,id:null,err:'',o:{},auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:false}),dateF=reactive({isNew:false,v:'',err:false}),D=reactive({orig:null,date:'',m2:'',ord:'',sh:'',brak:'',err:''});
  const mMonth=ref(null),mSel=ref(null),dp=ref(null),instOff=ref(false),pend=ref(null);
  const impText=ref(''),impDt=ref(null),impErr=ref(''),impEl=ref(null);
 
@@ -1137,7 +1440,7 @@ setup(){
    else setZoom('big')}
   else pvTap=n};
  const blankPagesH=computed(()=>{const r=cur.value;if(!r)return[];const m={date:r.date,line:blank.line,no:blank.no},it=blankItems(r.orders),pgs=paginate(it),tot=blankTotals(r.orders,r.waste,r.rw);return pgs.map((p,i)=>sheetHTML(m,p,i,pgs.length,tot))});
- const blankInfo=computed(()=>{const r=cur.value;if(!r)return'';const n=blankItems(r.orders).length,p=blankPagesH.value.length;return n+' зак. · '+p+(p===1?' лист':p<5?' листа':' листов')});
+ const blankInfo=computed(()=>{const r=cur.value;if(!r)return'';const n=blankItems(r.orders).length,p=blankAllH.value.length;return n+' зак. · '+p+(p===1?' лист':p<5?' листа':' листов')});
  // рулонные отходы, кг: то же значение, что вводится при завершении отчёта; тут его можно поправить
  const wasteIn=computed({get:()=>cur.value?S(cur.value.waste):'',set:v=>{const r=cur.value;if(!r)return;v=S(v).replace(/[^\d.,]/g,'');if(S(r.waste)!==v){r.waste=v;r.u=now()}}});
  const rwIn=computed({get:()=>cur.value?S(cur.value.rw):'',set:v=>{const r=cur.value;if(!r)return;v=S(v).replace(/[^\d.,]/g,'');if(S(r.rw)!==v){r.rw=v;r.u=now()}}});   // рулонные отходы, кг: отдельный показатель, ни с чем не суммируется
@@ -1145,10 +1448,10 @@ setup(){
  function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
  const blankName=()=>'smenny-otchet-'+(cur.value?cur.value.date:today())+'.pdf';
  const blankSubj=()=>{const r=cur.value;return 'Сменный отчёт за '+(r?dm(r.date):'')+(blank.line?' (линия №'+blank.line+')':'')};
- async function blankPdf(){const jp=[];for(const h of blankPagesH.value)jp.push(await canvasJpeg(await sheetToCanvas(h,2.5)));return buildPdf(jp)}
- function printBlank(){const hs=blankPagesH.value;if(!hs.length)return;
+ async function blankPdf(){const jp=[];for(const h of blankAllH.value)jp.push(await canvasJpeg(await sheetToCanvas(h,2.5)));return buildPdf(jp)}
+ function printBlank(){const hs=blankAllH.value;if(!hs.length)return;
   const old=document.getElementById('prn');if(old)old.remove();
-  const p=document.createElement('div');p.id='prn';p.innerHTML=hs.map(h=>'<div class="pgbox">'+h+'</div>').join('');document.body.appendChild(p);
+  const p=document.createElement('div');p.id='prn';p.innerHTML=hs.map(h=>'<div class="pgbox'+(isPort(h)?' pd':'')+'">'+h+'</div>').join('');document.body.appendChild(p);
   const clean=()=>{window.removeEventListener('afterprint',clean);setTimeout(()=>{const q=document.getElementById('prn');if(q)q.remove()},400)};
   window.addEventListener('afterprint',clean);setTimeout(()=>{const q=document.getElementById('prn');if(q)q.remove()},600000);
   setTimeout(()=>{try{window.print()}catch(e){clean();say('Печать недоступна: сохраните PDF')}},80)}
@@ -1185,6 +1488,11 @@ setup(){
  const selOrders=computed(()=>{const d=selDay.value;return d?db.reports.filter(r=>!r.del&&r.date===d.date).sort((a,b)=>(a.u||0)-(b.u||0)).flatMap(r=>r.orders):[]});
  const cum=up=>mdays.value.filter(x=>x.date<=up).reduce((s,x)=>({m2:s.m2+num(x.m2),ord:s.ord+num(x.ord),sh:s.sh+num(x.sh),brak:s.brak+num(x.brak)}),{m2:0,ord:0,sh:0,brak:0});
  const mTot=computed(()=>cum('9999'));
+ // лист «За сегодня / За месяц» бланка: день открытого отчёта и месяц с первого числа по этот день включительно (месяц отчёта, а не выбранный на вкладке «Месяц»)
+ const blankSumH=computed(()=>{const r=cur.value;if(!r)return'';const d=/^\d{4}-\d{2}-\d{2}$/.test(S(r.date))?r.date:'';
+  const day=d?days.value.find(x=>x.date===d):null,ms=d?days.value.filter(x=>x.date.slice(0,7)===d.slice(0,7)&&x.date<=d):[];
+  return sumSheetHTML(d,day?{m2:day.m2,ord:day.ord,sh:day.sh,brak:day.brak}:null,ms.length?ms.reduce((s,x)=>({m2:s.m2+num(x.m2),ord:s.ord+num(x.ord),sh:s.sh+num(x.sh),brak:s.brak+num(x.brak)}),{m2:0,ord:0,sh:0,brak:0}):null)});
+ const blankAllH=computed(()=>blankPagesH.value.length?blankPagesH.value.concat([blankSumH.value]):[]);   // листы смены + лист «За сегодня / За месяц»: их показывает предпросмотр, печать, PDF и почта
  const mgW=t=>{const L=v=>fmt(v).length;return Math.max(L(t.m2),L(t.brak),4)};
  const mgN=computed(()=>mgW(mTot.value));
  const dTot=computed(()=>{const d=selDay.value;return d?{m2:num(d.m2),ord:num(d.ord),sh:num(d.sh),brak:num(d.brak)}:null});
@@ -1265,7 +1573,7 @@ setup(){
  const lastOrd=computed(()=>{const r=cur.value;return r&&r.orders.length?r.orders[r.orders.length-1]:null});
  const unfLeft=computed(()=>lastOrd.value?r2(Math.max(0,num(lastOrd.value.plan)-num(lastOrd.value.fact))):0);
  const isOpen=isUnf;
- const WA=reactive({v:'',q:false,done:null,err:false});
+ const WA=reactive({v:'',rw:'',q:false,done:null,err:false});   // err: false | 'v' (отходы) | 'rw' (рулонные отходы)
  const curWaste=computed(()=>cur.value?num(cur.value.waste):0);
  const ordBrak=computed(()=>cur.value?r2(cur.value.orders.reduce((s,o)=>s+brk(o),0)):0);
  const wasteSum=computed(()=>r2(ordBrak.value+num(WA.v)));
@@ -1279,16 +1587,16 @@ setup(){
   sayBig('Отчёт за '+dayTxt(r.date)+' сохранён в месячном отчёте',rows,notes.join('\n'),cur.value&&cur.value.id===r.id?repText.value:'')}
  function finishReport(){const r=cur.value;if(!r||!r.orders.length)return;if(r.orders.some(o=>S(o.fact).trim()===''))show('nofact');else finishNow()}
  function finishNow(){const r=cur.value;if(!r||!r.orders.length)return;const l=r.orders[r.orders.length-1];
-  Object.assign(WA,{v:S(r.waste),q:false,done:null,err:false});
+  Object.assign(WA,{v:S(r.waste),rw:S(r.rw),q:false,done:null,err:false});
   if(num(l.fact)<num(l.plan)){if(l.op==='1'||l.op==='2'){WA.done=false;show('waste');return}WA.q=true;show('unf');return}   // already marked by the swipe (or answered earlier): do not ask again
   show('waste')}
  function finAns(done){WA.done=done;show('waste')}
  function wasteOk(){const r=cur.value;if(!r||!r.orders.length){close();return}
-  let v=S(WA.v).replace(/\s+/g,'');if(v&&!/^\d+([.,]\d+)?$/.test(v)){WA.err=true;return}
-  if(num(v)===0)v='';
+  const nz=x=>{x=S(x).replace(/\s+/g,'');return x&&!/^\d+([.,]\d+)?$/.test(x)?null:num(x)===0?'':x};
+  const v=nz(WA.v),rv=nz(WA.rw);if(v===null){WA.err='v';return}if(rv===null){WA.err='rw';return}
   const l=r.orders[r.orders.length-1];
   if(WA.done===false){if(l.op!=='2')l.op='1'}else if(l.op)l.op='';
-  r.waste=v;r.u=now();close();doFinish(r)}
+  r.waste=v;r.rw=rv;r.u=now();close();doFinish(r)}
  // unfinished last order of an earlier report becomes the first order of a new report: plan = plan - fact
  function carryIn(r){const out=[];if(r.orders.length)return out;
   const src=[];db.reports.filter(x=>!x.del&&x.id!==r.id).forEach(x=>x.orders.forEach((o,i)=>{if(o.op==='1'&&isUnf(o))src.push({x,o,i})}));
@@ -1316,7 +1624,7 @@ setup(){
  const EOUT='cubic-bezier(.22,1,.36,1)';
  const show=k=>{const el=sheetEl.value,was=open.value&&el?el.offsetHeight:0;sheet.value=k;oc.value++;open.value=true;
   if(was)nextTick(()=>{const now=el.offsetHeight;if(el.animate&&now&&Math.abs(now-was)>2&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))el.animate([{height:was+'px',overflow:'hidden'},{height:now+'px',overflow:'hidden'}],{duration:300,easing:EOUT})})};
- const close=()=>{if(open.value&&sheet.value==='lbl')lbSave();const a=document.activeElement;if(a&&a.blur)a.blur();open.value=false;calcOpen.value=false};
+ const close=()=>{if(open.value&&sheet.value==='lbl')lbSave();if(open.value&&sheet.value==='order'&&W.ph&&!photoKeep&&photoQ.value.length){say('Остальные фото пропущены: '+photoQ.value.length);photoQ.value=[]}const a=document.activeElement;if(a&&a.blur)a.blur();open.value=false;calcOpen.value=false};
  const sw=sheetSwipe(()=>sheetEl.value,()=>open.value,close,v=>{dragging.value=v});
  const cdrag=ref(false),calcEl=ref(null),cw=sheetSwipe(()=>calcEl.value,()=>calcOpen.value,()=>{calcOpen.value=false},v=>{cdrag.value=v},{center:true,skip:'.kp'});
  const onDay=d=>{if(d.slice(0,7)!==monthKey.value){mMonth.value=d.slice(0,7);mSel.value=d;return}if(selDay.value&&selDay.value.date===d)show('dayord');else mSel.value=d};
@@ -1426,9 +1734,39 @@ setup(){
  const sugs=computed(()=>{const q=(W.o.customer||'').trim().toLowerCase(),l=customers.value;
   const r=q?l.filter(c=>{const s=c.toLowerCase();return s!==q&&s.indexOf(q)>-1}).sort((a,b)=>(a.toLowerCase().indexOf(q)===0?0:1)-(b.toLowerCase().indexOf(q)===0?0:1)||a.localeCompare(b,'ru')):[...l].reverse();return r.slice(0,6)});
  function openOrder(id){const r=cur.value,ex=id&&r.orders.find(x=>x.id===id);
-  Object.assign(W,{mode:ex?'edit':'new',layout:ex?'one':prefs.input,more:!!ex,q:[],qi:0,step:0,id:id||null,err:'',auto:{size:null,bw:null,list:[],top:[]},bwTry:false,o:ex?Object.assign({bq:'',bw:'',bkg:'',rm:'',pf:''},ex):blankO()});
+  Object.assign(W,{mode:ex?'edit':'new',layout:ex?'one':prefs.input,more:!!ex,ph:null,q:[],qi:0,step:0,id:id||null,err:'',auto:{size:null,bw:null,list:[],top:[]},bwTry:false,o:ex?Object.assign({bq:'',bw:'',bkg:'',rm:'',pf:''},ex):blankO()});
   W.bk0=bkInit(W.o);
   if(!ex&&W.layout==='one')fillSize();show('order')}
+ // ---- «+» раскрывается в камеру, галерею и карандаш; заказы по фото открываются по очереди в обычной форме
+ const fabOpen=ref(false),photoCam=ref(null),photoGal=ref(null),photoQ=ref([]),ocrS=reactive({on:false,msg:'',p:0,k:1,n:1});
+ let ocrSig=null,ocrBusy=false,photoKeep=false;
+ const fabToggle=()=>{fabOpen.value=!fabOpen.value};
+ const fabCam=()=>{fabOpen.value=false;photoCam.value&&photoCam.value.click()};
+ const fabGal=()=>{fabOpen.value=false;photoGal.value&&photoGal.value.click()};
+ const fabMan=()=>{fabOpen.value=false;openOrder()};
+ const ocrCancel=()=>{if(ocrSig)ocrSig.stop=true;ocrS.on=false;say('Распознавание отменено')};
+ function photoNext(total){const it=photoQ.value.shift();if(!it)return;
+  openOrder();W.layout='one';W.more=false;W.o=Object.assign(blankO(),it.o);W.ph={n:total-photoQ.value.length,total,warn:it.warn};
+  fillBwSize()}   // вес заготовки с бланка; если его там не нашлось - по памяти приложения
+ async function photoPick(e){
+  const fs=[...(e.target.files||[])];e.target.value='';
+  if(!fs.length||ocrBusy)return;
+  if(!cur.value){say('Сначала начните отчёт');return}
+  ocrBusy=true;const sig=ocrSig={stop:false};Object.assign(ocrS,{on:true,msg:'Подготовка…',p:0,k:1,n:fs.length});
+  const items=[];let bad=0,why='';
+  try{
+   for(let i=0;i<fs.length&&!sig.stop;i++){ocrS.k=i+1;
+    try{const cv=await OCR.decode(fs[i]);if(!cv)throw new Error('Не удалось открыть фото');
+     const r=await OCR.run(cv,{sig,onP:(m,p)=>{ocrS.msg=m;ocrS.p=(i+p)/fs.length}}),it=ocrOrder(r.parsed,customers.value);
+     if(!it.o.customer&&!it.o.order&&!it.o.len&&!it.o.plan)throw new Error('На фото не найден бланк заказа. Снимите ровнее и крупнее');
+     items.push(it)}
+    catch(x){if(sig.stop)break;bad++;why=x&&x.message?x.message:'Ошибка распознавания'}}
+  }finally{ocrBusy=false;if(ocrSig===sig)ocrS.on=false}
+  if(sig.stop)return;
+  if(!items.length){say(why||'Не удалось распознать заказ');return}
+  if(bad)say('Не распознано фото: '+bad+' из '+fs.length);
+  photoQ.value=items;photoNext(items.length)}
+ watch(fabOn,v=>{if(!v)fabOpen.value=false});
  // ---- order form (layouts one / three / six; modes new / edit / fact)
  const three=computed(()=>W.layout==='three'&&W.mode==='new');
  const oneNew=computed(()=>W.layout==='one'&&W.mode==='new');
@@ -1437,9 +1775,9 @@ setup(){
  // fact entry: the weight field shows up only for an order without weight, once the number of defective blanks is typed
  const fwOn=computed(()=>W.mode==='fact'&&!kgM.value&&!W.wk&&!!(S(W.o.bq).trim()||W.err==='bw'||(S(W.o.bw).trim()&&!W.auto.bw)));
  const lastK=computed(()=>kgM.value?(W.mode==='fact'||W.more||W.mode==='edit'||(three.value&&W.step===2)?'bkg':three.value?['tech','plan'][W.step]:'plan'):W.mode==='fact'?(fwOn.value?'bw':'bq'):three.value?['tech','bw','bq'][W.step]:oneNew.value&&!W.more?'bw':'bq');
- const focusK0=computed(()=>W.mode==='fact'?'fact':W.mode==='edit'?'':'customer');   // правка заказа открывается без клавиатуры
- const orderTitle=computed(()=>W.mode==='edit'?'Изменить заказ':W.mode==='fact'?'Ввод факта':'Заказ №'+(cur.value?cur.value.orders.length+1:1));
- const orderCnt=computed(()=>W.mode==='fact'?(W.qi+1)+' из '+W.q.length:W.mode!=='new'?'':W.layout==='six'?(W.step+1)+'/'+STEPS.length:three.value?(W.step+1)+'/3':'');
+ const focusK0=computed(()=>W.mode==='fact'?'fact':W.mode==='edit'||W.ph?'':'customer');   // правка заказа открывается без клавиатуры
+ const orderTitle=computed(()=>W.ph?'Заказ из фото':W.mode==='edit'?'Изменить заказ':W.mode==='fact'?'Ввод факта':'Заказ №'+(cur.value?cur.value.orders.length+1:1));
+ const orderCnt=computed(()=>W.ph?(W.ph.total>1?W.ph.n+' из '+W.ph.total:''):W.mode==='fact'?(W.qi+1)+' из '+W.q.length:W.mode!=='new'?'':W.layout==='six'?(W.step+1)+'/'+STEPS.length:three.value?(W.step+1)+'/3':'');
  const barOn=computed(()=>W.mode==='fact'?W.q.length>1:W.mode==='new'&&(W.layout==='six'||three.value));
  const barPct=computed(()=>W.mode==='fact'?(W.qi+1)/Math.max(1,W.q.length):(W.step+1)/(W.layout==='six'?STEPS.length:3));
  const focusSel=sel=>nextTick(()=>{const e=sheetEl.value&&sheetEl.value.querySelector(sel);if(e){try{e.focus({preventScroll:true})}catch(x){}}});
@@ -1477,7 +1815,7 @@ setup(){
   if(ex){if(S(ex.fact)!==o.fact||S(ex.plan)!==o.plan)o.op='';Object.assign(ex,o)}else r.orders.push(Object.assign({id:uid()},o));
   r.u=now();addCust(o.customer);
   const msg=W.layout==='six'?(ex?'Сохранено: ':'Заказ завершён: ')+fmt(area(o))+' м²':(ex?'Сохранено':'Добавлен')+(o.fact?': '+fmt(area(o))+' м²':': '+o.customer+' '+o.order);
-  if(keep){Object.assign(W,{step:0,id:null,err:'',auto:{size:null,bw:null,list:[],top:[]},bwTry:false,o:blankO()});fillSize();focusK('customer')}else close();
+  if(keep){photoQ.value=[];Object.assign(W,{step:0,id:null,err:'',ph:null,auto:{size:null,bw:null,list:[],top:[]},bwTry:false,o:blankO()});fillSize();focusK('customer')}else{const q=photoQ.value,tot=W.ph?W.ph.total:0;photoKeep=true;close();photoKeep=false;if(q.length){photoQ.value=q;setTimeout(()=>photoNext(tot),330)}}
   say(msg)}
  // fact entry: walks through the orders that have no fact yet (empty or 0), saves each one on "Далее"
  const pendN=computed(()=>cur.value?cur.value.orders.filter(o=>num(o.fact)===0).length:0);
@@ -1848,12 +2186,14 @@ setup(){
   if(i>-1&&i<ins.length-1)ins[i+1].focus();else{const f=primary();f&&f()}}
  const onFocusIn=e=>{if((e.target.tagName==='INPUT'&&e.target.type!=='date')||e.target.tagName==='TEXTAREA')setTimeout(()=>{try{e.target.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},280)};
 
- const isRoot=computed(()=>!open.value&&!calcOpen.value&&!menu.value&&!(toast.show&&toast.big)&&db.mode!=='mon'&&tab.value==='rep'&&pg.value==='rep');
+ const isRoot=computed(()=>!open.value&&!fabOpen.value&&!ocrS.on&&!calcOpen.value&&!menu.value&&!(toast.show&&toast.big)&&db.mode!=='mon'&&tab.value==='rep'&&pg.value==='rep');
  let syncT,trapped=false,ignorePop=false;
  const schedule=()=>{clearTimeout(syncT);syncT=setTimeout(syncTrap,40)};
  function syncTrap(){try{if(!isRoot.value&&!trapped){history.pushState({t:1},'');trapped=true}
   else if(isRoot.value&&trapped){ignorePop=true;trapped=false;history.back();setTimeout(()=>{ignorePop=false},700)}}catch(e){}}
  function backStep(){
+  if(ocrS.on){ocrCancel();return}
+  if(fabOpen.value){fabOpen.value=false;return}
   if(calcOpen.value){calcOpen.value=false;return}
   if(toast.show&&toast.big&&!open.value){hideToast();return}
   if(open.value){if(sheet.value==='impdup'){show('imp');return}if(sheet.value==='waste'&&WA.q){show('unf');return}if(sheet.value==='order'&&W.mode==='new'&&W.step>0)back();else if(sheet.value==='order'&&W.mode==='fact'&&W.qi>0)factNext(-1);else close();return}
@@ -1892,12 +2232,12 @@ setup(){
   addEventListener('online',go);setInterval(go,60000);syncNow(false);
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
- return{totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
+ return{totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoCam,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
   reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
   openDay,dayOk,delDay,openCalc,applyCalc,K,kVal,kErr,kOk,kIns,kName,kTop,kBig,kHint,kDigit,kDot,kOp,kBack,kClear,kEq,syncKey,syncTitle,syncSub,syncConnect,syncOff,syncNow,showInst,doInstall,offInst,isIos,
-  theme,themePref,setTheme,THEMES,pg,nav,swn,PAGES,blank,bZoom,blankPagesH,blankInfo,wasteIn,rwIn,pdfBusy,blankDo,PROFILES,rmNote,rmRows,setPf,pend,viewDate,nowDay,desk,MDT,mdTab,mdn,dayPlan,dayPlanEdit,DNAV,dnav,mv,hotkey,bigZ,toToday,pickDate,pickOpen,goToDate,pz,pvEl,setZoom,pvStart,pvMove,pvEnd,startReport,onDay,selOrders,
+  theme,themePref,setTheme,THEMES,pg,nav,swn,PAGES,blank,bZoom,blankPagesH,blankSumH,blankAllH,isPort,blankInfo,wasteIn,rwIn,pdfBusy,blankDo,PROFILES,rmNote,rmRows,setPf,pend,viewDate,nowDay,desk,MDT,mdTab,mdn,dayPlan,dayPlanEdit,DNAV,dnav,mv,hotkey,bigZ,toToday,pickDate,pickOpen,goToDate,pz,pvEl,setZoom,pvStart,pvMove,pvEnd,startReport,onDay,selOrders,
   impText,impDt,impErr,impEl,imp:impParsed,impOrders,impNotes,impDateEff,impM2,dupInfo,openImport,importGo,applyImport,
   canShare,share,plan,planI,PL,openPlan,planOk,planDel,bk,bkTab,bkList,pdCols,pdAvg,pdY,kfmt,pdRead,chEl,chPick,chMove,bkKey,tStart,tEnd,onKey,onFocusIn,STEPS,TABS,fmt,num,dm,dayTxt,area}},
 template:`
@@ -1913,7 +2253,7 @@ template:`
     <template v-if="cur">
      <div class="sa">
      <div class="g total"><span class="tl">Произведено<br>за смену</span><strong class="tn">{{ fmt(total+liveM2) }}<small>м²</small></strong><div class="tb"><span>Погонаж</span><b>{{ fmt(totalLm+liveLm) }} м</b></div><div class="tb t2"><span>Брак<template v-if="curWaste>0"> (в т.ч. отходы {{ fmt(curWaste) }})</template></span><b>{{ fmt(totalBrak+liveBrk) }} кг</b></div></div>
-     <div v-if="desk" class="addrow"><button class="btn pri big" @click="openOrder()">Добавить заказ</button></div>
+     <div v-if="desk" class="addrow"><button class="btn pri big" @click="openOrder()">Добавить заказ</button><button class="btn big" @click="fabGal">Из фото</button></div>
      </div>
      <div class="lc">
      <div class="olist" ref="olistEl" @touchstart.passive="drStart" @touchmove="drMove" @touchend="drEnd" @touchcancel="drCancel" @mousedown="drDown" @contextmenu="ctxOl"><TransitionGroup name="li" tag="div">
@@ -1975,7 +2315,7 @@ template:`
     <div class="head"><h1>Бланк</h1><small v-if="cur" class="mut bi">{{ blankInfo }}</small></div>
     <template v-if="cur">
      <div class="addrow bkb"><button type="button" class="btn pri" :disabled="!!pdfBusy" @click="blankDo('print')">Печать</button><button type="button" class="btn" :disabled="!!pdfBusy" @click="blankDo('pdf')">{{ pdfBusy==='pdf'?'Готовлю…':'PDF' }}</button><button type="button" class="btn" :disabled="!!pdfBusy" @click="blankDo('mail')">{{ pdfBusy==='mail'?'Готовлю…':'На почту' }}</button></div>
-     <div class="pvz" ref="pvEl" :class="{big:blank.zoom==='big'||pz>0}" @touchstart="pvStart" @touchmove="pvMove" @touchend="pvEnd" @touchcancel="pvEnd"><div v-for="(h,i) in blankPagesH" :key="i" class="pgb" :style="{zoom:bZoom}" v-html="h"></div></div>
+     <div class="pvz" ref="pvEl" :class="{big:blank.zoom==='big'||pz>0}" @touchstart="pvStart" @touchmove="pvMove" @touchend="pvEnd" @touchcancel="pvEnd"><div v-for="(h,i) in blankAllH" :key="i" class="pgb" :class="{pd:isPort(h)}" :style="{zoom:bZoom}" v-html="h"></div></div>
      <div class="g bkc">
       <label>Отходы смены, кг<input v-model="wasteIn" inputmode="decimal" autocomplete="off" placeholder="0" name="x33" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></label>
       <label>Рулонные отходы, кг<input v-model="rwIn" inputmode="decimal" autocomplete="off" placeholder="0" name="x35" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></label>
@@ -2047,9 +2387,20 @@ template:`
    </section>
    </Transition>
  </div></main>
- <Transition name="fab"><button v-if="fabOn" type="button" class="fab" aria-label="Добавить заказ" @click="openOrder()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></Transition>
+ <input ref="photoCam" type="file" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1" @change="photoPick"><input ref="photoGal" type="file" accept="image/*" multiple hidden aria-hidden="true" tabindex="-1" @change="photoPick">
+ <Transition name="fabs"><div v-if="fabOn&&fabOpen" class="fabs" @click="fabOpen=false"></div></Transition>
+ <div v-if="fabOn" class="fabm" :class="{open:fabOpen}" :inert="fabOpen?null:''">
+  <button type="button" class="fmb" aria-label="Сфотографировать бланк" @click="fabCam"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-1.6a1 1 0 0 1 .8-.4h5a1 1 0 0 1 .8.4L16.5 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></button>
+  <button type="button" class="fmb" aria-label="Выбрать фото из галереи" @click="fabGal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg></button>
+ </div>
+ <Transition name="fab"><div v-if="fabOn" class="fab" :class="{x:fabOpen}" role="group" aria-label="Добавить заказ">
+  <button type="button" class="fh fh-l" aria-label="Ввести заказ вручную" @click="fabMan"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>
+  <i class="fsep" aria-hidden="true"></i>
+  <button type="button" class="fh fh-r" aria-label="Заказ по фото" :aria-expanded="fabOpen" @click="fabToggle"><svg class="ic1" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-1.6a1 1 0 0 1 .8-.4h5a1 1 0 0 1 .8.4L16.5 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg><svg class="ic2" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ </div></Transition>
 </div>
 <Teleport to="body">
+ <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
   <div class="dwh"><b>Меню</b><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
@@ -2146,6 +2497,7 @@ template:`
    <div class="row"><button v-if="W.mode==='new'" class="btn" :class="{inv:W.step===0}" :tabindex="W.step===0?-1:0" :aria-hidden="W.step===0" @click="back">Назад</button><button class="btn pri" @click="next">{{ nextLabel }}</button></div>
    </template>
    <template v-else>
+    <div v-if="W.ph&&W.ph.warn.length" class="info bad ocrw"><div v-for="w in W.ph.warn" :key="w">{{ w }}</div></div>
     <div v-if="W.mode==='fact'" class="info fsum"><b>{{ W.o.customer }} {{ W.o.order }}/{{ W.o.tech||'-' }}</b><small>{{ W.o.len }}×{{ W.o.wid }} · план {{ W.o.plan }} шт<template v-if="W.wk"> · вес {{ W.o.bw }} г</template></small></div>
     <div class="flat" :class="{st:three,one:oneNew,fm:W.mode==='fact'}">
      <template v-for="g in groupsV" :key="g.id">
@@ -2222,7 +2574,8 @@ template:`
   <template v-else-if="sheet==='waste'">
    <div class="top2"><button class="ghost" @click="WA.q?show('unf'):close()">{{ WA.q?'Назад':'Отмена' }}</button><b>Завершение отчёта</b><span></span></div>
    <h2>Отходы</h2>
-   <label>Отходы, кг<span class="inw"><input v-model="WA.v" :class="{err:WA.err}" inputmode="decimal" enterkeyhint="done" autocomplete="off" name="x11" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" v-focus="true" @input="WA.err=false"></span></label>
+   <label>Отходы, кг<span class="inw"><input v-model="WA.v" :class="{err:WA.err==='v'}" inputmode="decimal" enterkeyhint="next" autocomplete="off" name="x11" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" v-focus="true" @input="WA.err=false"></span></label>
+   <label>Рулонные отходы, кг<span class="inw"><input v-model="WA.rw" :class="{err:WA.err==='rw'}" inputmode="decimal" enterkeyhint="done" autocomplete="off" name="x36" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="WA.err=false"></span></label>
    <div class="info brk" :class="{bad:WA.err}"><template v-if="WA.err">Введите число</template><template v-else>Брак за смену: <b>{{ fmt(wasteSum) }} кг</b><small class="hint" style="display:block">по заказам {{ fmt(ordBrak) }} кг + отходы {{ fmt(num(WA.v)) }} кг</small></template></div>
    <div class="row"><button class="btn pri" @click="wasteOk">Закончить отчёт</button></div>
   </template>
