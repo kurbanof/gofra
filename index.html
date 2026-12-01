@@ -38,12 +38,10 @@ html.tr *,html.tr *::before,html.tr *::after{transition:background-color .2s,col
 .dock .pill{pointer-events:auto}
 .dock::before{bottom:0;height:calc(40px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);opacity:0}
 .dock.on::before{opacity:1}
-.fab{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:132px;height:52px;margin-left:-66px;padding:0;border:0;border-radius:26px;display:flex;align-items:stretch;overflow:hidden;color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(8,14,20,.34),0 2px 6px rgba(8,14,20,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--eo),opacity .3s ease,box-shadow .2s}
-.fab .fh{flex:1;min-width:0;height:100%;padding:0;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
-.fab .fh:active{background:rgba(26,18,6,.16)}.fab .fh svg{grid-area:1/1;width:25px;height:25px;transition:opacity .3s var(--eio),transform .3s var(--eo)}
-.fab .fsep{flex:none;width:1px;margin:12px 0;background:rgba(26,18,6,.3)}.fab .ic2{opacity:0;transform:rotate(-45deg) scale(.6)}.fab.x .ic1{opacity:0;transform:rotate(45deg) scale(.6)}.fab.x .ic2{opacity:1;transform:none}
+.fab{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:52px;height:52px;margin-left:-26px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(8,14,20,.34),0 2px 6px rgba(8,14,20,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--eo),opacity .3s ease,box-shadow .2s}
+.fab svg{grid-area:1/1;width:28px;height:28px;transition:transform .3s var(--eo)}.fab.x svg{transform:rotate(45deg)}.fab:active{transform:scale(.94)}
 .fabs{position:fixed;inset:0;z-index:4;background:rgba(5,12,18,.34)}.fabs-enter-active,.fabs-leave-active{transition:opacity .3s var(--eio)}.fabs-enter-from,.fabs-leave-to{opacity:0}
-.fabm{position:absolute;left:calc(50% + 33px);bottom:calc(14px + 52px + 18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:14px;pointer-events:none}
+.fabm{position:absolute;left:50%;bottom:calc(14px + 52px + 18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:14px;pointer-events:none}
 .fmb{width:54px;height:54px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;background:var(--noise),color-mix(in srgb,var(--bg) 88%,#fff);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 10px 24px var(--sh);opacity:0;transform:translateY(26px) scale(.5);transition:opacity .3s var(--eo),transform .3s var(--eo)}
 .fabm.open{pointer-events:auto}.fabm.open .fmb{opacity:1;transform:none}.fabm.open .fmb:nth-child(2){transition-delay:.05s}.fmb:active{transform:scale(.92)!important}
 html.kbd .fabm,html.kbd .fabs{opacity:0;pointer-events:none}
@@ -55,6 +53,8 @@ html.kbd .fabm,html.kbd .fabs{opacity:0;pointer-events:none}
 .cam .cs{position:absolute;left:0;right:0;bottom:0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent)}
 .cam .shut{width:74px;height:74px;border-radius:50%;padding:0;border:3px solid #fff;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .3s ease,opacity .3s ease}.cam .shut i{width:58px;height:58px;border-radius:50%;background:#fff;transition:transform .3s ease}
 .cam .shut:active i{transform:scale(.86)}.cam .shut:disabled{opacity:.4}
+.cam .cg{justify-self:start;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}.cam .cg.show{opacity:1;pointer-events:auto}
+.cam .ce{position:absolute;left:28px;right:28px;top:46%;margin:0;transform:translateY(-50%);text-align:center;font-size:16px;line-height:1.4;color:rgba(255,255,255,.88)}
 .cam .cd{justify-self:end;font:inherit;font-weight:700;font-size:16px;padding:12px 18px;border-radius:999px;border:1px solid #f6cf90;color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a);cursor:pointer;opacity:0;transform:translateX(12px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}.cam .cd.show{opacity:1;transform:none;pointer-events:auto}
 .cam-enter-active,.cam-leave-active{transition:opacity .3s ease}.cam-enter-from,.cam-leave-to{opacity:0}
 .ocrp{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(5,12,18,.5)}
@@ -364,12 +364,12 @@ input.err{border-color:#d9534f;box-shadow:0 0 0 3px #d9534f44}
 .opt .m{flex:1;min-width:0}.opt b{display:block;font-weight:600}.opt small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .opt .rd{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);position:relative;transition:border-color .3s ease}
 .opt .rd::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#d8923a;transform:scale(0);transition:transform .3s ease}
-.opt.on{border-color:#d8923a;box-shadow:0 0 0 1px #d8923a inset}.opt.on .rd{border-color:#d8923a}.opt.on .rd::after{transform:scale(1)}.sug .cl{flex:none;align-self:center;font-size:14px;color:var(--mut)}.sug .cl.nw{font-size:13px;line-height:1.15}
+.opt.on{border-color:#d8923a;box-shadow:0 0 0 1px #d8923a inset}.opt.on .rd{border-color:#d8923a}.opt.on .rd::after{transform:scale(1)}.sug .cl{flex:none;align-self:center;font-size:14px;color:var(--mut)}.sug .cl.nfl{font-size:13px;line-height:1.15;white-space:normal}@media(max-width:380px){.sug .cl.nfl{font-size:11.5px;letter-spacing:-.1px}}
 .achips{display:flex;gap:8px}.achips .chip{flex:1 1 0;padding:10px 4px;text-align:center}.achips .chip,.aik .chip,.fold>.g>.chip{white-space:nowrap}
 .aik .arow{display:flex;gap:8px;align-items:center;margin:0 0 10px}.aik .arow:last-of-type{margin-bottom:0}
 .ain{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:14px;padding:11px 14px;outline:none;transition:border-color .3s ease,box-shadow .3s ease}.ain:focus{border-color:#d8923a;box-shadow:0 0 0 1px #d8923a inset}
 .amsg{font-size:14px;line-height:1.35;color:var(--mut);margin-top:10px;overflow-wrap:anywhere}.chip:disabled{opacity:.5}
-.nfr{align-items:center}.stp{flex:none;display:inline-flex;align-items:center;gap:6px}.stp .chip{width:44px;height:40px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1;text-align:center;transition:opacity .3s ease,transform .3s ease}.stp .chip:disabled{opacity:.4}.stp .chip:active:not(:disabled){transform:scale(.93)}.stp .sv{min-width:34px;text-align:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.nfr{align-items:center;margin-top:4px}.stp{flex:none;display:inline-flex;align-items:center;gap:6px}.stp .chip{width:44px;height:40px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1;text-align:center;transition:opacity .3s ease,transform .3s ease}.stp .chip:disabled{opacity:.4}.stp .chip:active:not(:disabled){transform:scale(.93)}.stp .sv{min-width:34px;text-align:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .chip{font:inherit;font-size:15px;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:999px;padding:10px 14px;cursor:pointer;text-align:left}
 .info{margin:6px 0 4px;padding:12px 14px;border-radius:16px;background:var(--fld);font-size:15px}
 .info .warn{display:block;margin-top:4px;font-size:13px;color:#c0392b}:root[data-theme=dark] .info .warn{color:#f1907b}
@@ -1873,19 +1873,18 @@ setup(){
   W.bk0=bkInit(W.o);
   if(!ex&&W.layout==='one')fillSize();show('order')}
  // ---- «+» раскрывается в камеру, галерею и карандаш; заказы по фото открываются по очереди в обычной форме
- const fabOpen=ref(false),photoCam=ref(null),photoGal=ref(null),photoQ=ref([]),ocrS=reactive({on:false,msg:'',p:0,k:1,n:1});
+ const fabOpen=ref(false),photoGal=ref(null),photoQ=ref([]),ocrS=reactive({on:false,msg:'',p:0,k:1,n:1});
  let ocrSig=null,ocrBusy=false,photoKeep=false;
  const fabToggle=()=>{fabOpen.value=!fabOpen.value};
  // камера внутри приложения (getUserMedia): своё окно с видоискателем и затвором, можно снять несколько бланков подряд.
- // Системная камера через поле с capture остаётся запасным путём, если браузер не даёт доступ к камере
- const cam=reactive({on:false,live:false,n:0,busy:false,flash:false}),camVideo=ref(null),camShots=[];let camStream=null,camGen=0;
- const camNative=()=>{photoCam.value&&photoCam.value.click()};
- function camStop(){camGen++;cam.on=false;cam.live=false;cam.n=0;camShots.length=0;if(camStream){try{camStream.getTracks().forEach(t=>t.stop())}catch(e){}camStream=null}const v=camVideo.value;if(v){try{v.pause();v.srcObject=null}catch(e){}}}
+ // Слева от затвора кнопка выбора файла (системное окно: галерея, файлы, на Android и камера); при отказе в доступе окно остаётся с этой кнопкой
+ const cam=reactive({on:false,live:false,n:0,busy:false,flash:false,err:''}),camVideo=ref(null),camShots=[];let camStream=null,camGen=0;
+ function camStop(){camGen++;cam.on=false;cam.live=false;cam.n=0;cam.err='';camShots.length=0;if(camStream){try{camStream.getTracks().forEach(t=>t.stop())}catch(e){}camStream=null}const v=camVideo.value;if(v){try{v.pause();v.srcObject=null}catch(e){}}}
  async function camOpen(){
   if(ocrBusy||cam.on)return;
   if(!cur.value){say('Сначала начните отчёт');return}
-  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){camNative();return}
-  const g=++camGen;Object.assign(cam,{on:true,live:false,n:0,busy:false,flash:false});camShots.length=0;
+  const g=++camGen;Object.assign(cam,{on:true,live:false,n:0,busy:false,flash:false,err:''});camShots.length=0;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){cam.err='Камера в этом браузере недоступна';return}
   try{
    const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}}});
    if(g!==camGen||!cam.on){st.getTracks().forEach(t=>t.stop());return}   // окно закрыли, пока камера запускалась
@@ -1893,8 +1892,8 @@ setup(){
    v.srcObject=st;try{await v.play()}catch(e){}
    try{await st.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
    if(g===camGen)cam.live=true}
-  catch(e){if(g!==camGen)return;camStop();
-   say(e&&e.name==='NotAllowedError'?'Нет доступа к камере. Разрешите её для этого сайта в настройках браузера':e&&e.name==='NotFoundError'?'Камера не найдена':'Камеру открыть не удалось. Можно выбрать фото из галереи')}}
+  catch(e){if(g!==camGen)return;if(camStream){try{camStream.getTracks().forEach(t=>t.stop())}catch(_){}camStream=null}cam.live=false;
+   cam.err=e&&e.name==='NotAllowedError'?'Нет доступа к камере. Разрешите её для этого сайта в настройках браузера':e&&e.name==='NotFoundError'?'Камера не найдена':'Камеру открыть не удалось'}}
  async function camShot(){const v=camVideo.value;if(!cam.on||!cam.live||cam.busy||!v||!v.videoWidth)return;cam.busy=true;
   try{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(!b)throw new Error('empty');
@@ -1903,6 +1902,7 @@ setup(){
   catch(e){say('Не удалось сделать снимок')}
   finally{cam.busy=false}}
  const camClose=()=>camStop();
+ const camGal=()=>{if(cam.n>0)return;camStop();photoGal.value&&photoGal.value.click()};   // клик по полю выбора файла должен идти в том же нажатии, поэтому без await
  function camDone(){const fs=camShots.slice();camStop();if(fs.length)photoRun(fs)}
  const fabCam=()=>{fabOpen.value=false;camOpen()};
  // способ распознавания фото (Ещё → Настройки → Распознавание фото); хранится только на устройстве
@@ -2409,7 +2409,7 @@ setup(){
   addEventListener('online',go);setInterval(go,60000);syncNow(false);
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
- return{ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoCam,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
+ return{ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
   reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
@@ -2564,24 +2564,21 @@ template:`
    </section>
    </Transition>
  </div></main>
- <input ref="photoCam" type="file" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1" @change="photoPick"><input ref="photoGal" type="file" accept="image/*" multiple hidden aria-hidden="true" tabindex="-1" @change="photoPick">
+ <input ref="photoGal" type="file" accept="image/*" multiple hidden aria-hidden="true" tabindex="-1" @change="photoPick">
  <Transition name="fabs"><div v-if="fabOn&&fabOpen" class="fabs" @click="fabOpen=false"></div></Transition>
  <div v-if="fabOn" class="fabm" :class="{open:fabOpen}" :inert="fabOpen?null:''">
-  <button type="button" class="fmb" aria-label="Сфотографировать бланк" @click="fabCam"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-1.6a1 1 0 0 1 .8-.4h5a1 1 0 0 1 .8.4L16.5 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></button>
-  <button type="button" class="fmb" aria-label="Выбрать фото из галереи" @click="fabGal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg></button>
+  <button type="button" class="fmb" aria-label="Ввести заказ вручную" @click="fabMan"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>
+  <button type="button" class="fmb" aria-label="Заказ по фото" @click="fabCam"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-1.6a1 1 0 0 1 .8-.4h5a1 1 0 0 1 .8.4L16.5 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></button>
  </div>
- <Transition name="fab"><div v-if="fabOn" class="fab" :class="{x:fabOpen}" role="group" aria-label="Добавить заказ">
-  <button type="button" class="fh fh-l" aria-label="Ввести заказ вручную" @click="fabMan"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>
-  <i class="fsep" aria-hidden="true"></i>
-  <button type="button" class="fh fh-r" aria-label="Заказ по фото" :aria-expanded="fabOpen" @click="fabToggle"><svg class="ic1" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-1.6a1 1 0 0 1 .8-.4h5a1 1 0 0 1 .8.4L16.5 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg><svg class="ic2" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- </div></Transition>
+ <Transition name="fab"><button v-if="fabOn" type="button" class="fab" :class="{x:fabOpen}" aria-label="Добавить заказ" :aria-expanded="fabOpen" @click="fabToggle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></Transition>
 </div>
 <Teleport to="body">
  <Transition name="cam"><div v-if="cam.on" class="cam" role="dialog" aria-modal="true" aria-label="Камера">
   <video ref="camVideo" class="cv" playsinline muted autoplay></video>
   <div class="cf" :class="{on:cam.flash}"></div>
   <div class="ct"><button type="button" class="cb" aria-label="Закрыть камеру" @click="camClose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="cs"><span></span><button type="button" class="shut" aria-label="Сделать снимок" :disabled="!cam.live||cam.busy" @click="camShot"><i></i></button><button type="button" class="cd" :class="{show:cam.n>0}" :disabled="cam.n<1" @click="camDone">Готово<b v-if="cam.n>0"> · {{ cam.n }}</b></button></div>
+  <p v-if="cam.err" class="ce" role="alert">{{ cam.err }}</p>
+  <div class="cs"><button type="button" class="cb cg" :class="{show:cam.n===0}" :disabled="cam.n>0" aria-label="Выбрать фото из галереи или файл" @click="camGal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg></button><button type="button" class="shut" aria-label="Сделать снимок" :disabled="!cam.live||cam.busy" @click="camShot"><i></i></button><button type="button" class="cd" :class="{show:cam.n>0}" :disabled="cam.n<1" @click="camDone">Готово<b v-if="cam.n>0"> · {{ cam.n }}</b></button></div>
  </div></Transition>
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
@@ -2693,7 +2690,7 @@ template:`
       <button v-if="f.k==='fact'||f.k==='bq'||f.k==='bkg'" type="button" class="calcb" @click="openCalc(f.k)" aria-label="Калькулятор"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.4"/></svg></button></span>
      </label>
      <div class="slot">
-      <div v-if="s.f[0].k==='rm'"><div class="sug"><span class="cl">Профиль</span><button v-for="p in PROFILES" :key="p.v" type="button" class="chip" :class="{on:W.o.pf===p.v}" @click="setPf(p.v)">{{ p.t }} · {{ p.s }}</button></div><div class="sug nfr"><span class="cl nw">Заготовок по формату</span><span class="stp" role="group" aria-label="Заготовок по формату"><button type="button" class="chip" aria-label="Меньше" :disabled="nfNum<=1" @click="nfStep(-1)">−</button><b class="sv" aria-live="polite">{{ nfNum }}</b><button type="button" class="chip" aria-label="Больше" :disabled="nfNum>=99" @click="nfStep(1)">+</button></span></div><div v-if="rmNote" class="info">{{ rmNote.charAt(0).toUpperCase()+rmNote.slice(1) }}</div></div>
+      <div v-if="s.f[0].k==='rm'"><div class="sug"><span class="cl">Профиль</span><button v-for="p in PROFILES" :key="p.v" type="button" class="chip" :class="{on:W.o.pf===p.v}" @click="setPf(p.v)">{{ p.t }} · {{ p.s }}</button></div><div class="sug nfr"><span class="cl nfl">Заготовок по формату</span><span class="stp" role="group" aria-label="Заготовок по формату"><button type="button" class="chip" aria-label="Меньше" :disabled="nfNum<=1" @click="nfStep(-1)">−</button><b class="sv" aria-live="polite">{{ nfNum }}</b><button type="button" class="chip" aria-label="Больше" :disabled="nfNum>=99" @click="nfStep(1)">+</button></span></div><div v-if="rmNote" class="info">{{ rmNote.charAt(0).toUpperCase()+rmNote.slice(1) }}</div></div>
       <div v-if="s.f[0].k==='fact'" class="info">Площадь: <b>{{ fmt(area(W.o)) }} м²</b></div>
       <div v-if="s.f[0].k==='bq'" class="info brk" :class="{bad:W.err==='bq'||W.err==='bw'}"><template v-if="W.err==='bq'||W.err==='bw'">Укажите вес одной заготовки или очистите количество брака.</template><template v-else>Брак: <b>{{ fmt(brakNow) }} кг</b><span v-if="W.auto.bw" class="mut"> · {{ bwNote }}</span></template></div>
       <div v-if="s.f[0].k==='customer'" class="sug"><button v-if="W.mode==='new'" type="button" class="chip paste" @click="pasteOrder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Вставить</button><button v-for="c in sugs" :key="c" type="button" class="chip" @click="pick(c)">{{ c }}</button></div>
@@ -2730,7 +2727,7 @@ template:`
         <div v-else-if="rw.x==='bw'&&(W.err==='bw'||W.auto.bw)" class="info" :class="{bad:W.err==='bw'}"><template v-if="W.err==='bw'">Укажите вес одной заготовки или очистите количество брака.</template><template v-else>{{ bwNote.charAt(0).toUpperCase()+bwNote.slice(1) }}</template></div>
         <div v-else-if="rw.x==='fbw'&&fwOn" class="info brk" :class="{bad:W.err==='bw'}"><template v-if="W.err==='bw'">Укажите вес одной заготовки или очистите количество брака.</template><template v-else>Брак: <b>{{ fmt(brakNow) }} кг</b><span v-if="W.auto.bw" class="mut"> · {{ bwNote }}</span></template></div>
         <div v-else-if="rw.x==='brk'&&!fwOn" class="info brk">Брак: <b>{{ fmt(brakNow) }} кг</b></div>
-        <div v-else-if="rw.x==='rm'"><div class="sug"><span class="cl">Профиль</span><button v-for="p in PROFILES" :key="p.v" type="button" class="chip" :class="{on:W.o.pf===p.v}" @click="setPf(p.v)">{{ p.t }} · {{ p.s }}</button></div><div class="sug nfr"><span class="cl nw">Заготовок по формату</span><span class="stp" role="group" aria-label="Заготовок по формату"><button type="button" class="chip" aria-label="Меньше" :disabled="nfNum<=1" @click="nfStep(-1)">−</button><b class="sv" aria-live="polite">{{ nfNum }}</b><button type="button" class="chip" aria-label="Больше" :disabled="nfNum>=99" @click="nfStep(1)">+</button></span></div><div v-if="rmNote" class="info">{{ rmNote.charAt(0).toUpperCase()+rmNote.slice(1) }}</div></div>
+        <div v-else-if="rw.x==='rm'"><div class="sug"><span class="cl">Профиль</span><button v-for="p in PROFILES" :key="p.v" type="button" class="chip" :class="{on:W.o.pf===p.v}" @click="setPf(p.v)">{{ p.t }} · {{ p.s }}</button></div><div class="sug nfr"><span class="cl nfl">Заготовок по формату</span><span class="stp" role="group" aria-label="Заготовок по формату"><button type="button" class="chip" aria-label="Меньше" :disabled="nfNum<=1" @click="nfStep(-1)">−</button><b class="sv" aria-live="polite">{{ nfNum }}</b><button type="button" class="chip" aria-label="Больше" :disabled="nfNum>=99" @click="nfStep(1)">+</button></span></div><div v-if="rmNote" class="info">{{ rmNote.charAt(0).toUpperCase()+rmNote.slice(1) }}</div></div>
         </Transition>
        </template>
        <button v-if="g.id==='b'&&three" type="button" class="btn skip" @click="saveNow">Добавить без факта и брака</button>
