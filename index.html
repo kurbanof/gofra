@@ -188,6 +188,7 @@ h2{font-size:20px;margin:18px 0 10px;font-weight:700}
 .olist.dragging .oc:not(.drag){pointer-events:none}.olist.dragging,.olist.dragging *{cursor:grabbing!important}.olist.dragging .ox{opacity:0!important}
 .or{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:16px;background:var(--fld)}
 .or .m{flex:1;min-width:0}.or .m b{display:block;overflow-wrap:anywhere}.or small{display:block;color:var(--mut);font-size:13px}
+.top2+.imp{margin-top:10px}.inb{display:flex;align-items:stretch;margin:12px 0;padding:0;overflow:hidden}.inbo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 6px 12px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.inbt{flex:1;min-width:0}.inbt b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inbt small{display:block;color:var(--mut);font-size:13px}.inbg{flex:none;font-weight:700;color:#d8923a}.inbx{flex:none;width:44px;border:0;background:none;color:var(--mut);font-size:24px;cursor:pointer}
 .m b.nm{display:flex;flex-wrap:wrap;column-gap:.3em;min-width:0;overflow:hidden;overflow-wrap:normal}.nm .cu{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm .on{flex:0 1 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tot2{margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:var(--fld);font-size:15px}
 .prev{padding:16px;margin-top:18px}
@@ -636,6 +637,7 @@ const MN=['января','февраля','марта','апреля','мая','
 const MI=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const dayTxt=d=>(+d.slice(8))+' '+MN[+d.slice(5,7)-1];
 const area=o=>num(o.len)*num(o.wid)*num(o.fact)/1e6;
+const PTM=v=>{v=S(v).trim();return /^[1-3]$/.test(v)?v:''};   // часть заказа из таблицы плана (1-3, как в списке этикетки); пусто - не указана
 const lmeters=o=>num(o.len)*num(o.fact)/(parseInt(NFM(o.nf),10)||1)/1000;   // погонные метры считаются по рулону: (штуки ÷ заготовок по формату) × длина заготовки (первый размер); показываются только в итоге за смену
 // брак заказа в кг: bkg - введён сразу в килограммах (режим «Брак в кг»), иначе заготовки × вес одной (bq × bw ÷ 1000)
 const brk=o=>S(o.bkg).trim()!==''?num(o.bkg):num(o.bq)*num(o.bw)/1000;
@@ -684,7 +686,7 @@ const PK='gofro-ui-v1';
 const BRAKS=[{v:'pcs',t:'Заготовки и вес'},{v:'kg',t:'Сразу килограммы'}];   // как вводится брак в заказе: число заготовок × вес одной / готовые килограммы
 const loadPrefs=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(PK))}catch(e){}return{input:d&&['one','three','six'].includes(d.input)?d.input:'one',brak:d&&d.brak==='kg'?'kg':'pcs'}};
 const prefs=reactive(loadPrefs());
-const blankO=()=>({customer:'',order:'',tech:'',len:'',wid:'',plan:'',fact:'',bq:'',bw:'',bkg:'',rm:'',pf:'',nf:''});
+const blankO=()=>({customer:'',order:'',tech:'',len:'',wid:'',plan:'',fact:'',bq:'',bw:'',bkg:'',rm:'',pf:'',nf:'',pt:''});
 /*OCR-BEGIN*/
 // Распознавание бланка «Техническая спецификация гофролинии» по фото: PaddleOCR (onnxruntime-web) прямо в браузере. Собрано скриптом ocr/port.py
 const OCR=(()=>{
@@ -1054,20 +1056,20 @@ async function aiRecognize(cv,a,o,fetchFn){
 const D10=/^\d{4}-\d{2}-\d{2}$/,S=v=>v==null?'':String(v);
 const NFM=v=>{v=S(v).trim();return /^\d{1,2}$/.test(v)&&+v>=1?String(+v):''};   // заготовок по формату: целое 1–99, пусто = 1
 const PF=v=>{v=S(v).trim().toUpperCase();v=({'В':'B','Е':'E','С':'C'})[v]||v;return v==='B'||v==='E'||v==='C'?v:''};   // профиль: B -> ТВ, E -> ТЕ, C -> ТВЕ
-const cleanRep=r=>r&&typeof r==='object'&&S(r.id)&&D10.test(S(r.date))&&Array.isArray(r.orders)?{id:S(r.id),date:S(r.date),u:+r.u||0,waste:S(r.waste),rw:S(r.rw),orders:r.orders.filter(o=>o&&typeof o==='object').map(o=>({lb:fixLb(o.lb),id:S(o.id)||uid(),customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),fact:S(o.fact),bq:S(o.bq),bw:S(o.bw),bkg:S(o.bkg),op:S(o.op),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf)}))}:null;
+const cleanRep=r=>r&&typeof r==='object'&&S(r.id)&&D10.test(S(r.date))&&Array.isArray(r.orders)?{id:S(r.id),date:S(r.date),u:+r.u||0,waste:S(r.waste),rw:S(r.rw),orders:r.orders.filter(o=>o&&typeof o==='object').map(o=>({lb:fixLb(o.lb),id:S(o.id)||uid(),customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),fact:S(o.fact),bq:S(o.bq),bw:S(o.bw),bkg:S(o.bkg),op:S(o.op),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt)}))}:null;
 const cleanDay=x=>x&&typeof x==='object'&&D10.test(S(x.date))?{date:S(x.date),m2:S(x.m2),ord:S(x.ord),sh:S(x.sh),brak:S(x.brak),ba:x.ba===true,u:+x.u||0}:null;
 const arr=v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.values(v):[];
 const LB_SAVE=['part','mark','qty','kip','copies','ship','dest'];   // что на этикетке вводит человек: запоминается в заказе (lb), чтобы повторная печать не требовала ввода заново
 const lbPack=l=>{const o={};LB_SAVE.forEach(k=>{o[k]=S(l[k])});o.mark=o.mark.toUpperCase();o.cm=!!l.cm;o.nolast=!!l.nolast;return o};
 const fixLb=l=>{if(!l||typeof l!=='object')return undefined;const o={};LB_SAVE.forEach(k=>{if(l[k]!=null)o[k]=S(l[k]).slice(0,60)});if(o.dest==='АВПЛ')o.dest='АПВЛ';o.mark=S(o.mark).toUpperCase();o.cm=l.cm===true;o.nolast=l.nolast===true;return o};
-const fixOrd=o=>({lb:fixLb(o.lb),id:S(o.id)||uid(),customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),fact:S(o.fact),bq:S(o.bq),bw:S(o.bw),bkg:S(o.bkg),op:S(o.op),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf)});
+const fixOrd=o=>({lb:fixLb(o.lb),id:S(o.id)||uid(),customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),fact:S(o.fact),bq:S(o.bq),bw:S(o.bw),bkg:S(o.bkg),op:S(o.op),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt)});
 const fixRep=r=>r&&typeof r==='object'&&S(r.id)&&D10.test(S(r.date))?Object.assign({},r,{id:S(r.id),date:S(r.date),u:+r.u||0,waste:S(r.waste),rw:S(r.rw),orders:arr(r.orders).filter(o=>o&&typeof o==='object').map(fixOrd)}):null;
 const fixDay=x=>x&&typeof x==='object'&&D10.test(S(x.date))?Object.assign({},x,{date:S(x.date),m2:S(x.m2),ord:S(x.ord),sh:S(x.sh),brak:S(x.brak),u:+x.u||0}):null;
 const fixCust=c=>{if(typeof c==='string')c={n:c,u:0};if(!c||typeof c!=='object')return null;const n=S(c.n).trim();return n?Object.assign({},c,{n,u:+c.u||0}):null};
 const PM=/^\d{4}-\d{2}$/;
 const fixPlan=x=>x&&typeof x==='object'&&PM.test(S(x.month))&&num(x.m2)>0?Object.assign({},x,{month:S(x.month),m2:S(x.m2),u:+x.u||0}):null;
 const cleanPlan=x=>x&&typeof x==='object'&&PM.test(S(x.month))&&num(x.m2)>0?{month:S(x.month),m2:S(x.m2),u:+x.u||0}:null;
-const fixArch=a=>{if(!a||typeof a!=='object'||!S(a.id)||!a.o||typeof a.o!=='object')return null;const o=a.o;return{id:S(a.id),date:D10.test(S(a.date))?S(a.date):'',u:+a.u||0,del:a.del===true,o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf)}}};   // архив заказов: заказы без факта, убранные из отчёта (db.arch)
+const fixArch=a=>{if(!a||typeof a!=='object'||!S(a.id)||!a.o||typeof a.o!=='object')return null;const o=a.o;return{id:S(a.id),date:D10.test(S(a.date))?S(a.date):'',u:+a.u||0,del:a.del===true,o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt)}}};   // архив заказов: заказы без факта, убранные из отчёта (db.arch)
 const dimOf=ym=>new Date(+ym.slice(0,4),+ym.slice(5),0).getDate();
 const shiftsIn=(ym,a,b)=>{let n=0;const y=+ym.slice(0,4),m=+ym.slice(5)-1;for(let d=a;d<=b;d++){const w=new Date(y,m,d).getDay();if(w>0&&w<6)n++}return n};   // смены: дни с понедельника по пятницу в диапазоне дней a..b месяца ym
 const fixList=(v,f)=>arr(v).map(f).filter(Boolean);
@@ -1109,6 +1111,7 @@ function impItem(t,lax){
  return{customer:cust,order:ord,tech,len:b[1],wid:b[2],plan}}
 function parseImport(text,nowD){
  nowD=nowD||new Date();
+ if(/\t/.test(String(text||''))){const T=parseTable(text,nowD);if(T)return T}
  const R={date:null,factDate:null,items:[],bad:[],extraFacts:[]},raw=[],facts={};
  let sec=0,plan=false,exp=1,cur=null;
  for(const l0 of String(text||'').replace(/[   ]/g,' ').replace(/\r/g,'').split('\n')){const l=l0.trim();if(!l)continue;
@@ -1123,6 +1126,122 @@ function parseImport(text,nowD){
   const t=it.lines.map(x=>x.replace(/^[\s.·•]+/,'').trim()).filter(Boolean).join(' ').replace(/\s+/g,' '),o=impItem(t);
   if(o){o.n=it.n;o.fact=facts[it.n]!=null?facts[it.n]:'';R.items.push(o)}else R.bad.push({n:it.n,raw:t.slice(0,70)})}
  R.extraFacts=Object.keys(facts).map(Number).filter(n=>!raw.some(r=>r.n===n));
+ return R}
+// строки из Google Таблицы («10_План_участка»): скопированный блок приходит с табуляциями. Шапка ищется по названиям колонок, без шапки берётся порядок колонок этого листа.
+// Колонки: заявка, техкарта, заказчик, изделие, профиль, длина и ширина заготовки, заготовок (это и есть план), формат, п.м., часть; сырья в таблице нет
+function tsvRows(text){const rows=[],t=String(text||'').replace(/\r\n?/g,'\n');let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"'&&f==='')q=true;
+  else if(c==='\t'){row.push(f);f=''}
+  else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}
+  else f+=c}
+ row.push(f);rows.push(row);return rows.map(r=>r.map(x=>x.replace(/ /g,' ').replace(/\s+/g,' ').trim()))}
+const TBL_COLS=[['order',/заявк/],['tech',/техкарт/],['customer',/заказчик/],['prod',/^изделие/],['prof',/профил/],['len',/длина/],['wid',/ширина/],['plan',/^заготовок/],['items',/^изделий/],['pm',/п\.м/],['fmt',/^формат/],['part',/^часть/]];
+const TBL_DEF={order:2,tech:3,customer:4,prod:5,prof:6,len:7,wid:8,plan:9,items:10,pm:13,fmt:14,part:15};
+const tblNum=v=>{v=S(v).replace(/[\s ]/g,'').replace(',','.');return /^\d+(?:\.\d+)?$/.test(v)?+v:NaN};
+const tblStr=v=>S(v).replace(/[\s ]/g,'');
+// профиль из «Т.В В», «ТВ», «Т.ВЕ» и т.п.: последняя буквенная группа 1-3 символа без начальной «Т»; В/В → B, Е → E, ВЕ → C (пятислойный)
+function tblPf(...cells){for(const c of cells){const m=/(?:^|[\s.!:;,\/])([A-Za-zА-Яа-яЁё]{1,3})[\s.!:;]*$/.exec(S(c).trim());if(!m)continue;
+  const L=m[1].toUpperCase().replace(/[АВЕКМНОРСТХУ]/g,ch=>LATIN[ch]).replace(/^T(?=[A-Z])/,'');const v=({B:'B',E:'E',BE:'C',EB:'C',C:'C'})[L];if(v)return v}return ''}
+// сколько заготовок выходит из ширины рулона: по п.м. из таблицы (план × длина ÷ п.м.), иначе формат ÷ ширина заготовки
+function tblNf(len,wid,plan,pm,fmt){let a=NaN,b=NaN;
+ if(len>0&&plan>0&&pm>0){const x=plan*len/1000/pm,r=Math.round(x);if(r>=1&&r<=99&&Math.abs(x-r)<=.03*r)a=r}
+ if(fmt>0&&wid>0){const x=Math.floor(fmt/wid+.05);if(x>=1&&x<=99)b=x}
+ return{nf:isNaN(a)?(isNaN(b)?'':String(b)):String(a),diff:!isNaN(a)&&!isNaN(b)&&a!==b?{a,b}:null}}
+// бланк «Техническая спецификация гофролинии» (лист «Печать_Бланки»): сетка ячеек, подписи слева, значения правее; слои идут колонками «Клеевой / Гофра / Клеевой / Гофра / Лицо».
+// Копируется весь лист или нужные бланки (их может быть несколько подряд): каждый бланк начинается со строки «ТЕХНИЧЕСКАЯ СПЕЦИФИКАЦИЯ». Здесь есть всё, в том числе сырьё, профиль и число заготовок по формату.
+const BL_LAB=[['size',/^размеры заготовки/],['plan',/^кол-?во заготовок,? ?шт/],['nfmt',/^кол-?во заготовок по формату/],['mass',/^масса заготовки/],['mark',/^марка$/],['dens',/^плотность/],['color',/^цвет слоя/],['maker',/^производитель/],['prof',/^профиль гофр/],['fmt',/^формат(?:,|$| )/]];
+const blNorm=x=>S(x).toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+const BL_TITLE=/техническая\s+спецификация/i;
+const isBlankSheet=rows=>rows.some(r=>r.some(x=>BL_TITLE.test(x)))||(rows.some(r=>r.some(x=>blNorm(x)==='марка'))&&rows.some(r=>r.some(x=>/^плотность/.test(blNorm(x)))));
+function blBlock(rows){
+ const F={},L={mark:[],dens:[],color:[],maker:[],prof:[],fmt:[]};let H=null;
+ for(const r of rows){const idx=[];r.forEach((x,j)=>{const k=blNorm(x);if(k==='клеевой'||k==='гофра'||k==='лицо')idx.push(j)});if(idx.length===5){H=idx;break}}
+ const cell=(re)=>{for(const r of rows)for(let j=0;j<r.length;j++){const m=r[j]&&re.exec(r[j]);if(m)return{r,j,m}}return null};
+ const nextVal=h=>h?S(h.r.slice(h.j+1).find(x=>x)||''):'';
+ const c1=cell(/^заказчик\s*:?\s*(.*)$/i);if(c1)F.customer=(c1.m[1]||nextVal(c1)).trim();
+ const c2=cell(/заяв\w*\.?\s*[№N#]?\s*([0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я\-\/]*)/i);if(c2)F.order=c2.m[1];
+ const c3=cell(/^т[кk]\s*[№N#:]?\s*([0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я\-]*)\s*$/i);if(c3)F.tk=c3.m[1].toUpperCase();else{const c=cell(/^т[кk]\s*[№N#:]?$/i);if(c)F.tk=nextVal(c).replace(/\s+/g,'').toUpperCase()}
+ const c4=cell(/дата\s+смены\s*:?\s*(\d{1,2}\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{2,4})/i);if(c4)F.date=c4.m[1];
+ for(const r of rows){
+  const hits=[];r.forEach((x,j)=>{const k=blNorm(x);if(!k)return;for(const [n,re] of BL_LAB)if(re.test(k)){hits.push({n,j});break}});
+  hits.forEach((h,i)=>{const end=i+1<hits.length?hits[i+1].j:r.length,vals=[];for(let j=h.j+1;j<end;j++)if(r[j])vals.push({j,v:r[j]});
+   const nums=vals.map(x=>tblNum(x.v)).filter(x=>!isNaN(x));
+   if(h.n==='size'){if(!('len' in F)&&nums.length>=2){F.len=nums[0];F.wid=nums[1]}}
+   else if(h.n==='plan'){if(!('plan' in F)&&nums.length)F.plan=nums[0]}
+   else if(h.n==='nfmt'){if(!('nf' in F)&&nums.length)F.nf=nums[0]}
+   else if(h.n==='mass'){if(!('mass' in F)&&nums.length)F.mass=nums[0]}
+   else if(L[h.n]&&!L[h.n].length)L[h.n]=vals})}
+ // значения слоёв по колонкам шапки; без шапки — по порядку: 5 значений — все слои, 3 — клеевой, гофра и лицо
+ const lay=vals=>{const o=['','','','',''];
+  if(H){const sp=Math.min(...H.slice(1).map((x,i)=>x-H[i]))/2;for(const x of vals){let k=0;H.forEach((h,i)=>{if(Math.abs(h-x.j)<Math.abs(H[k]-x.j))k=i});if(Math.abs(H[k]-x.j)<=sp&&!o[k])o[k]=x.v}}
+  else{const v=vals.map(x=>x.v);if(v.length>=5)v.slice(0,5).forEach((x,i)=>o[i]=x);else if(v.length===3){o[0]=v[0];o[1]=v[1];o[4]=v[2]}else v.forEach((x,i)=>o[i]=x)}
+  return o};
+ const A={};for(const k of Object.keys(L))A[k]=lay(L[k]);
+ const layers=[0,1,2,3,4].map(i=>({mark:A.mark[i],dens:A.dens[i],color:A.color[i],maker:A.maker[i],fmt:A.fmt[i]}));
+ return{F,layers,profile:L.prof.map(x=>x.v).join(' ').toUpperCase().replace(/[АВЕКМНОРСТХУ]/g,ch=>LATIN[ch])}}   // русские В, Е, С в профиле → латинские B, E, C
+function parseBlankSheet(rows,nowD){
+ const R={date:null,factDate:null,items:[],bad:[],extraFacts:[],src:'bl',area:'',tnotes:[]};
+ const starts=[];rows.forEach((r,i)=>{if(r.some(x=>BL_TITLE.test(x)))starts.push(i)});
+ const blocks=starts.length?starts.map((a,i)=>rows.slice(a,i+1<starts.length?starts[i+1]:rows.length)):[rows];
+ let n=0;
+ for(const b of blocks){const {F,layers,profile}=blBlock(b);if(!F.order&&!('plan' in F)&&!F.customer)continue;n++;
+  if(F.date&&!R.date)R.date=impDate(F.date,nowD||new Date());
+  const p={fields:{},layers,profile,checks:[]};const put=(k,v)=>{if(v!==undefined&&v!=='')p.fields[k]={v:String(v),s:1}};
+  put('customer',F.customer);put('order',F.order);put('tk',F.tk);put('size',F.len&&F.wid?F.len+'×'+F.wid:'');put('plan',F.plan);put('mass',F.mass);put('nfmt',F.nf);
+  const {o,warn}=ocrOrder(p,[]);
+  if(!(o.order&&+o.len>0&&+o.wid>0&&+o.plan>0&&o.customer)){R.bad.push({n,raw:[F.customer,F.order,F.tk].filter(Boolean).join(' ')||'бланк без данных'});continue}
+  warn.forEach(w=>R.tnotes.push('№'+n+': '+w));
+  R.items.push({n,customer:o.customer,order:o.order,tech:o.tech.toUpperCase(),len:o.len,wid:o.wid,plan:o.plan,fact:'',rm:o.rm,pf:o.pf,nf:o.nf,bw:o.bw,pt:'',src:'bl'})}
+ return R}
+function parseTable(text,nowD){return parseTableRows(tsvRows(text),nowD)}
+function parseTableRows(rows,nowD){nowD=nowD||new Date();
+ if(isBlankSheet(rows))return parseBlankSheet(rows,nowD);
+ let hi=-1,col={};
+ for(let i=0;i<Math.min(rows.length,40)&&hi<0;i++){const c={};rows[i].forEach((x,j)=>{const k=x.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,'');if(!k)return;for(const [n,re] of TBL_COLS)if(!(n in c)&&re.test(k)){c[n]=j;break}});
+  if('order' in c&&'tech' in c&&'len' in c&&'wid' in c&&'plan' in c){hi=i;col=c}}
+ const dataLike=r=>r.length>=10&&!isNaN(tblNum(r[TBL_DEF.order]))&&!isNaN(tblNum(r[TBL_DEF.len]))&&!isNaN(tblNum(r[TBL_DEF.wid]))&&!isNaN(tblNum(r[TBL_DEF.plan]));
+ if(hi<0){if(rows.filter(dataLike).length<1)return null;col=TBL_DEF}
+ const R={date:null,factDate:null,items:[],bad:[],extraFacts:[],src:'tbl',area:'',tnotes:[]};
+ for(const r of rows.slice(0,hi<0?0:hi)){const k=S(r[0]).toLowerCase().replace(/[:\s]/g,'');
+  if(k==='дата'&&!R.date){const c=r.slice(1).find(x=>/\d{1,2}\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{2,4}/.test(x));if(c)R.date=impDate(c,nowD)}
+  if(k==='участок'&&!R.area)R.area=S(r.slice(1).find(x=>x)||'')}
+ const g=(r,n)=>n in col?S(r[col[n]]):'';
+ let n=0;
+ for(const r of rows.slice(hi+1)){if(!r.some(x=>x))continue;
+  const ord=tblStr(g(r,'order')),len=tblNum(g(r,'len')),wid=tblNum(g(r,'wid')),plan=tblNum(g(r,'plan'));
+  if(!/\d/.test(ord)||!/^[0-9A-Za-zА-Яа-я\-\/]+$/.test(ord))continue;       // «Итого», служебные строки, пустые номера
+  n++;
+  if(!(len>0&&wid>0&&plan>0)){R.bad.push({n,raw:r.filter(x=>x).join(' ').slice(0,70)});continue}
+  const cu=g(r,'customer').replace(/\s+/g,' ');if(!cu){R.bad.push({n,raw:r.filter(x=>x).join(' ').slice(0,70)});continue}
+  const tk=tblStr(g(r,'tech')).toUpperCase(),nf=tblNf(len,wid,plan,tblNum(g(r,'pm')),tblNum(g(r,'fmt')));
+  if(nf.diff)R.tnotes.push('№'+n+': заготовок по формату по п.м. — '+nf.diff.a+', по формату — '+nf.diff.b+'; взято '+nf.diff.a+'.');
+  R.items.push({n,customer:cu,order:ord,tech:/^[-–—]+$/.test(tk)?'':tk,len:tblStr(g(r,'len')),wid:tblStr(g(r,'wid')),plan:String(plan),fact:'',
+   pf:tblPf(g(r,'prof'),g(r,'prod')),nf:nf.nf,pt:PTM(g(r,'part')),src:'tbl'})}
+ return R}
+// ---- автоприём из таблицы: скрипт в таблице раз в несколько минут кладёт в базу снимок листов («10_План_участка» и «Печать_Бланки»), приложение забирает его при синхронизации.
+// Снимок: {v:1, sheets:{plan:{name,rows}, blanks:{name,rows}}}, строка — список пар [номер колонки, значение] (пустые ячейки не передаются)
+function snapRows(rows){return(Array.isArray(rows)?rows:[]).map(r=>{const a=[];for(const c of(Array.isArray(r)?r:[])){if(Array.isArray(c)&&c.length>=2){const j=+c[0];if(j>=0&&j<400)a[j]=String(c[1]==null?'':c[1])}}
+  const o=[];for(let i=0;i<a.length;i++)o.push(a[i]===undefined?'':a[i].replace(/ /g,' ').replace(/\s+/g,' ').trim());return o})}
+function snapFromJson(txt){try{const o=JSON.parse(txt);return o&&o.v===1&&o.sheets&&typeof o.sheets==='object'?o:null}catch(e){return null}}
+// план + бланки → один список заданий: строки плана дополняются сырьём, профилем, «по формату» и массой из бланка (он точнее); бланки без строки в плане добавляются сами
+function parseSnapshot(snap,nowD){nowD=nowD||new Date();
+ const R={date:null,factDate:null,items:[],bad:[],extraFacts:[],src:'sheet',area:'',tnotes:[]};
+ const sh=snap&&snap.sheets||{};
+ const pr=sh.plan?snapRows(sh.plan.rows):[],br=sh.blanks?snapRows(sh.blanks.rows):[];
+ let plan=pr.length?parseTableRows(pr,nowD):null;if(plan&&plan.src!=='tbl')plan=null;
+ const bl=br.length&&isBlankSheet(br)?parseBlankSheet(br,nowD):null;
+ const used=new Set(),bi=bl?bl.items:[];
+ R.area=plan?plan.area:'';
+ R.date=(bl&&bl.date)||(plan&&plan.date)||null;
+ if(bl&&plan&&bl.date&&plan.date&&bl.date!==plan.date)R.tnotes.push('Дата в плане ('+plan.date.split('-').reverse().slice(0,2).join('.')+') и в бланках ('+bl.date.split('-').reverse().slice(0,2).join('.')+') разная: взята дата бланков.');
+ if(plan){for(const it of plan.items){const o=Object.assign({},it,{src:'sheet'}),b=bi.find(x=>!used.has(x)&&x.order===it.order&&(x.tech===it.tech||!x.tech||!it.tech));
+   if(b){used.add(b);for(const k of['rm','pf','nf','bw'])if(S(b[k]).trim())o[k]=b[k];o.hasBlank=true}
+   R.items.push(o)}
+  R.bad.push(...plan.bad);R.tnotes.push(...plan.tnotes)}
+ if(bl){for(const b of bi)if(!used.has(b))R.items.push(Object.assign({},b,{src:'sheet',hasBlank:true}));R.bad.push(...bl.bad);R.tnotes.push(...bl.tnotes)}
+ R.items.forEach((o,i)=>{o.n=i+1});
  return R}
 // one order out of free text: own "copy order" format, a line of the report list, or a message
 // "Денеб ООО 1085/574 / 1449×1279. 5200шт / Вес заготовки: 523,5 г"; the plan is read too, weight of one blank is optional
@@ -1375,7 +1494,7 @@ const lbDate=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.slice(8)+'.'+d.slice(5,7)+'.'+d.sl
 const lbColor=rm=>/бел/i.test(S(rm))?'Белый':'Бурый';   // «БЕЛ» в любой строке сырья - белый, иначе бурый
 const lbProf=pf=>({B:'B',E:'E',C:'BE'})[PF(pf)]||'';
 // значения для окна печати: всё, что известно о заказе; количество, кип, марка, дата отгрузки и логистика - пустые, их вводят руками
-const lbBase=(o,date)=>({oid:S(o.id),order:S(o.order),tech:S(o.tech).trim()||'-',part:'1',name:'Гофролист',size:[o.len,o.wid].map(lbNum).filter(Boolean).join(' × '),mark:'',prof:lbProf(o.pf),color:lbColor(o.rm),qty:'',kip:'',copies:'1',cm:false,tot:false,nolast:false,made:S(date),ship:'',dest:'VIKING',h:'',lay:'',str:'',cor:'',tape:'',err:''});
+const lbBase=(o,date)=>({oid:S(o.id),order:S(o.order),tech:S(o.tech).trim()||'-',part:PTM(o.pt)||'1',name:'Гофролист',size:[o.len,o.wid].map(lbNum).filter(Boolean).join(' × '),mark:'',prof:lbProf(o.pf),color:lbColor(o.rm),qty:'',kip:'',copies:'1',cm:false,tot:false,nolast:false,made:S(date),ship:'',dest:'VIKING',h:'',lay:'',str:'',cor:'',tape:'',err:''});
 const lbFrom=(o,date)=>{const b=lbBase(o,date),l=fixLb(o&&o.lb);if(l){LB_SAVE.forEach(k=>{if(k in l)b[k]=l[k]});b.cm=l.cm;b.nolast=l.nolast}return b};
 // листы: «1-6» и 6 копий - шесть листов с КИП 1/6 … 6/6 (без «из N» - просто 1 … 6); любой другой КИП печатается как есть на каждом листе
 function lbPlan(L){const cs=S(L.copies).trim(),c=cs===''?1:Number(cs.replace(',','.'));
@@ -1501,7 +1620,7 @@ setup(){
  const sheet=ref(''),open=ref(false),oc=ref(0),calcOpen=ref(false),syncInp=ref('');
  const W=reactive({bk0:'',mode:'new',layout:'one',more:false,ph:null,q:[],qi:0,step:0,id:null,err:'',o:{},auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:false}),dateF=reactive({isNew:false,v:'',err:false}),D=reactive({orig:null,date:'',m2:'',ord:'',sh:'',brak:'',err:''});
  const mMonth=ref(null),mSel=ref(null),dp=ref(null),instOff=ref(false),pend=ref(null);
- const impText=ref(''),impDt=ref(null),impErr=ref(''),impEl=ref(null);
+ const impText=ref(''),impDt=ref(null),impErr=ref(''),impEl=ref(null),impSnap=ref(null),inb=ref(null);   // impSnap — снимок таблицы вместо вставленного текста; inb — пришедший снимок, ждущий решения
 
  const theme=ref(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light');
  const TCOL={light:'#dde6ec',dark:'#0d1820'},mq=matchMedia('(prefers-color-scheme: dark)');
@@ -1737,7 +1856,7 @@ setup(){
   const src=[];db.reports.filter(x=>!x.del&&x.id!==r.id).forEach(x=>x.orders.forEach((o,i)=>{if(o.op==='1'&&isUnf(o))src.push({x,o,i})}));
   src.sort((a,b)=>a.x.date.localeCompare(b.x.date)||(a.x.u||0)-(b.x.u||0)||a.i-b.i).forEach(({x,o})=>{
     const left=r2(num(o.plan)-num(o.fact));
-    r.orders.push({id:uid(),customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:String(left),fact:'0',bq:'',bw:'',bkg:'',rm:S(o.rm),pf:PF(o.pf),nf:NFM(o.nf),op:''});
+    r.orders.push({id:uid(),customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:String(left),fact:'0',bq:'',bw:'',bkg:'',rm:S(o.rm),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),op:''});
     o.op='2';x.u=now();out.push({customer:o.customer,order:o.order,left})});
   if(out.length)r.u=now();return out}
  const carryMsg=c=>c.length===1?'Перенесён заказ '+c[0].customer+' '+c[0].order+': осталось '+fmt(c[0].left)+' шт':'Перенесено заказов: '+c.length+' (остатки по плану)';
@@ -1757,7 +1876,7 @@ setup(){
  const sure=(k,fn)=>{if(armed.value===k){armed.value='';fn()}else{armed.value=k;setTimeout(()=>{if(armed.value===k)armed.value=''},3000)}};
 
  const EOUT='cubic-bezier(.22,1,.36,1)';
- const show=k=>{const el=sheetEl.value,was=open.value&&el?el.offsetHeight:0;sheet.value=k;oc.value++;open.value=true;
+ const show=k=>{if(k!=='imp'&&k!=='impdup')impSnap.value=null;const el=sheetEl.value,was=open.value&&el?el.offsetHeight:0;sheet.value=k;oc.value++;open.value=true;
   if(was)nextTick(()=>{const now=el.offsetHeight;if(el.animate&&now&&Math.abs(now-was)>2&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))el.animate([{height:was+'px',overflow:'hidden'},{height:now+'px',overflow:'hidden'}],{duration:300,easing:EOUT})})};
  const close=()=>{if(open.value&&sheet.value==='lbl')lbSave();if(open.value&&sheet.value==='order'&&W.ph&&!photoKeep&&photoQ.value.length){say('Остальные фото пропущены: '+photoQ.value.length);photoQ.value=[]}const a=document.activeElement;if(a&&a.blur)a.blur();open.value=false;calcOpen.value=false};
  const sw=sheetSwipe(()=>sheetEl.value,()=>open.value,close,v=>{dragging.value=v});
@@ -1808,12 +1927,42 @@ setup(){
  function pickOpen(e){try{if(e.target.showPicker)e.target.showPicker()}catch(x){}}
  // смена суток при открытом приложении: пустой «сегодня» переезжает на новый день, открытый отчёт не трогаем (смена может идти за полночь)
  function rollDay(){const t=today(),o=nowDay.value;if(t===o)return;nowDay.value=t;if(!cur.value&&pend.value===o)pend.value=t}
- const impParsed=computed(()=>parseImport(impText.value));
+ const impParsed=computed(()=>impSnap.value?parseSnapshot(impSnap.value):parseImport(impText.value));
+ // снимок из таблицы приходит через базу синхронизации: узел «<код>-inm» (только номер снимка) опрашивается каждую минуту вместе с синхронизацией, сам снимок («<код>-in») скачивается один раз
+ const inbSeen=()=>{try{return localStorage.getItem('gofro-inb-seen')||''}catch(e){return ''}};
+ const inbMark=id=>{try{localStorage.setItem('gofro-inb-seen',id)}catch(e){}};
+ const inbWord=computed(()=>{const n=inb.value?inb.value.n:0,a=n%10,b=n%100;return b>=11&&b<=14?'заданий':a===1?'задание':a>=2&&a<=4?'задания':'заданий'});
+ async function inboxPoll(){if(!cfg.url||!cfg.code)return;
+  try{const m=await fetch(cfg.url+'/'+cfg.code+'-inm.json',{cache:'no-store'});if(!m.ok)return;const mj=await m.json();
+   if(!mj||typeof mj!=='object'||!mj.id)return;const id=String(mj.id);if(id===inbSeen()||(inb.value&&inb.value.id===id))return;
+   const r=await fetch(cfg.url+'/'+cfg.code+'-in.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+   if(!j||typeof j!=='object'||String(j.id)!==id||typeof j.data!=='string')return;
+   const snap=snapFromJson(j.data);if(!snap)return;const R=parseSnapshot(snap);if(!R.items.length)return;
+   inb.value={id,snap,n:R.items.length,date:R.date||''}}catch(e){}}
+ function openInbox(){if(!inb.value)return;impSnap.value=inb.value.snap;impText.value='';impDt.value=null;impErr.value='';show('imp')}
+ const inbHide=()=>{if(inb.value){inbMark(inb.value.id);inb.value=null}};
  const impNames=computed(()=>canonNames(impParsed.value.items.map(o=>o.customer),customers.value));
- const impOrders=computed(()=>impParsed.value.items.map(o=>Object.assign({},o,{was:o.customer,customer:impNames.value.get(o.customer)||o.customer})));
+ const impOrders=computed(()=>impParsed.value.items.map(o=>Object.assign({},o,{was:o.customer,customer:impNames.value.get(o.customer)||o.customer,rmv:S(o.rm).split('\n').join(' · ')})));
  const impDateEff=computed(()=>impDt.value||impParsed.value.date||impParsed.value.factDate||today());
- const impM2=computed(()=>Math.round(impOrders.value.reduce((t,o)=>t+area(o),0)*100)/100);
+ const impM2=computed(()=>Math.round(impOrders.value.reduce((t,o)=>t+area(o.src?Object.assign({},o,{fact:o.plan}):o),0)*100)/100);   // из таблицы приходит план, факта ещё нет: показываем площадь плана
  const impNotes=computed(()=>{const r=impParsed.value,n=[];
+  if(r.src==='sheet'){
+   if(!r.date)n.push('Даты в таблице не нашёл: выберите её выше.');
+   if(r.area&&nk(r.area)!==nk('ГА'))n.push('В таблице участок «'+r.area+'», а не «ГА»: проверьте, что это план гофроагрегата.');
+   r.tnotes.forEach(t=>n.push(t));
+   const N=r.items.length,k=r.items.filter(o=>{const t=techK(o.tech);return o.rm||t&&mem.value.rm.has(t)}).length;
+   if(N&&k<N)n.push('Сырьё есть у '+k+' из '+N+' заданий: у остальных бланк ещё не распечатан или техкарта новая.');
+   return n}
+  if(r.src==='bl'){
+   if(!r.date)n.push('Даты смены в бланке не нашёл: выберите её выше.');
+   r.tnotes.forEach(t=>n.push(t));return n}
+  if(r.src==='tbl'){
+   if(!r.date)n.push('Даты в таблице не нашёл: выберите её выше.');
+   if(r.area&&nk(r.area)!==nk('ГА'))n.push('В таблице участок «'+r.area+'», а не «ГА»: проверьте, что это план гофроагрегата.');
+   r.tnotes.forEach(t=>n.push(t));
+   const k=r.items.filter(o=>{const t=techK(o.tech);return o.rm||t&&mem.value.rm.has(t)}).length;
+   if(r.items.length&&k<r.items.length)n.push('Сырья в таблице нет'+(k?': по техкарте из прежних заказов подставлено у '+k+' из '+r.items.length+'.':'. Его нужно будет ввести или распознать по фото.'));
+   return n}
   if(!r.date&&!r.factDate)n.push('Дату в тексте не нашёл: выберите её выше.');
   else if(!r.date)n.push('Строки «План на …» нет: дата взята из «По факту».');
   if(r.date&&r.factDate&&r.date!==r.factDate)n.push('В «По факту» указана другая дата ('+dm(r.factDate)+'): взята дата из «План на».');
@@ -1821,7 +1970,7 @@ setup(){
   if(r.extraFacts.length)n.push('Лишние строки в «По факту»: '+r.extraFacts.map(x=>'№'+x).join(', ')+'.');
   return n});
  const dupInfo=computed(()=>{const rs=reports.value.filter(r=>r.date===impDateEff.value&&r.orders.length);return{n:rs.reduce((t,r)=>t+r.orders.length,0),m2:Math.round(rs.reduce((t,r)=>t+repTotal(r),0)*100)/100}});
- function openImport(){impText.value='';impDt.value=null;impErr.value='';show('imp');
+ function openImport(){impSnap.value=null;impText.value='';impDt.value=null;impErr.value='';show('imp');
   const miss=m=>{impErr.value=m;nextTick(()=>{if(impEl.value&&!impText.value)impEl.value.focus()})};
   try{navigator.clipboard.readText().then(t=>{t=String(t||'');if(sheet.value!=='imp'||impText.value)return;if(t.trim())impText.value=t;else miss('Буфер обмена пуст. Вставьте текст в поле ниже.')}).catch(()=>miss('Нет доступа к буферу обмена. Нажмите в поле и вставьте текст вручную.'))}
   catch(e){miss('Нет доступа к буферу обмена. Нажмите в поле и вставьте текст вручную.')}}
@@ -1834,15 +1983,37 @@ setup(){
   mMonth.value=date.slice(0,7);mSel.value=date;return{m2,ord,brak}}
  function applyImport(mode){const d=impDateEff.value,items=impOrders.value;if(!items.length)return;
   dropEmpty();
-  const mk=o=>({id:uid(),customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,fact:o.fact===''?'0':o.fact,bq:'',bw:'',bkg:''});
+  const tbl=impParsed.value.src==='tbl',bl=impParsed.value.src==='bl',sh=impParsed.value.src==='sheet',snapId=impSnap.value&&inb.value?inb.value.id:'';let upd=0;
+  // сырьё, профиль и «заготовок по формату» из таблицы или, если их там нет, по техкарте из прежних заказов (как при ручном вводе)
+  const mk=o=>{const tk=techK(o.tech),m=tk&&mem.value.rm.get(tk);return{id:uid(),customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,fact:o.fact===''?'0':o.fact,bq:'',bw:S(o.bw||''),bkg:'',
+   rm:S(o.rm||(m&&m.rm)||'').toUpperCase(),pf:PF(o.pf||(m&&m.pf)||''),nf:NFM(S(o.nf)!==''?o.nf:(m&&m.nf)||''),pt:PTM(o.pt)}};
   const same=db.reports.filter(r=>!r.del&&r.date===d);let r=null,added=0,skipped=0;
   if(mode==='merge'){
    r=same.filter(x=>x.orders.length).sort((a,b)=>(b.u||0)-(a.u||0))[0]||null;
-   if(r){const key=o=>[nk(o.customer),o.order,o.tech,o.len,o.wid,o.plan,o.fact].join('|'),have=new Set(same.flatMap(x=>x.orders).map(key));
-    items.map(mk).forEach(o=>{if(have.has(key(o)))skipped++;else{r.orders.push(o);have.add(key(o));added++}});if(added)r.u=now()}}
+   if(r){const all=same.flatMap(x=>x.orders);
+    if(bl){   // бланк: данные точнее плана, поэтому у уже имеющихся заказов (по номеру заявки и техкарте) обновляются сырьё, профиль, «по формату» и вес; нет такого заказа — добавляется
+     const used=new Set();
+     items.forEach(o=>{const same2=all.filter(x=>x.order===o.order&&(x.tech===o.tech||!x.tech||!o.tech)),hit=same2.find(x=>!used.has(x));
+      if(hit){const m=mk(o);used.add(hit);if(m.rm)hit.rm=m.rm;if(m.pf)hit.pf=m.pf;if(m.nf)hit.nf=m.nf;if(m.bw)hit.bw=m.bw;upd++}
+      else if(same2.length)skipped++;else{r.orders.push(mk(o));added++}});
+     if(upd||added)same.forEach(x=>{x.u=now()})}
+    else if(sh){   // снимок таблицы, может приходить много раз: заказ, уже имеющийся в отчёте, не задваивается; пустые поля (сырьё, профиль, «по формату», вес, часть) дополняются,
+     // а значения из готового бланка (hasBlank) точнее прежних, поэтому заменяют их; план, размеры и факт не трогаются
+     const used=new Set();
+     items.forEach(o=>{const cand=all.filter(x=>x.order===o.order&&(x.tech===o.tech||!x.tech||!o.tech)),hit=cand.find(x=>!used.has(x));
+      if(hit){used.add(hit);const m=mk(o);let ch=false;for(const k of['rm','pf','nf','bw','pt']){if(!m[k]||S(hit[k])===m[k])continue;if(!S(hit[k]).trim()||(o.hasBlank&&k!=='pt')){hit[k]=m[k];ch=true}}if(ch)upd++}
+      else if(cand.length)skipped++;else{r.orders.push(mk(o));added++}});
+     if(upd||added)same.forEach(x=>{x.u=now()})}
+    else if(tbl){   // план из таблицы: у заказа может быть несколько частей с одинаковыми данными, поэтому считаем повторы: сколько таких уже есть, столько строк пропускаем
+     const key=o=>[nk(o.customer),o.order,o.tech,o.len,o.wid,o.plan].join('|'),have=new Map();all.forEach(o=>have.set(key(o),(have.get(key(o))||0)+1));
+     items.map(mk).forEach(o=>{const k=key(o),c=have.get(k)||0;if(c>0){have.set(k,c-1);skipped++}else{r.orders.push(o);added++}});if(added)r.u=now()}
+    else{const key=o=>[nk(o.customer),o.order,o.tech,o.len,o.wid,o.plan,o.fact].join('|'),have=new Set(all.map(key));
+     items.map(mk).forEach(o=>{if(have.has(key(o)))skipped++;else{r.orders.push(o);have.add(key(o));added++}});if(added)r.u=now()}}}
   if(!r){same.forEach(x=>{x.del=true;x.u=now()});r={id:uid(),date:d,orders:items.map(mk),u:now()};db.reports.push(r);added=r.orders.length}
   items.forEach(o=>addCust(o.customer));
   db.cur=r.id;pend.value=null;tab.value='rep';pg.value='rep';db.mode='day';
+  if(snapId){inbMark(snapId);inb.value=null}
+  if(tbl||bl||sh){close();say((bl?'Из бланка: '+(upd?'обновлено '+upd+', ':''):'Из таблицы: '+(sh&&upd?'дополнено '+upd+', ':''))+'добавлено '+added+' зак.'+(skipped?', повторов пропущено '+skipped:'')+'. Факт и брак вводятся по ходу смены');return}   // это план без факта: месяц не трогаем (день попадёт в него при «Закончить отчёт»)
   const t=syncDay(d);close();
   say(mode==='merge'?'Объединено: добавлено '+added+(skipped?', повторов пропущено '+skipped:'')+'. В месяце: '+fmt(+t.m2)+' м²':'Импорт: '+added+' зак., '+fmt(+t.m2)+' м²')}
  function startReport(){const d=viewDate.value;let r=db.reports.find(x=>!x.del&&x.date===d&&!x.orders.length);
@@ -1983,7 +2154,7 @@ setup(){
  function commitOrder(keep){
   const o=Object.assign({},W.o),r=cur.value;if(!r)return;
   o.customer=o.customer.trim().replace(/\s+/g,' ');const kn=customers.value.find(c=>c.toLowerCase()===o.customer.toLowerCase());if(kn)o.customer=kn;
-  ['order','tech','len','wid','plan','fact','bq','bw','bkg'].forEach(k=>{o[k]=S(o[k]).replace(/\s+/g,'')});Object.assign(o,brakOut({bq:o.bq,bw:o.bw,bkg:o.bkg},S(W.bk0)));o.tech=o.tech.toUpperCase();o.rm=S(o.rm).split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n').toUpperCase();o.pf=PF(o.pf);o.nf=NFM(o.nf);if(W.layout==='six'&&!o.bq&&W.auto.bw)o.bw='';
+  ['order','tech','len','wid','plan','fact','bq','bw','bkg'].forEach(k=>{o[k]=S(o[k]).replace(/\s+/g,'')});Object.assign(o,brakOut({bq:o.bq,bw:o.bw,bkg:o.bkg},S(W.bk0)));o.tech=o.tech.toUpperCase();o.rm=S(o.rm).split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n').toUpperCase();o.pf=PF(o.pf);o.nf=NFM(o.nf);o.pt=PTM(o.pt);if(W.layout==='six'&&!o.bq&&W.auto.bw)o.bw='';
   const ex=W.mode==='edit'&&r.orders.find(x=>x.id===W.id);
   if(ex){if(S(ex.fact)!==o.fact||S(ex.plan)!==o.plan)o.op='';Object.assign(ex,o)}else r.orders.push(Object.assign({id:uid()},o));
   r.u=now();addCust(o.customer);
@@ -2139,7 +2310,7 @@ setup(){
    for(const [k,key] of [['reports','id'],['days','date'],['customers','n'],['plans','month'],['arch','id']]){const m=mergeBy(db[k],norm[k],key);if(m.list)db[k]=m.list;if(m.push)push=true}
    if(!cur.value&&!pend.value){const tr=todayRep();if(tr)db.cur=tr.id}
    if(push){const w=await fetch(ep,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({reports:db.reports,days:db.days,customers:db.customers,plans:db.plans,arch:db.arch,t:now()})});if(!w.ok)throw new Error('Не удалось записать: '+w.status)}
-   cfg.last=now();sync.status='ok';if(manual)say('Синхронизировано')}
+   cfg.last=now();sync.status='ok';if(manual)say('Синхронизировано');inboxPoll()}
   catch(e){sync.status='err';sync.msg=String(e.message||e);if(manual)say('Ошибка синхронизации')}
   finally{sync.busy=false}}
 
@@ -2201,7 +2372,7 @@ setup(){
  const willArch=id=>{const r=cur.value;return canArch(r&&r.orders.find(x=>x.id===id))};
  function archOrd(id){const r=cur.value,i=r?r.orders.findIndex(x=>x.id===id):-1;if(i<0)return false;const o=r.orders[i],nm='«'+o.customer+' '+o.order+'»';
   if(!canArch(o)){say('У заказа '+nm+' уже есть факт: в архив убирают только заказы без факта');return false}
-  const a={id:uid(),date:r.date,u:now(),del:false,o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm),pf:PF(o.pf),nf:NFM(o.nf)}};
+  const a={id:uid(),date:r.date,u:now(),del:false,o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt)}};
   db.arch.push(a);r.orders.splice(i,1);r.u=now();
   showToast({msg:'Заказ '+nm+' убран в архив',act:'Отменить'},6000);undo={k:'ar',rid:r.id,o,i,aid:a.id};return true}
  function archBack(aid){const r=cur.value,a=db.arch.find(x=>x.id===aid&&!x.del);if(!r||!a)return;
@@ -2409,7 +2580,7 @@ setup(){
   addEventListener('online',go);setInterval(go,60000);syncNow(false);
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
- return{ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
+ return{inb,inbWord,inboxPoll,openInbox,inbHide,impSnap,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
   reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
@@ -2427,6 +2598,7 @@ template:`
   <Transition :name="swn" mode="out-in" @before-enter="resetScroll">
    <section v-if="view==='rep'" key="rep" class="dv rep">
     <div class="head"><div class="hl"><div class="hrow"><h1 class="dtw"><span class="dt">План на {{ dm(viewDate) }}</span><input class="dpk" type="date" :value="viewDate" @change="pickDate" @click="pickOpen" aria-label="Выбрать дату"></h1><button v-if="archN" type="button" class="btn ico ha" :aria-label="'Архив заказов: '+archN" @click="openArch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i class="bd">{{ archN }}</i></button></div><button v-if="viewDate!==nowDay" type="button" class="tdy" @click="toToday">Сегодня, {{ dm(nowDay) }}</button></div></div>
+    <div v-if="inb" class="inb g" role="status"><button type="button" class="inbo" @click="openInbox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M9.5 10v9.5"/></svg><span class="inbt"><b>Из таблицы</b><small>{{ inb.n }} {{ inbWord }}<template v-if="inb.date"> · на {{ dm(inb.date) }}</template></small></span><span class="inbg">Открыть</span></button><button type="button" class="inbx" aria-label="Скрыть" @click="inbHide">×</button></div>
     <template v-if="cur">
      <div class="sa">
      <div class="g total"><span class="tl">Произведено<br>за смену</span><strong class="tn">{{ fmt(total+liveM2) }}<small>м²</small></strong><div class="tb"><span>Погонаж</span><b>{{ fmt(totalLm+liveLm) }} м</b></div><div class="tb t2"><span>Брак<template v-if="curWaste>0"> (в т.ч. отходы {{ fmt(curWaste) }})</template></span><b>{{ fmt(totalBrak+liveBrk) }} кг</b></div></div>
@@ -2658,22 +2830,22 @@ template:`
    <div v-if="dateF.isNew" class="row"><button class="btn" @click="openImport">Импорт из буфера обмена</button></div>
   </template>
   <template v-else-if="sheet==='imp'">
-   <div class="top2"><button class="ghost" @click="close">Отмена</button><b>Импорт из буфера</b><span></span></div>
-   <label style="margin-top:10px">Текст отчёта<textarea ref="impEl" v-model="impText" rows="4" autocomplete="off" name="x19" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocapitalize="off" placeholder="Вставьте сюда текст: «План на 05.10 … По факту …»"></textarea></label>
-   <p v-if="impErr&&!impText" class="hint err">{{ impErr }}</p>
-   <div v-if="impText.trim()" class="imp">
+   <div class="top2"><button class="ghost" @click="close">Отмена</button><b>{{ impSnap?'Из таблицы':'Импорт из буфера' }}</b><span></span></div>
+   <label v-if="!impSnap" style="margin-top:10px">Текст отчёта или строки таблицы<textarea ref="impEl" v-model="impText" rows="4" autocomplete="off" name="x19" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocapitalize="off" placeholder="Вставьте сюда текст: «План на 05.10 … По факту …»"></textarea></label>
+   <p v-if="impErr&&!impText&&!impSnap" class="hint err">{{ impErr }}</p>
+   <div v-if="impSnap||impText.trim()" class="imp">
     <label>Дата отчёта<input type="date" :value="impDateEff" @input="impDt=$event.target.value"></label>
-    <div v-for="o in impOrders" :key="o.n" class="or"><span class="n">{{ o.n }}</span><span class="m"><b class="nm"><span class="cu">{{ o.customer }}</span><span class="on">{{ o.order }}/{{ o.tech||'-' }}</span></b><small>{{ o.len }}×{{ o.wid }} · план {{ o.plan }} · факт {{ o.fact===''?'—':o.fact }}</small><small v-if="o.was!==o.customer" class="fix">исправлено по списку, было: {{ o.was }}</small></span><span class="a">{{ fmt(area(o)) }} м²</span></div>
+    <div v-for="o in impOrders" :key="o.n" class="or"><span class="n">{{ o.n }}</span><span class="m"><b class="nm"><span class="cu">{{ o.customer }}</span><span class="on">{{ o.order }}/{{ o.tech||'-' }}</span></b><small>{{ o.len }}×{{ o.wid }} · план {{ o.plan }}<template v-if="o.src"><template v-if="o.nf&&o.nf!=='1'"> · {{ o.nf }} по формату</template><template v-if="o.pf"> · {{ o.pf }}</template><template v-if="o.pt&&o.pt!=='1'"> · часть {{ o.pt }}</template></template><template v-else> · факт {{ o.fact===''?'—':o.fact }}</template></small><small v-if="o.rmv" class="rmv">{{ o.rmv }}</small><small v-if="o.was!==o.customer" class="fix">исправлено по списку, было: {{ o.was }}</small></span><span class="a">{{ fmt(area(o.src?{len:o.len,wid:o.wid,fact:o.plan}:o)) }} м²</span></div>
     <p v-for="b in imp.bad" :key="'b'+b.n" class="hint err">№{{ b.n }} не разобран: «{{ b.raw }}»</p>
     <p v-for="t in impNotes" :key="t" class="hint" style="margin:6px 0">{{ t }}</p>
     <p v-if="!impOrders.length" class="hint err">Не нашёл ни одного заказа. Проверьте текст.</p>
-    <div class="stk"><div v-if="impOrders.length" class="tot2">Итого: <b>{{ fmt(impM2) }} м²</b> · заказов: {{ impOrders.length }}</div><div class="row"><button class="btn pri" :disabled="!impOrders.length" @click="importGo">Создать отчёт</button></div></div>
+    <div class="stk"><div v-if="impOrders.length" class="tot2">{{ imp.src?'План':'Итого' }}: <b>{{ fmt(impM2) }} м²</b> · заказов: {{ impOrders.length }}</div><div class="row"><button class="btn pri" :disabled="!impOrders.length" @click="importGo">Создать отчёт</button></div></div>
    </div>
   </template>
   <template v-else-if="sheet==='impdup'">
    <div class="top2"><button class="ghost" @click="show('imp')">Назад</button><b>Отчёт уже есть</b><span></span></div>
    <h2>За {{ dayTxt(impDateEff) }} отчёт уже есть</h2>
-   <div class="tot2">В приложении: <b>{{ dupInfo.n }}</b> зак., <b>{{ fmt(dupInfo.m2) }} м²</b><br>Из буфера: <b>{{ impOrders.length }}</b> зак., <b>{{ fmt(impM2) }} м²</b></div>
+   <div class="tot2">В приложении: <b>{{ dupInfo.n }}</b> зак., <b>{{ fmt(dupInfo.m2) }} м²</b><br>{{ impSnap?'Из таблицы':'Из буфера' }}: <b>{{ impOrders.length }}</b> зак., <b>{{ fmt(impM2) }} м²</b></div>
    <div class="row"><button class="btn dng" @click="applyImport('replace')">Заменить</button><button class="btn pri" @click="applyImport('merge')">Объединить</button></div>
    <div class="row"><button class="btn" @click="close">Отмена</button></div>
    <p class="hint" style="margin-top:12px">Заменить: прежний отчёт за эту дату удалится. Объединить: новые заказы добавятся к нему, одинаковые пропустятся.</p>
