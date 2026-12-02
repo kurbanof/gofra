@@ -72,7 +72,7 @@ html.kbd .fabm,html.kbd .fabs{opacity:0;pointer-events:none}
 .drw{position:fixed;left:0;top:0;bottom:0;z-index:7;width:min(88vw,380px);display:flex;flex-direction:column;visibility:hidden;transform:translateX(-103%);transition:transform .3s var(--eo),visibility 0s .3s;background:var(--noise),color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--edge);border-radius:0 28px 28px 0;box-shadow:inset -1px 0 0 var(--hi),14px 0 48px var(--sh);outline:none;touch-action:pan-y}
 .drw.open{visibility:visible;transform:none;transition:transform .3s var(--eo),visibility 0s}
 .dwh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 6px 22px}
-.dwh b{font-size:24px;font-weight:700}
+.dwh b{font-size:24px;font-weight:700}.vw{display:flex;align-items:baseline;gap:10px;min-width:0}.vern{color:var(--mut);font-size:12px;font-weight:500}
 .dwx{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font:inherit;font-size:24px;line-height:1;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dwb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .fab-enter-active,.fab-leave-active{transition:opacity .3s ease,transform .3s var(--eo)}
@@ -188,7 +188,7 @@ h2{font-size:20px;margin:18px 0 10px;font-weight:700}
 .olist.dragging .oc:not(.drag){pointer-events:none}.olist.dragging,.olist.dragging *{cursor:grabbing!important}.olist.dragging .ox{opacity:0!important}
 .or{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:16px;background:var(--fld)}
 .or .m{flex:1;min-width:0}.or .m b{display:block;overflow-wrap:anywhere}.or small{display:block;color:var(--mut);font-size:13px}
-.top2+.imp{margin-top:10px}.inb{display:flex;align-items:stretch;margin:12px 0;padding:0;overflow:hidden}.inbo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 6px 12px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.inbt{flex:1;min-width:0}.inbt b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inbt small{display:block;color:var(--mut);font-size:13px}.inbg{flex:none;font-weight:700;color:#d8923a}.inbx{flex:none;width:44px;border:0;background:none;color:var(--mut);font-size:24px;cursor:pointer}
+.top2+.imp{margin-top:10px}.hbs{display:flex;align-items:center;gap:4px;flex:0 0 auto}
 .m b.nm{display:flex;flex-wrap:wrap;column-gap:.3em;min-width:0;overflow:hidden;overflow-wrap:normal}.nm .cu{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm .on{flex:0 1 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tot2{margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:var(--fld);font-size:15px}
 .prev{padding:16px;margin-top:18px}
@@ -330,7 +330,10 @@ html.kbd .sheet .row{margin-top:8px}
 label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px;transition:margin .3s var(--eo)}
 textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:15px;line-height:1.35;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:16px;padding:12px 14px;resize:none;max-height:28vh}
 .hint.err{color:#c0392b;margin:6px 0}.or .fix{color:#c27d1f}
-.imp .or{padding:8px 10px;margin-bottom:6px;gap:10px}.imp .or .n{width:26px;height:26px;font-size:13px}
+.orw{margin-bottom:6px}.orw .or{position:relative;width:100%;margin-bottom:0;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .3s var(--eo),opacity .3s var(--eo)}.orw .or:active{transform:scale(.99)}.orw.has .or{opacity:.62}.orc{position:absolute;right:10px;bottom:5px;width:12px;height:12px;color:var(--mut);transition:transform .3s var(--eo)}.orw.open .orc{transform:rotate(180deg)}
+.orx{margin:4px 0 0;padding:10px 12px 12px;border-radius:14px;background:var(--fld);animation:orxin .3s var(--eo)}@keyframes orxin{from{opacity:0;transform:translateY(-4px)}}
+.orx dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 14px;margin:0 0 10px;font-size:14px}.orx dt{color:var(--mut)}.orx dd{margin:0;text-align:right;overflow-wrap:anywhere}.orx .rl{display:block}.orx .btn{width:100%}.orh{margin:0;text-align:center;color:var(--mut);font-size:14px}
+.imp .or{padding:8px 10px;margin-bottom:6px;gap:10px}.imp .orw .or{margin-bottom:0}.imp .or .n{width:26px;height:26px;font-size:13px}
 .imp .or .m b{font-size:14px;font-weight:600}.imp .or small{font-size:12px}.imp .or .a{font-size:14px}
 .imp input[type=date]{font-size:17px;padding:10px 14px}
 .stk{--sb:calc(18px + env(safe-area-inset-bottom,0px));position:sticky;bottom:calc(var(--sb)*-1);z-index:2;margin:0 -18px calc(var(--sb)*-1);padding:18px 18px var(--sb);background:linear-gradient(transparent,var(--bg) 18px)}
@@ -1939,10 +1942,14 @@ setup(){
    if(!j||typeof j!=='object'||String(j.id)!==id||typeof j.data!=='string')return;
    const snap=snapFromJson(j.data);if(!snap)return;const R=parseSnapshot(snap);if(!R.items.length)return;
    inb.value={id,snap,n:R.items.length,date:R.date||''}}catch(e){}}
- function openInbox(){if(!inb.value)return;impSnap.value=inb.value.snap;impText.value='';impDt.value=null;impErr.value='';show('imp')}
+ function openInbox(){if(!inb.value)return;impOpen.value=0;impSnap.value=inb.value.snap;impText.value='';impDt.value=null;impErr.value='';show('imp')}
  const inbHide=()=>{if(inb.value){inbMark(inb.value.id);inb.value=null}};
  const impNames=computed(()=>canonNames(impParsed.value.items.map(o=>o.customer),customers.value));
- const impOrders=computed(()=>impParsed.value.items.map(o=>Object.assign({},o,{was:o.customer,customer:impNames.value.get(o.customer)||o.customer,rmv:S(o.rm).split('\n').join(' · ')})));
+ const impSame=(x,o)=>x.order===o.order&&(x.tech===o.tech||!x.tech||!o.tech)&&(!x.pt||!o.pt||x.pt===o.pt);   // тот же заказ в отчёте: заявка и техкарта совпадают, часть — если указана
+ const impOpen=ref(0);   // какое задание в окне импорта развёрнуто (номер строки)
+ const impOrders=computed(()=>{const all=reports.value.filter(r=>r.date===impDateEff.value).flatMap(r=>r.orders),used=new Set();
+  return impParsed.value.items.map(o=>{let has=false;if(o.src){const hit=all.find(x=>!used.has(x)&&impSame(x,o));if(hit){used.add(hit);has=true}}   // строки с одинаковыми данными (части заказа) занимают каждая по одному заказу из отчёта
+   return Object.assign({},o,{was:o.customer,customer:impNames.value.get(o.customer)||o.customer,rmv:S(o.rm).split('\n').join(' · '),rml:S(o.rm).split('\n').filter(Boolean),has})})});
  const impDateEff=computed(()=>impDt.value||impParsed.value.date||impParsed.value.factDate||today());
  const impM2=computed(()=>Math.round(impOrders.value.reduce((t,o)=>t+area(o.src?Object.assign({},o,{fact:o.plan}):o),0)*100)/100);   // из таблицы приходит план, факта ещё нет: показываем площадь плана
  const impNotes=computed(()=>{const r=impParsed.value,n=[];
@@ -1970,10 +1977,12 @@ setup(){
   if(r.extraFacts.length)n.push('Лишние строки в «По факту»: '+r.extraFacts.map(x=>'№'+x).join(', ')+'.');
   return n});
  const dupInfo=computed(()=>{const rs=reports.value.filter(r=>r.date===impDateEff.value&&r.orders.length);return{n:rs.reduce((t,r)=>t+r.orders.length,0),m2:Math.round(rs.reduce((t,r)=>t+repTotal(r),0)*100)/100}});
- function openImport(){impSnap.value=null;impText.value='';impDt.value=null;impErr.value='';show('imp');
+ function openImport(){impOpen.value=0;impSnap.value=null;impText.value='';impDt.value=null;impErr.value='';show('imp');
   const miss=m=>{impErr.value=m;nextTick(()=>{if(impEl.value&&!impText.value)impEl.value.focus()})};
   try{navigator.clipboard.readText().then(t=>{t=String(t||'');if(sheet.value!=='imp'||impText.value)return;if(t.trim())impText.value=t;else miss('Буфер обмена пуст. Вставьте текст в поле ниже.')}).catch(()=>miss('Нет доступа к буферу обмена. Нажмите в поле и вставьте текст вручную.'))}
   catch(e){miss('Нет доступа к буферу обмена. Нажмите в поле и вставьте текст вручную.')}}
+ function impKeep(){say('Отчёт оставлен как есть');close()}   // ничего не добавляется и не меняется; значок «Из таблицы» остаётся, чтобы вернуться к заданиям позже
+ function impAddOne(n){const o=impOrders.value.find(x=>x.n===n);if(!o||o.has||!o.src)return;applyImport('merge',n)}
  function importGo(){if(!impOrders.value.length)return;
   if(reports.value.some(r=>r.date===impDateEff.value&&r.orders.length))show('impdup');else applyImport('replace')}
  function syncDay(date){const rs=db.reports.filter(x=>!x.del&&x.date===date),m2=String(r2(rs.reduce((t,x)=>t+repTotal(x),0))),ord=String(rs.reduce((t,x)=>t+ordN(x),0)),bk=r2(rs.reduce((t,x)=>t+repBrak(x),0)),brak=bk>0?String(bk):'',ex=db.days.find(x=>x.date===date);
@@ -1981,9 +1990,9 @@ setup(){
   else if(ex)Object.assign(ex,{m2,ord,sh:'1',brak,ba:true,del:false,u:now()});
   else db.days.push({date,m2,ord,sh:'1',brak,ba:true,u:now()});
   mMonth.value=date.slice(0,7);mSel.value=date;return{m2,ord,brak}}
- function applyImport(mode){const d=impDateEff.value,items=impOrders.value;if(!items.length)return;
+ function applyImport(mode,only){const d=impDateEff.value,items=only==null?impOrders.value:impOrders.value.filter(o=>o.n===only);if(!items.length)return;
   dropEmpty();
-  const tbl=impParsed.value.src==='tbl',bl=impParsed.value.src==='bl',sh=impParsed.value.src==='sheet',snapId=impSnap.value&&inb.value?inb.value.id:'';let upd=0;
+  const tbl=impParsed.value.src==='tbl',bl=impParsed.value.src==='bl',sh=impParsed.value.src==='sheet',snapId=impSnap.value&&inb.value?inb.value.id:'';let upd=0;const one=only!=null;
   // сырьё, профиль и «заготовок по формату» из таблицы или, если их там нет, по техкарте из прежних заказов (как при ручном вводе)
   const mk=o=>{const tk=techK(o.tech),m=tk&&mem.value.rm.get(tk);return{id:uid(),customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,fact:o.fact===''?'0':o.fact,bq:'',bw:S(o.bw||''),bkg:'',
    rm:S(o.rm||(m&&m.rm)||'').toUpperCase(),pf:PF(o.pf||(m&&m.pf)||''),nf:NFM(S(o.nf)!==''?o.nf:(m&&m.nf)||''),pt:PTM(o.pt)}};
@@ -2000,7 +2009,7 @@ setup(){
     else if(sh){   // снимок таблицы, может приходить много раз: заказ, уже имеющийся в отчёте, не задваивается; пустые поля (сырьё, профиль, «по формату», вес, часть) дополняются,
      // а значения из готового бланка (hasBlank) точнее прежних, поэтому заменяют их; план, размеры и факт не трогаются
      const used=new Set();
-     items.forEach(o=>{const cand=all.filter(x=>x.order===o.order&&(x.tech===o.tech||!x.tech||!o.tech)),hit=cand.find(x=>!used.has(x));
+     items.forEach(o=>{const cand=all.filter(x=>impSame(x,o)),hit=cand.find(x=>!used.has(x));
       if(hit){used.add(hit);const m=mk(o);let ch=false;for(const k of['rm','pf','nf','bw','pt']){if(!m[k]||S(hit[k])===m[k])continue;if(!S(hit[k]).trim()||(o.hasBlank&&k!=='pt')){hit[k]=m[k];ch=true}}if(ch)upd++}
       else if(cand.length)skipped++;else{r.orders.push(mk(o));added++}});
      if(upd||added)same.forEach(x=>{x.u=now()})}
@@ -2012,8 +2021,12 @@ setup(){
   if(!r){same.forEach(x=>{x.del=true;x.u=now()});r={id:uid(),date:d,orders:items.map(mk),u:now()};db.reports.push(r);added=r.orders.length}
   items.forEach(o=>addCust(o.customer));
   db.cur=r.id;pend.value=null;tab.value='rep';pg.value='rep';db.mode='day';
-  if(snapId){inbMark(snapId);inb.value=null}
-  if(tbl||bl||sh){close();say((bl?'Из бланка: '+(upd?'обновлено '+upd+', ':''):'Из таблицы: '+(sh&&upd?'дополнено '+upd+', ':''))+'добавлено '+added+' зак.'+(skipped?', повторов пропущено '+skipped:'')+'. Факт и брак вводятся по ходу смены');return}   // это план без факта: месяц не трогаем (день попадёт в него при «Закончить отчёт»)
+  if(snapId&&!one){inbMark(snapId);inb.value=null}
+  if(one){   // одно задание: окно остаётся открытым, чтобы добавить следующее; когда все задания в отчёте — окно закрывается, а значок «Из таблицы» гаснет
+   impOpen.value=0;const o=items[0];say((added?'Добавлено: ':'Уже было: ')+o.customer+' '+o.order+'/'+(o.tech||'-'));
+   if(!impOrders.value.some(x=>!x.has)){if(snapId){inbMark(snapId);inb.value=null}close()}
+   return}
+  if(tbl||bl||sh){close();const ps=[];if(upd)ps.push((bl?'обновлено ':'дополнено ')+upd);if(added)ps.push('добавлено '+added);if(skipped)ps.push('повторов пропущено '+skipped);say((bl?'Из бланка: ':'Из таблицы: ')+(ps.join(', ')||'нового нет')+'.'+(added?' Факт и брак вводятся по ходу смены':''));return}   // это план без факта: месяц не трогаем (день попадёт в него при «Закончить отчёт»)
   const t=syncDay(d);close();
   say(mode==='merge'?'Объединено: добавлено '+added+(skipped?', повторов пропущено '+skipped:'')+'. В месяце: '+fmt(+t.m2)+' м²':'Импорт: '+added+' зак., '+fmt(+t.m2)+' м²')}
  function startReport(){const d=viewDate.value;let r=db.reports.find(x=>!x.del&&x.date===d&&!x.orders.length);
@@ -2580,7 +2593,7 @@ setup(){
   addEventListener('online',go);setInterval(go,60000);syncNow(false);
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
- return{inb,inbWord,inboxPoll,openInbox,inbHide,impSnap,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
+ return{inb,inbWord,inboxPoll,openInbox,inbHide,impSnap,impOpen,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
   reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
@@ -2597,8 +2610,7 @@ template:`
   <div v-if="showInst" class="g inst"><span>{{ desk?'Установите приложение на компьютер':'Добавьте приложение на главный экран' }}</span><button class="btn sm pri" @click="doInstall">{{ desk?'Установить':'Добавить' }}</button><button class="x" @click="offInst" aria-label="Скрыть">×</button></div>
   <Transition :name="swn" mode="out-in" @before-enter="resetScroll">
    <section v-if="view==='rep'" key="rep" class="dv rep">
-    <div class="head"><div class="hl"><div class="hrow"><h1 class="dtw"><span class="dt">План на {{ dm(viewDate) }}</span><input class="dpk" type="date" :value="viewDate" @change="pickDate" @click="pickOpen" aria-label="Выбрать дату"></h1><button v-if="archN" type="button" class="btn ico ha" :aria-label="'Архив заказов: '+archN" @click="openArch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i class="bd">{{ archN }}</i></button></div><button v-if="viewDate!==nowDay" type="button" class="tdy" @click="toToday">Сегодня, {{ dm(nowDay) }}</button></div></div>
-    <div v-if="inb" class="inb g" role="status"><button type="button" class="inbo" @click="openInbox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M9.5 10v9.5"/></svg><span class="inbt"><b>Из таблицы</b><small>{{ inb.n }} {{ inbWord }}<template v-if="inb.date"> · на {{ dm(inb.date) }}</template></small></span><span class="inbg">Открыть</span></button><button type="button" class="inbx" aria-label="Скрыть" @click="inbHide">×</button></div>
+    <div class="head"><div class="hl"><div class="hrow"><h1 class="dtw"><span class="dt">План на {{ dm(viewDate) }}</span><input class="dpk" type="date" :value="viewDate" @change="pickDate" @click="pickOpen" aria-label="Выбрать дату"></h1><div class="hbs"><button v-if="inb" type="button" class="btn ico ha" :aria-label="'Из таблицы: '+inb.n+' '+inbWord" @click="openInbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M9.5 10v9.5"/></svg><i class="bd">{{ inb.n }}</i></button><button v-if="archN" type="button" class="btn ico ha" :aria-label="'Архив заказов: '+archN" @click="openArch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i class="bd">{{ archN }}</i></button></div></div><button v-if="viewDate!==nowDay" type="button" class="tdy" @click="toToday">Сегодня, {{ dm(nowDay) }}</button></div></div>
     <template v-if="cur">
      <div class="sa">
      <div class="g total"><span class="tl">Произведено<br>за смену</span><strong class="tn">{{ fmt(total+liveM2) }}<small>м²</small></strong><div class="tb"><span>Погонаж</span><b>{{ fmt(totalLm+liveLm) }} м</b></div><div class="tb t2"><span>Брак<template v-if="curWaste>0"> (в т.ч. отходы {{ fmt(curWaste) }})</template></span><b>{{ fmt(totalBrak+liveBrk) }} кг</b></div></div>
@@ -2755,7 +2767,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><b>Меню</b><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 49</small></span><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
   <div class="dwb">
     <div class="blk">
     <h2>Отчёты</h2>
@@ -2830,16 +2842,37 @@ template:`
    <div v-if="dateF.isNew" class="row"><button class="btn" @click="openImport">Импорт из буфера обмена</button></div>
   </template>
   <template v-else-if="sheet==='imp'">
-   <div class="top2"><button class="ghost" @click="close">Отмена</button><b>{{ impSnap?'Из таблицы':'Импорт из буфера' }}</b><span></span></div>
+   <div class="top2"><button class="ghost" @click="close">Отмена</button><b>{{ impSnap?'Из таблицы':'Импорт из буфера' }}</b><button v-if="impSnap&&inb" type="button" class="ghost" @click="inbHide();close()">Скрыть</button><span v-else></span></div>
    <label v-if="!impSnap" style="margin-top:10px">Текст отчёта или строки таблицы<textarea ref="impEl" v-model="impText" rows="4" autocomplete="off" name="x19" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocapitalize="off" placeholder="Вставьте сюда текст: «План на 05.10 … По факту …»"></textarea></label>
    <p v-if="impErr&&!impText&&!impSnap" class="hint err">{{ impErr }}</p>
    <div v-if="impSnap||impText.trim()" class="imp">
     <label>Дата отчёта<input type="date" :value="impDateEff" @input="impDt=$event.target.value"></label>
-    <div v-for="o in impOrders" :key="o.n" class="or"><span class="n">{{ o.n }}</span><span class="m"><b class="nm"><span class="cu">{{ o.customer }}</span><span class="on">{{ o.order }}/{{ o.tech||'-' }}</span></b><small>{{ o.len }}×{{ o.wid }} · план {{ o.plan }}<template v-if="o.src"><template v-if="o.nf&&o.nf!=='1'"> · {{ o.nf }} по формату</template><template v-if="o.pf"> · {{ o.pf }}</template><template v-if="o.pt&&o.pt!=='1'"> · часть {{ o.pt }}</template></template><template v-else> · факт {{ o.fact===''?'—':o.fact }}</template></small><small v-if="o.rmv" class="rmv">{{ o.rmv }}</small><small v-if="o.was!==o.customer" class="fix">исправлено по списку, было: {{ o.was }}</small></span><span class="a">{{ fmt(area(o.src?{len:o.len,wid:o.wid,fact:o.plan}:o)) }} м²</span></div>
+    <div v-for="o in impOrders" :key="o.n" class="orw" :class="{open:impOpen===o.n,has:o.has}">
+     <button type="button" class="or" :aria-expanded="impOpen===o.n" @click="impOpen=impOpen===o.n?0:o.n"><span class="n">{{ o.has?'✓':o.n }}</span><span class="m"><b class="nm"><span class="cu">{{ o.customer }}</span><span class="on">{{ o.order }}/{{ o.tech||'-' }}</span></b><small>{{ o.len }}×{{ o.wid }} · план {{ o.plan }}<template v-if="o.src"><template v-if="o.nf&&o.nf!=='1'"> · {{ o.nf }} по формату</template><template v-if="o.pf"> · {{ o.pf }}</template><template v-if="o.pt&&o.pt!=='1'"> · часть {{ o.pt }}</template></template><template v-else> · факт {{ o.fact===''?'—':o.fact }}</template></small><small v-if="o.rmv" class="rmv">{{ o.rmv }}</small><small v-if="o.was!==o.customer" class="fix">исправлено по списку, было: {{ o.was }}</small></span><span class="a">{{ fmt(area(o.src?{len:o.len,wid:o.wid,fact:o.plan}:o)) }} м²</span><svg class="orc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+     <div v-if="impOpen===o.n" class="orx">
+      <dl>
+       <dt>Заказчик</dt><dd>{{ o.customer }}</dd>
+       <dt>Заявка / техкарта</dt><dd>{{ o.order }} / {{ o.tech||'—' }}</dd>
+       <dt>Заготовка, мм</dt><dd>{{ o.len }} × {{ o.wid }}</dd>
+       <dt>План, шт</dt><dd>{{ o.plan }}</dd>
+       <template v-if="o.src">
+        <dt>По формату, шт</dt><dd>{{ o.nf||'—' }}</dd>
+        <dt>Профиль</dt><dd>{{ o.pf||'—' }}</dd>
+        <dt>Часть</dt><dd>{{ o.pt||'—' }}</dd>
+        <dt>Вес заготовки, г</dt><dd>{{ o.bw||'—' }}</dd>
+       </template>
+       <template v-else><dt>Факт, шт</dt><dd>{{ o.fact===''?'—':o.fact }}</dd></template>
+       <dt>Площадь{{ o.src?' по плану':'' }}</dt><dd>{{ fmt(area(o.src?{len:o.len,wid:o.wid,fact:o.plan}:o)) }} м²</dd>
+       <dt>Сырьё</dt><dd><template v-if="o.rml.length"><span v-for="(l,k) in o.rml" :key="k" class="rl">{{ l }}</span></template><template v-else>—</template></dd>
+      </dl>
+      <p v-if="o.has" class="orh">Уже в отчёте</p>
+      <button v-else-if="o.src" type="button" class="btn pri" @click="impAddOne(o.n)">Добавить в отчёт</button>
+     </div>
+    </div>
     <p v-for="b in imp.bad" :key="'b'+b.n" class="hint err">№{{ b.n }} не разобран: «{{ b.raw }}»</p>
     <p v-for="t in impNotes" :key="t" class="hint" style="margin:6px 0">{{ t }}</p>
     <p v-if="!impOrders.length" class="hint err">Не нашёл ни одного заказа. Проверьте текст.</p>
-    <div class="stk"><div v-if="impOrders.length" class="tot2">{{ imp.src?'План':'Итого' }}: <b>{{ fmt(impM2) }} м²</b> · заказов: {{ impOrders.length }}</div><div class="row"><button class="btn pri" :disabled="!impOrders.length" @click="importGo">Создать отчёт</button></div></div>
+    <div class="stk"><div v-if="impOrders.length" class="tot2">{{ imp.src?'План':'Итого' }}: <b>{{ fmt(impM2) }} м²</b> · заказов: {{ impOrders.length }}</div><div class="row"><button class="btn pri" :disabled="!impOrders.length" @click="importGo">{{ impSnap?'Добавить все':'Создать отчёт' }}</button></div></div>
    </div>
   </template>
   <template v-else-if="sheet==='impdup'">
@@ -2847,7 +2880,7 @@ template:`
    <h2>За {{ dayTxt(impDateEff) }} отчёт уже есть</h2>
    <div class="tot2">В приложении: <b>{{ dupInfo.n }}</b> зак., <b>{{ fmt(dupInfo.m2) }} м²</b><br>{{ impSnap?'Из таблицы':'Из буфера' }}: <b>{{ impOrders.length }}</b> зак., <b>{{ fmt(impM2) }} м²</b></div>
    <div class="row"><button class="btn dng" @click="applyImport('replace')">Заменить</button><button class="btn pri" @click="applyImport('merge')">Объединить</button></div>
-   <div class="row"><button class="btn" @click="close">Отмена</button></div>
+   <div class="row"><button class="btn" @click="impKeep">Оставить как есть</button></div>
    <p class="hint" style="margin-top:12px">Заменить: прежний отчёт за эту дату удалится. Объединить: новые заказы добавятся к нему, одинаковые пропустятся.</p>
   </template>
   <template v-else-if="sheet==='order'">
