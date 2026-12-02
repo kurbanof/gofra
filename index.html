@@ -281,7 +281,7 @@ pre{margin:0 0 12px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 ui-
 .bx{display:grid;grid-template-columns:repeat(var(--dn),minmax(0,1fr));column-gap:2px;margin:6px 0 0 42px}
 .bx span{display:flex;justify-content:center;min-width:0;font-size:11px;color:var(--mut)}.bx em{flex:none;font-style:normal;white-space:nowrap}
 .bkey{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mut)}.bkey i{display:block;width:14px;border-top:1px solid var(--ink);opacity:.55}
-.seg{display:flex;gap:8px;margin:16px 0 12px}.seg .btn{flex:1;transition:border-color .3s ease,box-shadow .3s ease}.seg .btn.on{border-color:#d8923a;box-shadow:0 0 0 1px #d8923a inset}
+.imp .seg{margin:12px 0 10px}.seg{display:flex;gap:8px;margin:16px 0 12px}.seg .btn{flex:1;transition:border-color .3s ease,box-shadow .3s ease}.seg .btn.on{border-color:#d8923a;box-shadow:0 0 0 1px #d8923a inset}
 .rk{margin:0 0 12px}.rk .rh{display:flex;justify-content:space-between;gap:10px;font-size:15px}.rk .rn{min-width:0;overflow-wrap:anywhere;font-weight:500}.rk .rh b{white-space:nowrap}
 .rb{display:block;height:6px;margin:5px 0 3px;border-radius:3px;background:rgba(216,146,58,.18);overflow:hidden}.rb i{display:block;height:100%;border-radius:0 3px 3px 0;background:#d8923a}
 .rk small{display:block;font-size:13px;color:var(--mut)}.nb{white-space:nowrap}
@@ -1879,7 +1879,7 @@ setup(){
  const sure=(k,fn)=>{if(armed.value===k){armed.value='';fn()}else{armed.value=k;setTimeout(()=>{if(armed.value===k)armed.value=''},3000)}};
 
  const EOUT='cubic-bezier(.22,1,.36,1)';
- const show=k=>{if(k!=='imp'&&k!=='impdup')impSnap.value=null;const el=sheetEl.value,was=open.value&&el?el.offsetHeight:0;sheet.value=k;oc.value++;open.value=true;
+ const show=k=>{if(k!=='imp'&&k!=='impdup'){impSnap.value=null;impTab.value=''}const el=sheetEl.value,was=open.value&&el?el.offsetHeight:0;sheet.value=k;oc.value++;open.value=true;
   if(was)nextTick(()=>{const now=el.offsetHeight;if(el.animate&&now&&Math.abs(now-was)>2&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))el.animate([{height:was+'px',overflow:'hidden'},{height:now+'px',overflow:'hidden'}],{duration:300,easing:EOUT})})};
  const close=()=>{if(open.value&&sheet.value==='lbl')lbSave();if(open.value&&sheet.value==='order'&&W.ph&&!photoKeep&&photoQ.value.length){say('Остальные фото пропущены: '+photoQ.value.length);photoQ.value=[]}const a=document.activeElement;if(a&&a.blur)a.blur();open.value=false;calcOpen.value=false};
  const sw=sheetSwipe(()=>sheetEl.value,()=>open.value,close,v=>{dragging.value=v});
@@ -1932,26 +1932,32 @@ setup(){
  function rollDay(){const t=today(),o=nowDay.value;if(t===o)return;nowDay.value=t;if(!cur.value&&pend.value===o)pend.value=t}
  const impParsed=computed(()=>impSnap.value?parseSnapshot(impSnap.value):parseImport(impText.value));
  // снимок из таблицы приходит через базу синхронизации: узел «<код>-inm» (только номер снимка) опрашивается каждую минуту вместе с синхронизацией, сам снимок («<код>-in») скачивается один раз
- const inbSeen=()=>{try{return localStorage.getItem('gofro-inb-seen')||''}catch(e){return ''}};
- const inbMark=id=>{try{localStorage.setItem('gofro-inb-seen',id)}catch(e){}};
- const inbWord=computed(()=>{const n=inb.value?inb.value.n:0,a=n%10,b=n%100;return b>=11&&b<=14?'заданий':a===1?'задание':a>=2&&a<=4?'задания':'заданий'});
+ // последняя полученная от таблицы копия хранится на устройстве (gofro-inb-last): значок «Из таблицы» после первой копии не пропадает ни после добавления заданий, ни после перезапуска
+ const inbPut=(id,data)=>{const snap=snapFromJson(data);if(!snap)return false;const R=parseSnapshot(snap);if(!R.items.length)return false;inb.value={id:String(id),snap,n:R.items.length,date:R.date||''};return true};
+ try{const c=JSON.parse(localStorage.getItem('gofro-inb-last')||'null');if(c&&typeof c==='object'&&c.id&&typeof c.data==='string')inbPut(c.id,c.data)}catch(e){}
+ const inbLeft=computed(()=>{const b=inb.value;if(!b)return 0;const R=parseSnapshot(b.snap),all=reports.value.filter(r=>r.date===(b.date||R.date||today())).flatMap(r=>r.orders),used=new Set();let n=0;   // сколько заданий копии ещё не в отчёте (по той же дате)
+  R.items.forEach(o=>{const hit=all.find(x=>!used.has(x)&&impSame(x,o));if(hit)used.add(hit);else n++});return n});
  async function inboxPoll(){if(!cfg.url||!cfg.code)return;
   try{const m=await fetch(cfg.url+'/'+cfg.code+'-inm.json',{cache:'no-store'});if(!m.ok)return;const mj=await m.json();
-   if(!mj||typeof mj!=='object'||!mj.id)return;const id=String(mj.id);if(id===inbSeen()||(inb.value&&inb.value.id===id))return;
+   if(!mj||typeof mj!=='object'||!mj.id)return;const id=String(mj.id);if(inb.value&&inb.value.id===id)return;
    const r=await fetch(cfg.url+'/'+cfg.code+'-in.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
    if(!j||typeof j!=='object'||String(j.id)!==id||typeof j.data!=='string')return;
-   const snap=snapFromJson(j.data);if(!snap)return;const R=parseSnapshot(snap);if(!R.items.length)return;
-   inb.value={id,snap,n:R.items.length,date:R.date||''}}catch(e){}}
- function openInbox(){if(!inb.value)return;impOpen.value=0;impSnap.value=inb.value.snap;impText.value='';impDt.value=null;impErr.value='';show('imp')}
- const inbHide=()=>{if(inb.value){inbMark(inb.value.id);inb.value=null}};
+   if(inbPut(id,j.data)){try{localStorage.setItem('gofro-inb-last',JSON.stringify({id,data:j.data}))}catch(e){}}}catch(e){}}
+ function openInbox(){if(!inb.value)return;impOpen.value=0;impSnap.value=inb.value.snap;impText.value='';impDt.value=null;impErr.value='';
+  const g=impGroups.value;impTab.value=g.plan.some(o=>!o.has)||!g.blank.some(o=>!o.has)?'plan':'blank';   // открываем ту группу, где есть что добавить (сначала «Из плана»)
+  show('imp')}
  const impNames=computed(()=>canonNames(impParsed.value.items.map(o=>o.customer),customers.value));
  const impSame=(x,o)=>x.order===o.order&&(x.tech===o.tech||!x.tech||!o.tech)&&(!x.pt||!o.pt||x.pt===o.pt);   // тот же заказ в отчёте: заявка и техкарта совпадают, часть — если указана
  const impOpen=ref(0);   // какое задание в окне импорта развёрнуто (номер строки)
+ const impTab=ref('');   // группа в окне «Из таблицы»: 'plan' — задания только с первой страницы (плана), 'blank' — те, у которых уже есть бланк с бумагой; '' — без деления (импорт из буфера)
  const impOrders=computed(()=>{const all=reports.value.filter(r=>r.date===impDateEff.value).flatMap(r=>r.orders),used=new Set();
   return impParsed.value.items.map(o=>{let has=false;if(o.src){const hit=all.find(x=>!used.has(x)&&impSame(x,o));if(hit){used.add(hit);has=true}}   // строки с одинаковыми данными (части заказа) занимают каждая по одному заказу из отчёта
    return Object.assign({},o,{was:o.customer,customer:impNames.value.get(o.customer)||o.customer,rmv:S(o.rm).split('\n').join(' · '),rml:S(o.rm).split('\n').filter(Boolean),has})})});
+ const impGroups=computed(()=>{const a=impOrders.value;return{plan:a.filter(o=>!o.hasBlank),blank:a.filter(o=>o.hasBlank)}});
+ const impShown=computed(()=>impSnap.value&&impTab.value?impGroups.value[impTab.value]:impOrders.value);   // что видно в окне: «Добавить все», итог и «Отчёт уже есть» считают именно это
+ const impSrc=computed(()=>impSnap.value?'Из таблицы'+(impTab.value==='blank'?' (с бланком)':impTab.value==='plan'?' (из плана)':''):'Из буфера');
  const impDateEff=computed(()=>impDt.value||impParsed.value.date||impParsed.value.factDate||today());
- const impM2=computed(()=>Math.round(impOrders.value.reduce((t,o)=>t+area(o.src?Object.assign({},o,{fact:o.plan}):o),0)*100)/100);   // из таблицы приходит план, факта ещё нет: показываем площадь плана
+ const impM2=computed(()=>Math.round(impShown.value.reduce((t,o)=>t+area(o.src?Object.assign({},o,{fact:o.plan}):o),0)*100)/100);   // из таблицы приходит план, факта ещё нет: показываем площадь плана
  const impNotes=computed(()=>{const r=impParsed.value,n=[];
   if(r.src==='sheet'){
    if(!r.date)n.push('Даты в таблице не нашёл: выберите её выше.');
@@ -1977,22 +1983,22 @@ setup(){
   if(r.extraFacts.length)n.push('Лишние строки в «По факту»: '+r.extraFacts.map(x=>'№'+x).join(', ')+'.');
   return n});
  const dupInfo=computed(()=>{const rs=reports.value.filter(r=>r.date===impDateEff.value&&r.orders.length);return{n:rs.reduce((t,r)=>t+r.orders.length,0),m2:Math.round(rs.reduce((t,r)=>t+repTotal(r),0)*100)/100}});
- function openImport(){impOpen.value=0;impSnap.value=null;impText.value='';impDt.value=null;impErr.value='';show('imp');
+ function openImport(){impOpen.value=0;impSnap.value=null;impTab.value='';impText.value='';impDt.value=null;impErr.value='';show('imp');
   const miss=m=>{impErr.value=m;nextTick(()=>{if(impEl.value&&!impText.value)impEl.value.focus()})};
   try{navigator.clipboard.readText().then(t=>{t=String(t||'');if(sheet.value!=='imp'||impText.value)return;if(t.trim())impText.value=t;else miss('Буфер обмена пуст. Вставьте текст в поле ниже.')}).catch(()=>miss('Нет доступа к буферу обмена. Нажмите в поле и вставьте текст вручную.'))}
   catch(e){miss('Нет доступа к буферу обмена. Нажмите в поле и вставьте текст вручную.')}}
  function impKeep(){say('Отчёт оставлен как есть');close()}   // ничего не добавляется и не меняется; значок «Из таблицы» остаётся, чтобы вернуться к заданиям позже
  function impAddOne(n){const o=impOrders.value.find(x=>x.n===n);if(!o||o.has||!o.src)return;applyImport('merge',n)}
- function importGo(){if(!impOrders.value.length)return;
+ function importGo(){if(!impShown.value.length)return;
   if(reports.value.some(r=>r.date===impDateEff.value&&r.orders.length))show('impdup');else applyImport('replace')}
  function syncDay(date){const rs=db.reports.filter(x=>!x.del&&x.date===date),m2=String(r2(rs.reduce((t,x)=>t+repTotal(x),0))),ord=String(rs.reduce((t,x)=>t+ordN(x),0)),bk=r2(rs.reduce((t,x)=>t+repBrak(x),0)),brak=bk>0?String(bk):'',ex=db.days.find(x=>x.date===date);
   if(ex&&!ex.del){ex.m2=m2;ex.ord=ord;if(ex.ba)ex.brak=brak;ex.u=now()}
   else if(ex)Object.assign(ex,{m2,ord,sh:'1',brak,ba:true,del:false,u:now()});
   else db.days.push({date,m2,ord,sh:'1',brak,ba:true,u:now()});
   mMonth.value=date.slice(0,7);mSel.value=date;return{m2,ord,brak}}
- function applyImport(mode,only){const d=impDateEff.value,items=only==null?impOrders.value:impOrders.value.filter(o=>o.n===only);if(!items.length)return;
+ function applyImport(mode,only){const d=impDateEff.value,items=only==null?impShown.value:impOrders.value.filter(o=>o.n===only);if(!items.length)return;
   dropEmpty();
-  const tbl=impParsed.value.src==='tbl',bl=impParsed.value.src==='bl',sh=impParsed.value.src==='sheet',snapId=impSnap.value&&inb.value?inb.value.id:'';let upd=0;const one=only!=null;
+  const tbl=impParsed.value.src==='tbl',bl=impParsed.value.src==='bl',sh=impParsed.value.src==='sheet';let upd=0;const one=only!=null;
   // сырьё, профиль и «заготовок по формату» из таблицы или, если их там нет, по техкарте из прежних заказов (как при ручном вводе)
   const mk=o=>{const tk=techK(o.tech),m=tk&&mem.value.rm.get(tk);return{id:uid(),customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,fact:o.fact===''?'0':o.fact,bq:'',bw:S(o.bw||''),bkg:'',
    rm:S(o.rm||(m&&m.rm)||'').toUpperCase(),pf:PF(o.pf||(m&&m.pf)||''),nf:NFM(S(o.nf)!==''?o.nf:(m&&m.nf)||''),pt:PTM(o.pt)}};
@@ -2021,10 +2027,9 @@ setup(){
   if(!r){same.forEach(x=>{x.del=true;x.u=now()});r={id:uid(),date:d,orders:items.map(mk),u:now()};db.reports.push(r);added=r.orders.length}
   items.forEach(o=>addCust(o.customer));
   db.cur=r.id;pend.value=null;tab.value='rep';pg.value='rep';db.mode='day';
-  if(snapId&&!one){inbMark(snapId);inb.value=null}
-  if(one){   // одно задание: окно остаётся открытым, чтобы добавить следующее; когда все задания в отчёте — окно закрывается, а значок «Из таблицы» гаснет
+  if(one){   // одно задание: окно остаётся открытым, чтобы добавить следующее; когда все задания в отчёте — окно закрывается (значок «Из таблицы» остаётся)
    impOpen.value=0;const o=items[0];say((added?'Добавлено: ':'Уже было: ')+o.customer+' '+o.order+'/'+(o.tech||'-'));
-   if(!impOrders.value.some(x=>!x.has)){if(snapId){inbMark(snapId);inb.value=null}close()}
+   if(!impOrders.value.some(x=>!x.has))close()
    return}
   if(tbl||bl||sh){close();const ps=[];if(upd)ps.push((bl?'обновлено ':'дополнено ')+upd);if(added)ps.push('добавлено '+added);if(skipped)ps.push('повторов пропущено '+skipped);say((bl?'Из бланка: ':'Из таблицы: ')+(ps.join(', ')||'нового нет')+'.'+(added?' Факт и брак вводятся по ходу смены':''));return}   // это план без факта: месяц не трогаем (день попадёт в него при «Закончить отчёт»)
   const t=syncDay(d);close();
@@ -2313,7 +2318,7 @@ setup(){
   try{if(s.indexOf('gofro:')===0){const k=JSON.parse(atob(s.slice(6)));u=k.u;c=k.c}else if(/^https?:\/\//.test(s)){u=s;c=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,'0')).join('')}}catch(e){}
   if(!u||!c){say('Введите адрес базы (https://…) или ключ подключения');return}
   cfg.url=u.replace(/\/+$/,'');cfg.code=c;syncInp.value='';syncNow(true)}
- const syncOff=()=>{cfg.url='';cfg.code='';cfg.last=0;sync.status='';close()};
+ const syncOff=()=>{cfg.url='';cfg.code='';cfg.last=0;sync.status='';inb.value=null;try{localStorage.removeItem('gofro-inb-last')}catch(e){}close()};
  async function syncNow(manual){
   if(!cfg.url||!cfg.code||sync.busy)return;sync.busy=true;
   try{const ep=cfg.url+'/'+cfg.code+'.json';
@@ -2593,7 +2598,7 @@ setup(){
   addEventListener('online',go);setInterval(go,60000);syncNow(false);
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
- return{inb,inbWord,inboxPoll,openInbox,inbHide,impSnap,impOpen,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
+ return{inb,inbLeft,inboxPoll,openInbox,impSnap,impOpen,impTab,impGroups,impShown,impSrc,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
   reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
@@ -2610,7 +2615,7 @@ template:`
   <div v-if="showInst" class="g inst"><span>{{ desk?'Установите приложение на компьютер':'Добавьте приложение на главный экран' }}</span><button class="btn sm pri" @click="doInstall">{{ desk?'Установить':'Добавить' }}</button><button class="x" @click="offInst" aria-label="Скрыть">×</button></div>
   <Transition :name="swn" mode="out-in" @before-enter="resetScroll">
    <section v-if="view==='rep'" key="rep" class="dv rep">
-    <div class="head"><div class="hl"><div class="hrow"><h1 class="dtw"><span class="dt">План на {{ dm(viewDate) }}</span><input class="dpk" type="date" :value="viewDate" @change="pickDate" @click="pickOpen" aria-label="Выбрать дату"></h1><div class="hbs"><button v-if="inb" type="button" class="btn ico ha" :aria-label="'Из таблицы: '+inb.n+' '+inbWord" @click="openInbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M9.5 10v9.5"/></svg><i class="bd">{{ inb.n }}</i></button><button v-if="archN" type="button" class="btn ico ha" :aria-label="'Архив заказов: '+archN" @click="openArch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i class="bd">{{ archN }}</i></button></div></div><button v-if="viewDate!==nowDay" type="button" class="tdy" @click="toToday">Сегодня, {{ dm(nowDay) }}</button></div></div>
+    <div class="head"><div class="hl"><div class="hrow"><h1 class="dtw"><span class="dt">План на {{ dm(viewDate) }}</span><input class="dpk" type="date" :value="viewDate" @change="pickDate" @click="pickOpen" aria-label="Выбрать дату"></h1><div class="hbs"><button v-if="inb" type="button" class="btn ico ha" :aria-label="inbLeft?'Из таблицы: не добавлено '+inbLeft:'Из таблицы'" @click="openInbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M9.5 10v9.5"/></svg><i v-if="inbLeft" class="bd">{{ inbLeft }}</i></button><button v-if="archN" type="button" class="btn ico ha" :aria-label="'Архив заказов: '+archN" @click="openArch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i class="bd">{{ archN }}</i></button></div></div><button v-if="viewDate!==nowDay" type="button" class="tdy" @click="toToday">Сегодня, {{ dm(nowDay) }}</button></div></div>
     <template v-if="cur">
      <div class="sa">
      <div class="g total"><span class="tl">Произведено<br>за смену</span><strong class="tn">{{ fmt(total+liveM2) }}<small>м²</small></strong><div class="tb"><span>Погонаж</span><b>{{ fmt(totalLm+liveLm) }} м</b></div><div class="tb t2"><span>Брак<template v-if="curWaste>0"> (в т.ч. отходы {{ fmt(curWaste) }})</template></span><b>{{ fmt(totalBrak+liveBrk) }} кг</b></div></div>
@@ -2767,7 +2772,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 49</small></span><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 51</small></span><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
   <div class="dwb">
     <div class="blk">
     <h2>Отчёты</h2>
@@ -2842,12 +2847,14 @@ template:`
    <div v-if="dateF.isNew" class="row"><button class="btn" @click="openImport">Импорт из буфера обмена</button></div>
   </template>
   <template v-else-if="sheet==='imp'">
-   <div class="top2"><button class="ghost" @click="close">Отмена</button><b>{{ impSnap?'Из таблицы':'Импорт из буфера' }}</b><button v-if="impSnap&&inb" type="button" class="ghost" @click="inbHide();close()">Скрыть</button><span v-else></span></div>
+   <div class="top2"><button class="ghost" @click="close">Отмена</button><b>{{ impSnap?'Из таблицы':'Импорт из буфера' }}</b><span></span></div>
    <label v-if="!impSnap" style="margin-top:10px">Текст отчёта или строки таблицы<textarea ref="impEl" v-model="impText" rows="4" autocomplete="off" name="x19" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocapitalize="off" placeholder="Вставьте сюда текст: «План на 05.10 … По факту …»"></textarea></label>
    <p v-if="impErr&&!impText&&!impSnap" class="hint err">{{ impErr }}</p>
    <div v-if="impSnap||impText.trim()" class="imp">
     <label>Дата отчёта<input type="date" :value="impDateEff" @input="impDt=$event.target.value"></label>
-    <div v-for="o in impOrders" :key="o.n" class="orw" :class="{open:impOpen===o.n,has:o.has}">
+    <div v-if="impSnap" class="seg"><button type="button" class="btn sm" :class="{on:impTab==='plan'}" :aria-pressed="impTab==='plan'" @click="impTab='plan';impOpen=0">Из плана · {{ impGroups.plan.length }}</button><button type="button" class="btn sm" :class="{on:impTab==='blank'}" :aria-pressed="impTab==='blank'" @click="impTab='blank';impOpen=0">С бланком · {{ impGroups.blank.length }}</button></div>
+    <p v-if="impSnap&&impTab&&!impShown.length" class="hint" style="margin:6px 0">{{ impTab==='blank'?'Заданий с бланком пока нет.':'Заданий без бланка нет.' }}</p>
+    <div v-for="o in impShown" :key="o.n" class="orw" :class="{open:impOpen===o.n,has:o.has}">
      <button type="button" class="or" :aria-expanded="impOpen===o.n" @click="impOpen=impOpen===o.n?0:o.n"><span class="n">{{ o.has?'✓':o.n }}</span><span class="m"><b class="nm"><span class="cu">{{ o.customer }}</span><span class="on">{{ o.order }}/{{ o.tech||'-' }}</span></b><small>{{ o.len }}×{{ o.wid }} · план {{ o.plan }}<template v-if="o.src"><template v-if="o.nf&&o.nf!=='1'"> · {{ o.nf }} по формату</template><template v-if="o.pf"> · {{ o.pf }}</template><template v-if="o.pt&&o.pt!=='1'"> · часть {{ o.pt }}</template></template><template v-else> · факт {{ o.fact===''?'—':o.fact }}</template></small><small v-if="o.rmv" class="rmv">{{ o.rmv }}</small><small v-if="o.was!==o.customer" class="fix">исправлено по списку, было: {{ o.was }}</small></span><span class="a">{{ fmt(area(o.src?{len:o.len,wid:o.wid,fact:o.plan}:o)) }} м²</span><svg class="orc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
      <div v-if="impOpen===o.n" class="orx">
       <dl>
@@ -2872,13 +2879,13 @@ template:`
     <p v-for="b in imp.bad" :key="'b'+b.n" class="hint err">№{{ b.n }} не разобран: «{{ b.raw }}»</p>
     <p v-for="t in impNotes" :key="t" class="hint" style="margin:6px 0">{{ t }}</p>
     <p v-if="!impOrders.length" class="hint err">Не нашёл ни одного заказа. Проверьте текст.</p>
-    <div class="stk"><div v-if="impOrders.length" class="tot2">{{ imp.src?'План':'Итого' }}: <b>{{ fmt(impM2) }} м²</b> · заказов: {{ impOrders.length }}</div><div class="row"><button class="btn pri" :disabled="!impOrders.length" @click="importGo">{{ impSnap?'Добавить все':'Создать отчёт' }}</button></div></div>
+    <div class="stk"><div v-if="impShown.length" class="tot2">{{ imp.src?'План':'Итого' }}: <b>{{ fmt(impM2) }} м²</b> · заказов: {{ impShown.length }}</div><div class="row"><button class="btn pri" :disabled="!impShown.length" @click="importGo">{{ impSnap?'Добавить все':'Создать отчёт' }}</button></div></div>
    </div>
   </template>
   <template v-else-if="sheet==='impdup'">
    <div class="top2"><button class="ghost" @click="show('imp')">Назад</button><b>Отчёт уже есть</b><span></span></div>
    <h2>За {{ dayTxt(impDateEff) }} отчёт уже есть</h2>
-   <div class="tot2">В приложении: <b>{{ dupInfo.n }}</b> зак., <b>{{ fmt(dupInfo.m2) }} м²</b><br>{{ impSnap?'Из таблицы':'Из буфера' }}: <b>{{ impOrders.length }}</b> зак., <b>{{ fmt(impM2) }} м²</b></div>
+   <div class="tot2">В приложении: <b>{{ dupInfo.n }}</b> зак., <b>{{ fmt(dupInfo.m2) }} м²</b><br>{{ impSrc }}: <b>{{ impShown.length }}</b> зак., <b>{{ fmt(impM2) }} м²</b></div>
    <div class="row"><button class="btn dng" @click="applyImport('replace')">Заменить</button><button class="btn pri" @click="applyImport('merge')">Объединить</button></div>
    <div class="row"><button class="btn" @click="impKeep">Оставить как есть</button></div>
    <p class="hint" style="margin-top:12px">Заменить: прежний отчёт за эту дату удалится. Объединить: новые заказы добавятся к нему, одинаковые пропустятся.</p>
