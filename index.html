@@ -155,7 +155,7 @@ h2{font-size:20px;margin:18px 0 10px;font-weight:700}
 :root[data-theme=dark] .oc.act .nm .on{color:#f2d3a0;background:rgba(240,185,103,.12);box-shadow:inset 0 0 0 1px rgba(240,185,103,.28)}
 .oc.act .nm .cu{font-size:15px;font-weight:600;color:var(--mut)}
 .oc .ai{margin-top:12px;padding-top:12px;cursor:default;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;background:linear-gradient(var(--edge),var(--edge)) top/100% 1px no-repeat}
-.ai .ar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ai .ar.one{grid-template-columns:1fr;margin-top:10px}
+.ai .ar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ai .ar.f1{grid-template-columns:1fr;margin-bottom:10px}.ai .ar.one{grid-template-columns:1fr;margin-top:10px}
 .ai label{display:block;min-width:0;font-size:13px;font-weight:600;color:var(--mut)}
 .ai .inw{display:block;position:relative;margin-top:5px}
 .ai input:not([type=checkbox]){margin:0;height:48px;box-sizing:border-box;font-size:20px;padding:10px 48px 10px 12px;border-radius:14px}
@@ -441,19 +441,22 @@ input::placeholder{font-size:16px;font-weight:400;color:var(--mut);opacity:.75}
 .bsh .s-tt th{font-size:12.5px}
 .bsh .s-gap{height:8px}
 .bsh tbody.s-sp td{border:0;padding:0;height:6px;line-height:0;font-size:0;background:#fff}
-/* лист «За сегодня / За месяц»: книжный А4 (794×1123), как бумажная форма */
-.bsh.bsd{width:794px;height:1123px;padding:30px 32px 16px}
-.bsh .d-t{text-align:center;font-weight:700;font-size:18px;line-height:24px;margin:0 0 6px;white-space:nowrap}
-.bsh .d-t u{font:600 17px/1 "Segoe UI",Roboto,Arial,"Liberation Sans",sans-serif;color:#142a72;text-decoration:none;border-bottom:1px solid #222;padding:0 10px;margin:0 2px}
-.bsh .d-tb th{font-weight:700;font-size:12.5px;line-height:14px;height:34px;white-space:normal;padding:0 3px}
-.bsh .d-tb td{font-size:12.5px;height:20px;line-height:18px;padding:0 5px}
-.bsh .d-tb td.d-n{text-align:left}
-.bsh .d-tb td.d-u{font-size:11.5px;color:#333;padding:0}
+/* лист «За сегодня / За месяц»: альбомный А4 (1123×794), две таблицы рядом; весь шрифтом Roboto (если его нет в системе - Segoe UI, дальше Arial) */
+.bsh.bss{--rb:Roboto,"Segoe UI","Helvetica Neue",Arial,"Liberation Sans",sans-serif;padding:26px 34px 18px;font-family:var(--rb)}
+.bsh .d-cols{display:flex;align-items:flex-start;gap:24px}
+.bsh .d-col{flex:1 1 0;min-width:0}
+.bsh .d-t{text-align:center;font-weight:700;font-size:17px;line-height:24px;margin:0 0 8px;white-space:nowrap}
+.bsh .d-t u{font:600 16px/1 var(--rb);color:#142a72;text-decoration:none;border-bottom:1px solid #222;padding:0 8px;margin:0 2px}
+.bsh .d-tb th{font-weight:700;font-size:12px;line-height:14px;height:40px;white-space:normal;padding:0 3px;background:#e9e9e9}
+.bsh .d-tb td{font-size:12.5px;height:26px;line-height:18px;padding:0 5px}
+.bsh .d-tb td.d-n{text-align:left;white-space:normal;line-height:13px}
+.bsh .d-tb td.d-n+td{padding:0 2px}
+.bsh .d-tb td.d-u{font-size:11px;color:#333;padding:0}
 .bsh .d-tb td.d-r{text-align:center}
 .bsh .d-tb td.d-b{text-align:left;font-weight:700}
 .bsh .d-tb tr.d-ih td{font-weight:700;background:#e9e9e9;border-top:1.6px solid #111}
+.bsh.bss .s-v,.bsh .d-tb td.s-v{font-family:var(--rb)}
 .bsh .d-tb td.s-v{font-size:14px}
-.bsh .d-gap{height:20px}
 /* окно просмотра бланка в приложении */
 .pvh{margin:2px 0 14px;font-size:13px}
 .pvz{margin:0 0 4px;touch-action:pan-x pan-y}.pvz.big{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -668,7 +671,7 @@ const STEPS=[
 {t:'Сырьё',f:[{k:'rm',l:'Сырьё',m:'text',opt:1,area:1}]},
 {t:'Количество по заказу',f:[{k:'plan',l:'Нужно по заказу, шт',m:'numeric'}]},
 {t:'Количество по факту',f:[{k:'fact',l:'Произведено, шт',m:'numeric'}]},
-{t:'Расчёт брака',tk:'Брак, кг',f:[{k:'bq',l:'Брак, заготовок (шт)',m:'numeric',opt:1,pm:'p'},{k:'bw',l:'Вес одной заготовки, г',m:'decimal',opt:1,pm:'p'},{k:'bkg',l:'Брак, кг',m:'decimal',opt:1,pm:'k'}]}];
+{t:'Расчёт брака',f:[{k:'bq',l:'Брак, заготовок (шт)',m:'numeric',opt:1},{k:'bkg',l:'Брак, кг',m:'decimal',opt:1},{k:'bw',l:'Вес одной заготовки, г',m:'decimal',opt:1}]}];   // брак можно ввести штуками, килограммами или и тем и другим; вес заготовки нужен только если есть штуки без килограммов
 const PAGES=[{v:'rep',t:'Отчёт'},{v:'bl',t:'Бланк'}],TABS=[{v:'rep',t:'Отчёт'},{v:'mon',t:'Месяц'},{v:'his',t:'Ещё'}];   // сверху: страницы раздела «Отчёт» (свайп), снизу: разделы
 const THEMES=[{v:'auto',t:'Как в системе'},{v:'light',t:'Светлая'},{v:'dark',t:'Тёмная'}];
 const IDX={bl:0,rep:1,mon:2};   // порядок кнопок в панели: Бланк, Отчёт, Месяц (по нему считается и направление анимации страниц)
@@ -678,16 +681,15 @@ const FI={customer:1,order:2,tech:3,len:4,wid:5,plan:6,fact:7,bq:8,bw:9,rm:10,bk
 const FL={customer:'Заказчик',order:'Номер заказа',tech:'Техкарта',len:'Длина, мм',wid:'Ширина, мм',plan:'Нужно по заказу, шт',fact:'Произведено, шт',bq:'Брак, шт',bw:'Вес заготовки, г',rm:'Сырьё',bkg:'Брак, кг'};
 const GROUPS=[
  {id:'a',t:'Заказ',rows:[{f:['customer'],x:'cust'},{f:['order','tech'],x:'tech'}]},
- {id:'b',t:'Размер, план и сырьё',rows:[{f:['len','wid'],x:'size'},{f:['plan','bw'],x:'bw',pm:'p'},{f:['plan'],x:'pl1',pm:'k'},{f:['rm'],x:'rm'}]},
- {id:'c',t:'Факт и брак',rows:[{f:['fact'],x:'area'},{f:['bq'],x:'brk',pm:'p'},{f:['bw'],x:'fbw',fo:1,pm:'p'},{f:['bkg'],x:'bkg',pm:'k'}]}];   // fo: only in fact entry, when the order has no weight yet
+ {id:'b',t:'Размер, план и сырьё',rows:[{f:['len','wid'],x:'size'},{f:['plan','bw'],x:'bw'},{f:['rm'],x:'rm'}]},
+ {id:'c',t:'Факт и брак',rows:[{f:['fact'],x:'area'},{f:['bq','bkg'],x:'brk'},{f:['bw'],x:'fbw',fo:1}]}];   // fo: only in fact entry, when the order has no weight yet
 const REQ=new Set(['customer','order','len','wid','plan']);
 const INPUTS=[
  {v:'one',t:'Один экран'},
  {v:'three',t:'Три шага'},
  {v:'six',t:'Шесть шагов'}];
 const PK='gofro-ui-v1';
-const BRAKS=[{v:'pcs',t:'Заготовки и вес'},{v:'kg',t:'Сразу килограммы'}];   // как вводится брак в заказе: число заготовок × вес одной / готовые килограммы
-const loadPrefs=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(PK))}catch(e){}return{input:d&&['one','three','six'].includes(d.input)?d.input:'one',brak:d&&d.brak==='kg'?'kg':'pcs'}};
+const loadPrefs=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(PK))}catch(e){}return{input:d&&['one','three','six'].includes(d.input)?d.input:'one'}};
 const prefs=reactive(loadPrefs());
 const blankO=()=>({customer:'',order:'',tech:'',len:'',wid:'',plan:'',fact:'',bq:'',bw:'',bkg:'',rm:'',pf:'',nf:'',pt:''});
 /*OCR-BEGIN*/
@@ -1567,13 +1569,13 @@ function sheetHTML(m,items,idx,N,tot){
    '<tbody class="s-blk"><tr><td class="s-tl" rowspan="2">Итого за смену:</td><th>Брак и отходы, кг</th><th>Рулонные отходы, кг</th></tr>'+
    '<tr><td class="s-v">'+v(t.all)+'</td><td class="s-v">'+v(t.roll)+'</td></tr></tbody></table>'}
  return h+'</div>'}
-// Лист «За сегодня / За месяц» (книжный А4, как бумажная форма участка). Заполняются только дата и строка «Гофроагрегат» (день и месяц), остальное остаётся пустым для записи от руки.
+// Лист «За сегодня / За месяц» (альбомный А4: слева «За сегодня», справа «За месяц»; как бумажная форма участка). Заполняются только дата и строка «Гофроагрегат» (день и месяц), остальное остаётся пустым для записи от руки.
 // vals: {m2,ord,sh,brak} - строками, null - строка пустая
 const SUM_ROWS=[['Гофроагрегат','М²'],['Викинг','М²'],['АПВЛ/Гофроагрегат','М²'],['АПВЛ/ Викинг','М²'],['ФСА','шт.'],['Решеточник','комплекты'],['Картонажники /кол-во людей','шт.'],['Паллетообмотчик','паллеты'],['Макулатурный пресс','кг']];
 const SUM_IDLE=[['Простой Решеточник'],['Простой Гофроагрегат:','РМЦ','Склад','Заказы'],['Простой Викинг:','РМЦ','Заказы'],['Простой АПВЛ:','РМЦ','Заказы'],['Простой ФСА']];   // первый элемент - заголовок, остальные - строки под ним; без вложенных - строка сама
-const isPort=h=>S(h).indexOf('<div class="bsh bsd"')===0;
+const isPort=h=>S(h).indexOf('<div class="bsh bsd"')===0;   // книжный лист (сейчас таких нет: «За сегодня» тоже альбомный), механизм оставлен
 function sumTable(ttl,vals){const v=escH,F=x=>{const n=num(x);return n>0?fmt(r2(n)):''},E='<td></td><td></td><td></td><td></td>';
- let h=ttl+'<table class="d-tb"><colgroup><col style="width:218px"><col style="width:86px"><col style="width:124px"><col style="width:96px"><col style="width:84px"><col></colgroup>'+
+ let h=ttl+'<table class="d-tb"><colgroup><col style="width:174px"><col style="width:76px"><col style="width:90px"><col style="width:54px"><col style="width:54px"><col></colgroup>'+
   '<thead><tr><th>Участок</th><th>Ед.изм.</th><th>Количество (про-во)</th><th>Кол-во заказов</th><th>Кол-во смен</th><th>Брак в кг</th></tr></thead><tbody>';
  SUM_ROWS.forEach(([n,u],i)=>{h+='<tr><td class="d-n">'+v(n)+'</td><td>'+v(u)+'</td>'+(i===0&&vals?['m2','ord','sh','brak'].map(k=>'<td class="s-v">'+v(F(vals[k]))+'</td>').join(''):E)+'</tr>'});
  h+='<tr class="d-ih"><td colspan="6">Простой:</td></tr>';
@@ -1583,10 +1585,10 @@ function sumTable(ttl,vals){const v=escH,F=x=>{const n=num(x);return n>0?fmt(r2(
  return h+'</tbody></table>'}
 function sumSheetHTML(date,day,month){
  const d=/^\d{4}-\d{2}-\d{2}$/.test(S(date))?S(date):'',mn=d?MI[+d.slice(5,7)-1].toUpperCase():'',y=d?d.slice(0,4):'',v=escH;
- return '<div class="bsh bsd">'+
+ return '<div class="bsh bss"><div class="d-cols"><div class="d-col">'+
   sumTable('<div class="d-t">За сегодня, «<u>'+v(d?String(+d.slice(8)):'  ')+'</u>» <u>'+v(mn||'        ')+'</u> <u>'+v(y||'    ')+'</u> г.</div>',day)+
-  '<div class="d-gap"></div>'+
-  sumTable('<div class="d-t">За <u>'+v(mn||'        ')+'</u> <u>'+v(y||'    ')+'</u> г.</div>',month)+'</div>'}
+  '</div><div class="d-col">'+
+  sumTable('<div class="d-t">За <u>'+v(mn||'        ')+'</u> <u>'+v(y||'    ')+'</u> г.</div>',month)+'</div></div></div>'}
 // PDF без библиотек: лист -> SVG foreignObject -> canvas -> JPEG -> PDF, написанный вручную (по странице на лист)
 const SHEETCSS=()=>{const out=[];for(const sh of document.styleSheets){let r;try{r=sh.cssRules}catch(e){continue}for(const x of r){if(x.selectorText&&/^\.bsh/.test(x.selectorText))out.push(x.cssText)}}return out.join('\n')};
 function sheetToCanvas(html,scale){return new Promise((res,rej)=>{
@@ -1621,7 +1623,7 @@ setup(){
  const fold=reactive({sett:false,ai:false,cust:false,bk:false}),toggleFold=k=>{fold[k]=!fold[k]};
  const tab=ref('rep'),pg=ref('rep'),swn=ref('sw'),dragging=ref(false),scrollEl=ref(null),sheetEl=ref(null),fileEl=ref(null),topHidden=ref(false),menu=ref(false),drwEl=ref(null);
  const sheet=ref(''),open=ref(false),oc=ref(0),calcOpen=ref(false),syncInp=ref('');
- const W=reactive({bk0:'',mode:'new',layout:'one',more:false,ph:null,q:[],qi:0,step:0,id:null,err:'',o:{},auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:false}),dateF=reactive({isNew:false,v:'',err:false}),D=reactive({orig:null,date:'',m2:'',ord:'',sh:'',brak:'',err:''});
+ const W=reactive({mode:'new',layout:'one',more:false,ph:null,q:[],qi:0,step:0,id:null,err:'',o:{},auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:false}),dateF=reactive({isNew:false,v:'',err:false}),D=reactive({orig:null,date:'',m2:'',ord:'',sh:'',brak:'',err:''});
  const mMonth=ref(null),mSel=ref(null),dp=ref(null),instOff=ref(false),pend=ref(null);
  const impText=ref(''),impDt=ref(null),impErr=ref(''),impEl=ref(null),impSnap=ref(null),inb=ref(null);   // impSnap — снимок таблицы вместо вставленного текста; inb — пришедший снимок, ждущий решения
 
@@ -2043,15 +2045,9 @@ setup(){
  function openReport(id){if(!cur.value||cur.value.id!==id)dropEmpty();db.cur=id;pend.value=null;tab.value='rep'}
  function delReport(id){const r=db.reports.find(x=>x.id===id);if(r){r.del=true;r.u=now()}if(db.cur===id)db.cur=null}
 
- // режим брака из «Ещё → Настройки»: 'pcs' - заготовки и вес одной, 'kg' - сразу килограммы (в заказе это поле bkg)
- const kgM=computed(()=>prefs.brak==='kg');
- const pmK=()=>kgM.value?'k':'p';
- const stepsV=computed(()=>STEPS.map(st=>Object.assign({},st,{t:kgM.value&&st.tk?st.tk:st.t,f:st.f.filter(f=>!f.pm||f.pm===pmK())})));
- const groupsV=computed(()=>GROUPS.map(g=>Object.assign({},g,{rows:g.rows.filter(r=>!r.pm||r.pm===pmK())})));
- // что записать в заказ из введённого брака. «кг»: заготовки сбрасываются (штук у такого брака нет), а заказ со штуками, которого не касались, остаётся как был; «шт»: введённые заготовки отменяют килограммы
- const brakOut=(v,bk0)=>{if(kgM.value){if(bk0!==''&&v.bkg===bk0)return{bq:v.bq,bw:v.bw,bkg:''};return v.bkg!==''||bk0!==''?{bq:'',bw:v.bw,bkg:v.bkg}:v}return v.bq!==''?{bq:v.bq,bw:v.bw,bkg:''}:v};
- // в режиме «кг» у заказа со штуками поле показывает посчитанные килограммы; bk0 помнит эту подстановку, чтобы не менять заказ, если поле не трогали
- const bkInit=o=>{const k=kgM.value&&S(o.bkg).trim()===''&&brk(o)>0?String(r2(brk(o))):'';if(k)o.bkg=k;return k};
+ // брак вводится двумя полями в одной строке: «шт» и «кг», достаточно одного. Если есть и то и другое, килограммы берутся как введены (brk). Штуки без килограммов считаются по весу заготовки, поэтому его нужно указать
+ const stepsV=computed(()=>STEPS),groupsV=computed(()=>GROUPS);
+ const needBw=o=>S(o.bq).trim()!==''&&S(o.bkg).trim()===''&&S(o.bw).trim()==='';   // штуки есть, килограммов нет и веса нет - килограммы не посчитать
  const shownSteps=computed(()=>W.mode==='edit'?stepsV.value:[stepsV.value[W.step]]);
  const brakNow=computed(()=>r2(brk(W.o)));
  const nextLabel=computed(()=>W.mode==='edit'?'Сохранить':W.step===STEPS.length-1?'Завершить заказ':'Далее');
@@ -2059,8 +2055,7 @@ setup(){
   const r=q?l.filter(c=>{const s=c.toLowerCase();return s!==q&&s.indexOf(q)>-1}).sort((a,b)=>(a.toLowerCase().indexOf(q)===0?0:1)-(b.toLowerCase().indexOf(q)===0?0:1)||a.localeCompare(b,'ru')):[...l].reverse();return r.slice(0,6)});
  function openOrder(id){const r=cur.value,ex=id&&r.orders.find(x=>x.id===id);
   Object.assign(W,{mode:ex?'edit':'new',layout:ex?'one':prefs.input,more:!!ex,ph:null,q:[],qi:0,step:0,id:id||null,err:'',auto:{size:null,bw:null,list:[],top:[]},bwTry:false,o:ex?Object.assign({bq:'',bw:'',bkg:'',rm:'',pf:'',nf:''},ex):blankO()});
-  W.bk0=bkInit(W.o);
-  if(!ex&&W.layout==='one')fillSize();show('order')}
+    if(!ex&&W.layout==='one')fillSize();show('order')}
  // ---- «+» раскрывается в камеру, галерею и карандаш; заказы по фото открываются по очереди в обычной форме
  const fabOpen=ref(false),photoGal=ref(null),photoQ=ref([]),ocrS=reactive({on:false,msg:'',p:0,k:1,n:1});
  let ocrSig=null,ocrBusy=false,photoKeep=false;
@@ -2135,8 +2130,8 @@ setup(){
  const gOn=computed(()=>W.mode==='fact'?{a:false,b:false,c:true}:three.value?{a:W.step===0,b:W.step===1,c:W.step===2}:{a:true,b:true,c:W.mode==='edit'||W.more});
  const gHead=computed(()=>({a:three.value,b:three.value,c:three.value||W.mode==='edit'}));
  // fact entry: the weight field shows up only for an order without weight, once the number of defective blanks is typed
- const fwOn=computed(()=>W.mode==='fact'&&!kgM.value&&!W.wk&&!!(S(W.o.bq).trim()||W.err==='bw'||(S(W.o.bw).trim()&&!W.auto.bw)));
- const lastK=computed(()=>kgM.value?(W.mode==='fact'||W.more||W.mode==='edit'||(three.value&&W.step===2)?'bkg':three.value?['tech','plan'][W.step]:'plan'):W.mode==='fact'?(fwOn.value?'bw':'bq'):three.value?['tech','bw','bq'][W.step]:oneNew.value&&!W.more?'bw':'bq');
+ const fwOn=computed(()=>W.mode==='fact'&&!W.wk&&!!((S(W.o.bq).trim()&&!S(W.o.bkg).trim())||W.err==='bw'||(S(W.o.bw).trim()&&!W.auto.bw)));
+ const lastK=computed(()=>W.mode==='fact'?(fwOn.value?'bw':'bkg'):three.value?['tech','bw','bkg'][W.step]:oneNew.value&&!W.more?'bw':'bkg');
  const focusK0=computed(()=>W.mode==='fact'?'fact':W.mode==='edit'||W.ph?'':'customer');   // правка заказа открывается без клавиатуры
  const orderTitle=computed(()=>W.ph?'Заказ из фото':W.mode==='edit'?'Изменить заказ':W.mode==='fact'?'Ввод факта':'Заказ №'+(cur.value?cur.value.orders.length+1:1));
  const orderCnt=computed(()=>W.ph?(W.ph.total>1?W.ph.n+' из '+W.ph.total:''):W.mode==='fact'?(W.qi+1)+' из '+W.q.length:W.mode!=='new'?'':W.layout==='six'?(W.step+1)+'/'+STEPS.length:three.value?(W.step+1)+'/3':'');
@@ -2153,8 +2148,8 @@ setup(){
   const bad=shownSteps.value.flatMap(s=>s.f).find(f=>!f.opt&&!S(W.o[f.k]).trim());
   if(bad){W.err=bad.k;nextTick(()=>{const e=sheetEl.value.querySelector('input.err');e&&e.focus()});return}
   const nb6=numBadKey(shownSteps.value.flatMap(s=>s.f.map(f=>f.k)));if(nb6){numFail(nb6);return}
-  const hasQ=!!S(W.o.bq).trim(),hasW=!!S(W.o.bw).trim();
-  if(!kgM.value&&(W.mode==='edit'||W.step===STEPS.length-1)&&hasQ&&!hasW){W.err='bw';nextTick(()=>{const e=sheetEl.value.querySelector('input.err');e&&e.focus()});return}
+  const hasQ=!!S(W.o.bq).trim(),hasW=!!S(W.o.bw).trim()||!!S(W.o.bkg).trim();
+  if((W.mode==='edit'||W.step===STEPS.length-1)&&hasQ&&!hasW){W.err='bw';nextTick(()=>{const e=sheetEl.value.querySelector('input.err');e&&e.focus()});return}
   if(W.mode==='new'&&W.step<STEPS.length-1){W.step++;if(W.step===2)fillSize();return}
   commitOrder(false)}
  function nextFlat(){
@@ -2166,13 +2161,13 @@ setup(){
   const m=keysOf(groupsV.value).find(k=>REQ.has(k)&&!S(W.o[k]).trim());
   if(m){if(three.value)W.step=groupOf(m);badField(m);return}
   const nb=numBadKey(NUMK);if(nb){if(three.value)W.step=groupOf(nb);numFail(nb);return}
-  if(!kgM.value&&S(W.o.bq).trim()&&!S(W.o.bw).trim()){if(three.value)W.step=groupOf('bw');badField('bw');return}
+  if(needBw(W.o)){if(three.value)W.step=groupOf('bw');badField('bw');return}
   commitOrder(keep)}
  const saveNow=()=>saveFlat(false),saveMore=()=>saveFlat(true);
  function commitOrder(keep){
   const o=Object.assign({},W.o),r=cur.value;if(!r)return;
   o.customer=o.customer.trim().replace(/\s+/g,' ');const kn=customers.value.find(c=>c.toLowerCase()===o.customer.toLowerCase());if(kn)o.customer=kn;
-  ['order','tech','len','wid','plan','fact','bq','bw','bkg'].forEach(k=>{o[k]=S(o[k]).replace(/\s+/g,'')});Object.assign(o,brakOut({bq:o.bq,bw:o.bw,bkg:o.bkg},S(W.bk0)));o.tech=o.tech.toUpperCase();o.rm=S(o.rm).split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n').toUpperCase();o.pf=PF(o.pf);o.nf=NFM(o.nf);o.pt=PTM(o.pt);if(W.layout==='six'&&!o.bq&&W.auto.bw)o.bw='';
+  ['order','tech','len','wid','plan','fact','bq','bw','bkg'].forEach(k=>{o[k]=S(o[k]).replace(/\s+/g,'')});o.tech=o.tech.toUpperCase();o.rm=S(o.rm).split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n').toUpperCase();o.pf=PF(o.pf);o.nf=NFM(o.nf);o.pt=PTM(o.pt);if(W.layout==='six'&&!o.bq&&W.auto.bw)o.bw='';
   const ex=W.mode==='edit'&&r.orders.find(x=>x.id===W.id);
   if(ex){if(S(ex.fact)!==o.fact||S(ex.plan)!==o.plan)o.op='';Object.assign(ex,o)}else r.orders.push(Object.assign({id:uid()},o));
   r.u=now();addCust(o.customer);
@@ -2183,16 +2178,15 @@ setup(){
  const pendN=computed(()=>cur.value?cur.value.orders.filter(o=>num(o.fact)===0).length:0);
  const nfN=computed(()=>cur.value?cur.value.orders.filter(o=>S(o.fact).trim()==='').length:0);
  function loadFact(i){const o=cur.value&&cur.value.orders.find(x=>x.id===W.q[i]);if(!o)return false;
-  Object.assign(W,{qi:i,id:o.id,err:'',auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:!!S(o.bw).trim(),o:Object.assign({bq:'',bw:'',bkg:''},o)});W.bk0=bkInit(W.o);return true}
+  Object.assign(W,{qi:i,id:o.id,err:'',auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:!!S(o.bw).trim(),o:Object.assign({bq:'',bw:'',bkg:''},o)});return true}
  function openFacts(){const r=cur.value;if(!r)return;const q=r.orders.filter(o=>num(o.fact)===0).map(o=>o.id);
   if(!q.length){close();say('У всех заказов уже указан факт');return}
   Object.assign(W,{mode:'fact',layout:'one',more:true,step:0,q});loadFact(0);show('order')}
  function factSave(){const r=cur.value,ex=r&&r.orders.find(x=>x.id===W.id);if(!ex)return true;
   const g=k=>S(W.o[k]).replace(/\s+/g,'');const f=g('fact');let bq=g('bq'),bw=g('bw'),bkg=g('bkg');
   const nbf=numBadKey(['fact','bq','bw','bkg']);if(nbf){numFail(nbf);return false}
-  if(!kgM.value&&bq&&!bw){badField('bw');return false}
+  if(bq&&!bkg&&!bw){badField('bw');return false}
   if(!bq&&W.auto.bw)bw='';
-  ({bq,bw,bkg}=brakOut({bq,bw,bkg},S(W.bk0)));
   if(S(ex.fact)!==f)ex.op='';
   if(S(ex.fact)!==f||S(ex.bq)!==bq||S(ex.bw)!==bw||S(ex.bkg)!==bkg){Object.assign(ex,{fact:f,bq,bw,bkg});r.u=now()}
   return true}
@@ -2204,9 +2198,8 @@ setup(){
   if(W.layout==='one'&&(k==='order'||k==='tech'))fillSize();
   if(k==='order'||k==='tech'||k==='len'||k==='wid')fillBwSize()};
  const back=()=>{if(W.step>0){W.step--;if(W.layout==='three')focusG()}};
- const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify({input:prefs.input,brak:prefs.brak}))}catch(e){}};
+ const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify({input:prefs.input}))}catch(e){}};
  const setInput=v=>{prefs.input=v;savePrefs()};
- const setBrak=v=>{if(prefs.brak===v)return;prefs.brak=v;savePrefs();const f=AC.fact;loadAct();AC.fact=f};   // активная карточка перечитывает поля брака под новый режим, набранный факт остаётся
  const mem=computed(()=>memBuild(db.reports));
  // tech cards the same customer+order had before: chips under the order field (never filled silently: half of such orders have several)
  const techChips=computed(()=>W.mode==='new'&&S(W.o.order).trim()?memFind(mem.value,W.o).techs:[]);
@@ -2233,14 +2226,14 @@ setup(){
  const sizeNote=computed(()=>{const a=W.auto.size;if(!a||a.src==='chip')return'';const d=a.date?' · '+dayTxt(a.date):'';
   return a.src==='order'?'Размер как в заказе '+S(W.o.order).trim()+d:'Размер техкарты '+S(W.o.tech).trim().toUpperCase()+d});
  // blank weight of a NEW order (one screen / three steps): from the tech card + size (or the size alone) as soon as the size is known; a value typed by hand wins
- function fillBwSize(){if(kgM.value||W.mode!=='new'||W.layout==='six')return;
+ function fillBwSize(){if(W.mode!=='new'||W.layout==='six')return;
   if(S(W.o.bw).trim()&&!W.auto.bw)return;
   if(!(num(W.o.len)>0&&num(W.o.wid)>0)){if(W.auto.bw){W.o.bw='';W.auto.bw=null}return}
   const m=memBw(mem.value,W.o);
   if(m){W.o.bw=m.bw;W.auto.bw={date:m.date,src:m.src,lo:m.lo,hi:m.hi}}
   else if(W.auto.bw){W.o.bw='';W.auto.bw=null}}
  // edit / fact entry / six steps: the weight appears when the number of defective blanks is typed (once per form); an edit by hand wins
- function fillBw(){if(kgM.value||W.bwTry||!S(W.o.bq).trim()||S(W.o.bw).trim())return;W.bwTry=true;
+ function fillBw(){if(W.bwTry||!S(W.o.bq).trim()||S(W.o.bw).trim())return;W.bwTry=true;
   const m=memBw(mem.value,W.o);if(m){W.o.bw=m.bw;W.auto.bw={date:m.date,src:m.src,lo:m.lo,hi:m.hi}}}
  const bwNote=computed(()=>{const a=W.auto.bw;if(!a)return'';const rg=a.hi>a.lo?' '+fmt(a.lo)+'–'+fmt(a.hi):'';return a.src==='tech'?(rg?'вес был'+rg:'вес как раньше'):'вес по размеру'+rg});
  const NUMK=['len','wid','plan','fact','bq','bw','bkg'],NUMRX=/^\d+([.,]\d+)?$/;
@@ -2248,7 +2241,7 @@ setup(){
  const numFail=k=>{badField(k);say('«'+FL[k]+'»: только число (цифры, точка или запятая)')};
  function onType(k,e){W.err='';
   if(k==='rm'&&e&&e.target){const t=e.target,v=t.value,u=v.toUpperCase();if(u!==v){const a=t.selectionStart,b=t.selectionEnd;t.value=u;try{t.setSelectionRange(a,b)}catch(_){}}W.o.rm=u}   // «Сырьё» всегда заглавными; курсор остаётся на месте
-  if(k==='len'||k==='wid')W.auto.size=null;else if(k==='bw')W.auto.bw=null;else if(k==='rm')W.auto.rm=null;else if(k==='bq'){if(S(W.o.bq).trim())W.o.bkg='';fillBw()}}
+  if(k==='len'||k==='wid')W.auto.size=null;else if(k==='bw')W.auto.bw=null;else if(k==='rm')W.auto.rm=null;else if(k==='bq')fillBw()}
  const orderText=o=>{const g=k=>S(o[k]).trim(),bw=g('bw');return g('customer')+' '+g('order')+'/'+(g('tech')||'-')+'\n        '+g('len')+'×'+g('wid')+'. '+g('plan')+'шт'+(bw?'\nВес заготовки: '+bw+' г':'')};
  const copyOrder=()=>copy(orderText(W.o));
  function applyPaste(p){
@@ -2405,35 +2398,35 @@ setup(){
  const archFromSheet=()=>{const id=W.id;if(id&&archOrd(id))close()};
 
  // ---- активный заказ: первый заказ без факта развёрнут прямо в списке; факт, брак и вес заготовки вводятся на месте, без окна
- const AC=reactive({bk0:'',id:'',fact:'',bq:'',bw:'',bkg:'',err:'',auto:null,btry:false,wk:false});
+ const AC=reactive({id:'',fact:'',bq:'',bw:'',bkg:'',err:'',auto:null,btry:false,wk:false});
  const actId=computed(()=>{const r=cur.value,o=r&&r.orders.find(x=>num(x.fact)===0);return o?o.id:''});
  const actO=()=>{const r=cur.value;return r&&AC.id?r.orders.find(x=>x.id===AC.id)||null:null};
  function loadAct(){const r=cur.value,o=r&&actId.value?r.orders.find(x=>x.id===actId.value):null;
-  Object.assign(AC,{id:o?o.id:'',fact:'',bq:o?S(o.bq):'',bw:o?S(o.bw):'',bkg:o?S(o.bkg):'',err:'',auto:null,btry:false,wk:!!(o&&S(o.bw).trim())});AC.bk0=bkInit(AC)}
+  Object.assign(AC,{id:o?o.id:'',fact:'',bq:o?S(o.bq):'',bw:o?S(o.bw):'',bkg:o?S(o.bkg):'',err:'',auto:null,btry:false,wk:!!(o&&S(o.bw).trim())})}
  loadAct();watch(actId,loadAct);
- const actFw=computed(()=>!kgM.value&&!AC.wk&&!!(S(AC.bq).trim()||AC.err==='bw'||(S(AC.bw).trim()&&!AC.auto)));   // поле веса: у заказа нет веса, а брак уже введён
+ const actFw=computed(()=>!AC.wk&&!!((S(AC.bq).trim()&&!S(AC.bkg).trim())||AC.err==='bw'||(S(AC.bw).trim()&&!AC.auto)));   // поле веса: у заказа нет веса, а брак уже введён
  const acv=k=>S(AC[k]).replace(/\s+/g,'');   // число из поля: пробелы между разрядами не мешают
- const actBrk=computed(()=>{const q=acv('bq'),k=acv('bkg');return kgM.value||(q===''&&k!=='')?r2(num(k)):r2(num(q)*num(acv('bw'))/1000)});
+ const actBrk=computed(()=>{const q=acv('bq'),k=acv('bkg');return k!==''?r2(num(k)):r2(num(q)*num(acv('bw'))/1000)}),actKgAuto=computed(()=>acv('bkg')===''&&actBrk.value>0);   // килограммы введены или посчитаны по штукам и весу (тогда под полями подсказка)
  const actArea=computed(()=>{const o=actO();return o?area(Object.assign({},o,{fact:acv('fact')})):0});
  const actLm=computed(()=>{const o=actO();return o?lmeters(Object.assign({},o,{fact:acv('fact')})):0});
  const oArea=o=>o.id===AC.id&&o.id===actId.value?actArea.value:area(o);
  const liveM2=computed(()=>cur.value&&actId.value&&AC.id===actId.value?actArea.value:0),liveBrk=computed(()=>cur.value&&actId.value&&AC.id===actId.value?r2(actBrk.value-brk(actO()||{})):0),liveLm=computed(()=>cur.value&&actId.value&&AC.id===actId.value?actLm.value:0);   // введённое в активном заказе, но ещё не сохранённое (у активного заказа сохранённый факт всегда 0, двойного счёта нет); брак, введённый заранее и уже учтённый в итоге, вычитается, чтобы не считаться дважды
  const actNote=computed(()=>{const a=AC.auto;if(!a)return'';const rg=a.hi>a.lo?' '+fmt(a.lo)+'–'+fmt(a.hi):'';return a.src==='tech'?(rg?'вес был'+rg:'вес как раньше'):'вес по размеру'+rg});
- function actFillBw(){if(kgM.value||AC.btry||AC.wk||!S(AC.bq).trim()||S(AC.bw).trim())return;AC.btry=true;const o=actO(),m=o&&memBw(mem.value,o);if(m){AC.bw=m.bw;AC.auto={date:m.date,src:m.src,lo:m.lo,hi:m.hi}}}
- function onAct(k){AC.err='';if(k==='bw')AC.auto=null;else if(k==='bq'){if(S(AC.bq).trim())AC.bkg='';actFillBw()}}
+ function actFillBw(){if(AC.btry||AC.wk||!S(AC.bq).trim()||S(AC.bw).trim())return;AC.btry=true;const o=actO(),m=o&&memBw(mem.value,o);if(m){AC.bw=m.bw;AC.auto={date:m.date,src:m.src,lo:m.lo,hi:m.hi}}}
+ function onAct(k){AC.err='';if(k==='bw')AC.auto=null;else if(k==='bq')actFillBw()}
  const focusAct=k=>nextTick(()=>{const e=document.querySelector('.ai input[data-ak="'+k+'"]');if(e)try{e.focus()}catch(x){}});
  function actBad(k,msg){AC.err=k;if(msg)say(msg);focusAct(k)}
  function actSave(){const r=cur.value,ex=actO();if(!r||!ex)return;
   const g=k=>S(AC[k]).replace(/\s+/g,'');const f=g('fact');let bq=g('bq'),bw=g('bw'),bkg=g('bkg');
   for(const k of ['fact','bq','bw','bkg']){const v=g(k);if(v!==''&&!NUMRX.test(v)){actBad(k,'«'+FL[k]+'»: только число (цифры, точка или запятая)');return}}
   if(!(num(f)>0)){actBad('fact',f===''?'Введите, сколько произведено':'Факт должен быть больше нуля');return}
-  if(!kgM.value&&bq&&!bw){actBad('bw');return}
+  if(bq&&!bkg&&!bw){actBad('bw');return}
   if(!bq&&AC.auto)bw='';
-  ({bq,bw,bkg}=brakOut({bq,bw,bkg},S(AC.bk0)));
   const prev={fact:S(ex.fact),bq:S(ex.bq),bw:S(ex.bw),bkg:S(ex.bkg),op:S(ex.op)},draft={fact:AC.fact,bq:AC.bq,bw:AC.bw,bkg:AC.bkg};
   ex.op='';Object.assign(ex,{fact:f,bq,bw,bkg});r.u=now();
   showToast({msg:'Факт сохранён: '+ex.customer+' '+ex.order+' — '+fmt(num(f))+' шт',act:'Отменить'},5000);undo={k:'fa',rid:r.id,id:ex.id,prev,draft}}
- function actEnter(k){if(k==='fact'){focusAct(kgM.value?'bkg':'bq');return}
+ function actEnter(k){if(k==='fact'){focusAct('bq');return}
+  if(k==='bq'&&!acv('bq')&&!acv('bkg')){focusAct('bkg');return}   // штук нет - перейти к килограммам
   if(k==='bq'&&actFw.value&&!S(AC.bw).trim()){focusAct('bw');return}
   actSave()}
  const actFocus=e=>{const t=e.target;if(t&&t.scrollIntoView)setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},320)};
@@ -2598,7 +2591,7 @@ setup(){
   addEventListener('online',go);setInterval(go,60000);syncNow(false);
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
- return{inb,inbLeft,inboxPoll,openInbox,impSnap,impOpen,impTab,impGroups,impShown,impSrc,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,kgM,setBrak,BRAKS,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
+ return{inb,inbLeft,inboxPoll,openInbox,impSnap,impOpen,impTab,impGroups,impShown,impSrc,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,docTog,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actKgAuto,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
   reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
@@ -2623,7 +2616,7 @@ template:`
      </div>
      <div class="lc">
      <div class="olist" ref="olistEl" @touchstart.passive="drStart" @touchmove="drMove" @touchend="drEnd" @touchcancel="drCancel" @mousedown="drDown" @contextmenu="ctxOl"><TransitionGroup name="li" tag="div">
-      <div v-for="(o,i) in cur.orders" :key="o.id" class="g oc" :class="{act:o.id===actId}" :data-id="o.id"><div class="oh" :role="o.id===actId?'group':'button'" tabindex="0" :aria-expanded="o.id===actId?undefined:pvOn(o)" @click="onHead(o)" @keydown.enter.self.prevent="onHead(o)" @keydown.space.self.prevent="onHead(o)" @keydown.alt.up.prevent="mvKey(i,-1,o.id)" @keydown.alt.down.prevent="mvKey(i,1,o.id)"><span class="n">{{ i+1 }}</span><span class="m"><b class="nm"><span class="cu">{{ o.customer }}</span><span class="on">{{ o.order }}/{{ o.tech||'-' }}</span></b><small><span class="nw">{{ o.len }}×{{ o.wid }}</span><Transition name="sx"><span v-if="!pvOn(o)" class="sxt"> · <span class="nw">план {{ o.plan }}</span> · <span class="nw">факт&nbsp;{{ o.fact||'—' }}</span><template v-if="bqN(o)"> · <span class="nw">брак {{ brkShort(o) }}</span></template><template v-if="isOpen(o)"> · <span class="nw">не завершён</span></template></span></Transition></small></span><span class="a">{{ fmt(oArea(o)) }} м²</span><span class="ox"><span v-if="o.id!==actId" class="xb" role="button" tabindex="0" aria-label="Печать маркировки" @click.stop="openLabel(o.id)" @keydown.enter.stop.prevent="openLabel(o.id)" @keydown.space.stop.prevent="openLabel(o.id)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg></span><span class="xb" :class="{off:!canArch(o)}" role="button" tabindex="0" aria-label="В архив" @click.stop="archOrd(o.id)" @keydown.enter.stop.prevent="archOrd(o.id)" @keydown.space.stop.prevent="archOrd(o.id)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg></span><span class="xb" role="button" tabindex="0" aria-label="Изменить заказ" @click.stop="onCard(o.id)" @keydown.enter.stop.prevent="onCard(o.id)" @keydown.space.stop.prevent="onCard(o.id)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span><span class="xb dx" role="button" tabindex="0" aria-label="Удалить" @click.stop="onSwipe(o.id,2)" @keydown.enter.stop.prevent="onSwipe(o.id,2)" @keydown.space.stop.prevent="onSwipe(o.id,2)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span></span></div><span class="oa" aria-hidden="true"><span class="ob eb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg><i>Изменить</i></span><span class="ob db"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><i>Удалить</i></span></span><span class="pa" aria-hidden="true"><span class="ob ab" :class="{off:!canArch(o)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i>В архив</i></span><span class="ob pb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg><i>Печать</i></span></span><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="pvOn(o)" class="pvw"><div class="pvr"><div class="pvp"><div class="pvn"><b>{{ pvFact(o) }}</b><span v-if="num(o.plan)>0">/ {{ fmt(num(o.plan)) }}</span><em v-if="num(o.plan)>0">{{ pvPct(o) }}</em></div><div v-if="num(o.plan)>0" class="pvbar"><i :style="{width:pvW(o)}"></i></div></div></div><dl class="pvl"><div><dt>Брак</dt><dd>{{ pvBrak(o) }}</dd></div><div v-if="isOpen(o)"><dt>Статус</dt><dd>не завершён</dd></div></dl></div></Transition><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="o.id===actId" class="ai" @focusin="actFocus"><div class="ar"><label>Произведено, шт<span class="inw"><input v-model="AC.fact" data-ak="fact" :class="{err:AC.err==='fact'}" inputmode="text" enterkeyhint="next" autocomplete="off" name="y7" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('fact')" @keydown.enter.prevent="actEnter('fact')"><button type="button" class="calcb" tabindex="-1" aria-label="Калькулятор: произведено" @click="openCalc('fact','a')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.4"/></svg></button></span></label><label v-if="!kgM">Брак, шт<span class="inw"><input v-model="AC.bq" data-ak="bq" :class="{err:AC.err==='bq'}" inputmode="text" enterkeyhint="done" autocomplete="off" name="y8" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('bq')" @keydown.enter.prevent="actEnter('bq')"><button type="button" class="calcb" tabindex="-1" aria-label="Калькулятор: брак" @click="openCalc('bq','a')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.4"/></svg></button></span></label><label v-else>Брак, кг<span class="inw"><input v-model="AC.bkg" data-ak="bkg" :class="{err:AC.err==='bkg'}" inputmode="text" enterkeyhint="done" autocomplete="off" name="y10" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('bkg')" @keydown.enter.prevent="actEnter('bkg')"><button type="button" class="calcb" tabindex="-1" aria-label="Калькулятор: брак, кг" @click="openCalc('bkg','a')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.4"/></svg></button></span></label></div><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="actFw" class="ar one"><label>Вес заготовки, г<span class="inw"><input v-model="AC.bw" data-ak="bw" :class="{err:AC.err==='bw'}" inputmode="text" enterkeyhint="done" autocomplete="off" name="y9" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('bw')" @keydown.enter.prevent="actEnter('bw')"></span></label></div></Transition><p v-if="!kgM&&(AC.err==='bw'||actBrk>0||(actFw&&actNote))" class="ainfo" :class="{bad:AC.err==='bw'}"><template v-if="AC.err==='bw'">Укажите вес одной заготовки или очистите количество брака.</template><template v-else><template v-if="actBrk>0">Брак: <b>{{ fmt(actBrk) }} кг</b></template><template v-if="actFw&&actNote"><template v-if="actBrk>0"> · </template>{{ actNote }}</template></template></p><div class="aact"><button type="button" class="btn" @click="openLabel(o.id)">Распечатать</button><button type="button" class="btn pri" @click="actSave">Сохранить</button></div></div></Transition><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="o.id===actId&&dayPlan" class="dw dwi"><div class="rg" :class="{ok:dayPlan.pl>0&&dayPlan.done,no:!(dayPlan.pl>0)}" role="progressbar" aria-label="Выполнение плана на день" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="dayPlan.pl>0?Math.round(dayPlan.bar):0"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b967"/><stop offset="1" stop-color="#d8923a"/></linearGradient></defs><circle class="rt" cx="60" cy="60" r="53" pathLength="100"/><circle v-if="dayPlan.pl>0&&dayPlan.bar>0" class="rp" cx="60" cy="60" r="53" pathLength="100" :stroke-dasharray="dayPlan.bar+' 100'"/></svg><span class="rc"><span class="rv" :class="{s:dayPlan.pl>0&&dayPlan.pct>=100}"><template v-if="dayPlan.pl>0"><b>{{ dayPlan.pct>=1000?'999+':fmt(dayPlan.pct) }}</b><small>%</small></template><b v-else>—</b></span><small class="rl">за день</small></span></div><div class="ri" :class="{no:!(dayPlan.pl>0)}"><template v-if="dayPlan.pl>0"><div class="pr"><span>Сделано</span><b>{{ fmt(Math.round(dayPlan.today)) }} м²</b></div><div class="pr"><span>План<small v-if="dayPlan.plan!==null" class="fm"><template v-if="dayPlan.weekend">выходной · </template>({{ fmt(dayPlan.pl) }} − {{ fmt(Math.round(dayPlan.before)) }}) ÷ смен: {{ dayPlan.left }}</small><small v-else class="fm">в этом месяце смен больше нет</small></span><b>{{ dayPlan.plan===null?'—':fmt(dayPlan.plan)+' м²' }}</b></div><div v-if="dayPlan.need<=0" class="pr"><span>Итог</span><b>месяц выполнен ✓</b></div><div v-else-if="dayPlan.done" class="pr"><span>Итог<small v-if="dayPlan.extra>0">+{{ fmt(Math.round(dayPlan.extra)) }} м² сверх плана</small></span><b>выполнен ✓</b></div><div v-else class="pr"><span>{{ dayPlan.plan===null?'Осталось по месяцу':'Осталось' }}</span><b>{{ fmt(Math.round(dayPlan.rest)) }} м²</b></div><button type="button" class="pr pe" aria-label="План на месяц. Нажмите, чтобы изменить" @click="dayPlanEdit"><span><i class="lg">План на месяц</i><i class="sh">На месяц</i></span><b>{{ fmt(dayPlan.pl) }} м²</b></button></template><template v-else><p class="mut dwn">План на месяц не задан, поэтому план на день посчитать не из чего. Сделано за день: <b>{{ fmt(Math.round(dayPlan.today)) }} м²</b>.</p><button type="button" class="btn sm" @click="dayPlanEdit">Задать план на месяц</button></template></div></div></Transition></div>
+      <div v-for="(o,i) in cur.orders" :key="o.id" class="g oc" :class="{act:o.id===actId}" :data-id="o.id"><div class="oh" :role="o.id===actId?'group':'button'" tabindex="0" :aria-expanded="o.id===actId?undefined:pvOn(o)" @click="onHead(o)" @keydown.enter.self.prevent="onHead(o)" @keydown.space.self.prevent="onHead(o)" @keydown.alt.up.prevent="mvKey(i,-1,o.id)" @keydown.alt.down.prevent="mvKey(i,1,o.id)"><span class="n">{{ i+1 }}</span><span class="m"><b class="nm"><span class="cu">{{ o.customer }}</span><span class="on">{{ o.order }}/{{ o.tech||'-' }}</span></b><small><span class="nw">{{ o.len }}×{{ o.wid }}</span><Transition name="sx"><span v-if="!pvOn(o)" class="sxt"> · <span class="nw">план {{ o.plan }}</span> · <span class="nw">факт&nbsp;{{ o.fact||'—' }}</span><template v-if="bqN(o)"> · <span class="nw">брак {{ brkShort(o) }}</span></template><template v-if="isOpen(o)"> · <span class="nw">не завершён</span></template></span></Transition></small></span><span class="a">{{ fmt(oArea(o)) }} м²</span><span class="ox"><span v-if="o.id!==actId" class="xb" role="button" tabindex="0" aria-label="Печать маркировки" @click.stop="openLabel(o.id)" @keydown.enter.stop.prevent="openLabel(o.id)" @keydown.space.stop.prevent="openLabel(o.id)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg></span><span class="xb" :class="{off:!canArch(o)}" role="button" tabindex="0" aria-label="В архив" @click.stop="archOrd(o.id)" @keydown.enter.stop.prevent="archOrd(o.id)" @keydown.space.stop.prevent="archOrd(o.id)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg></span><span class="xb" role="button" tabindex="0" aria-label="Изменить заказ" @click.stop="onCard(o.id)" @keydown.enter.stop.prevent="onCard(o.id)" @keydown.space.stop.prevent="onCard(o.id)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span><span class="xb dx" role="button" tabindex="0" aria-label="Удалить" @click.stop="onSwipe(o.id,2)" @keydown.enter.stop.prevent="onSwipe(o.id,2)" @keydown.space.stop.prevent="onSwipe(o.id,2)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span></span></div><span class="oa" aria-hidden="true"><span class="ob eb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg><i>Изменить</i></span><span class="ob db"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><i>Удалить</i></span></span><span class="pa" aria-hidden="true"><span class="ob ab" :class="{off:!canArch(o)}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i>В архив</i></span><span class="ob pb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg><i>Печать</i></span></span><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="pvOn(o)" class="pvw"><div class="pvr"><div class="pvp"><div class="pvn"><b>{{ pvFact(o) }}</b><span v-if="num(o.plan)>0">/ {{ fmt(num(o.plan)) }}</span><em v-if="num(o.plan)>0">{{ pvPct(o) }}</em></div><div v-if="num(o.plan)>0" class="pvbar"><i :style="{width:pvW(o)}"></i></div></div></div><dl class="pvl"><div><dt>Брак</dt><dd>{{ pvBrak(o) }}</dd></div><div v-if="isOpen(o)"><dt>Статус</dt><dd>не завершён</dd></div></dl></div></Transition><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="o.id===actId" class="ai" @focusin="actFocus"><div class="ar f1"><label>Произведено, шт<span class="inw"><input v-model="AC.fact" data-ak="fact" :class="{err:AC.err==='fact'}" inputmode="text" enterkeyhint="next" autocomplete="off" name="y7" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('fact')" @keydown.enter.prevent="actEnter('fact')"><button type="button" class="calcb" tabindex="-1" aria-label="Калькулятор: произведено" @click="openCalc('fact','a')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.4"/></svg></button></span></label></div><div class="ar"><label>Брак, шт<span class="inw"><input v-model="AC.bq" data-ak="bq" :class="{err:AC.err==='bq'}" inputmode="text" enterkeyhint="next" autocomplete="off" name="y8" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('bq')" @keydown.enter.prevent="actEnter('bq')"><button type="button" class="calcb" tabindex="-1" aria-label="Калькулятор: брак" @click="openCalc('bq','a')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.4"/></svg></button></span></label><label>Брак, кг<span class="inw"><input v-model="AC.bkg" data-ak="bkg" :class="{err:AC.err==='bkg'}" inputmode="text" enterkeyhint="done" autocomplete="off" name="y10" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('bkg')" @keydown.enter.prevent="actEnter('bkg')"><button type="button" class="calcb" tabindex="-1" aria-label="Калькулятор: брак, кг" @click="openCalc('bkg','a')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.4"/></svg></button></span></label></div><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="actFw" class="ar one"><label>Вес заготовки, г<span class="inw"><input v-model="AC.bw" data-ak="bw" :class="{err:AC.err==='bw'}" inputmode="text" enterkeyhint="done" autocomplete="off" name="y9" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" @input="onAct('bw')" @keydown.enter.prevent="actEnter('bw')"></span></label></div></Transition><p v-if="AC.err==='bw'||actKgAuto||(actFw&&actNote)" class="ainfo" :class="{bad:AC.err==='bw'}"><template v-if="AC.err==='bw'">Укажите вес одной заготовки или введите брак в кг.</template><template v-else><template v-if="actKgAuto">Брак: <b>{{ fmt(actBrk) }} кг</b></template><template v-if="actFw&&actNote"><template v-if="actKgAuto"> · </template>{{ actNote }}</template></template></p><div class="aact"><button type="button" class="btn" @click="openLabel(o.id)">Распечатать</button><button type="button" class="btn pri" @click="actSave">Сохранить</button></div></div></Transition><Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="o.id===actId&&dayPlan" class="dw dwi"><div class="rg" :class="{ok:dayPlan.pl>0&&dayPlan.done,no:!(dayPlan.pl>0)}" role="progressbar" aria-label="Выполнение плана на день" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="dayPlan.pl>0?Math.round(dayPlan.bar):0"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b967"/><stop offset="1" stop-color="#d8923a"/></linearGradient></defs><circle class="rt" cx="60" cy="60" r="53" pathLength="100"/><circle v-if="dayPlan.pl>0&&dayPlan.bar>0" class="rp" cx="60" cy="60" r="53" pathLength="100" :stroke-dasharray="dayPlan.bar+' 100'"/></svg><span class="rc"><span class="rv" :class="{s:dayPlan.pl>0&&dayPlan.pct>=100}"><template v-if="dayPlan.pl>0"><b>{{ dayPlan.pct>=1000?'999+':fmt(dayPlan.pct) }}</b><small>%</small></template><b v-else>—</b></span><small class="rl">за день</small></span></div><div class="ri" :class="{no:!(dayPlan.pl>0)}"><template v-if="dayPlan.pl>0"><div class="pr"><span>Сделано</span><b>{{ fmt(Math.round(dayPlan.today)) }} м²</b></div><div class="pr"><span>План<small v-if="dayPlan.plan!==null" class="fm"><template v-if="dayPlan.weekend">выходной · </template>({{ fmt(dayPlan.pl) }} − {{ fmt(Math.round(dayPlan.before)) }}) ÷ смен: {{ dayPlan.left }}</small><small v-else class="fm">в этом месяце смен больше нет</small></span><b>{{ dayPlan.plan===null?'—':fmt(dayPlan.plan)+' м²' }}</b></div><div v-if="dayPlan.need<=0" class="pr"><span>Итог</span><b>месяц выполнен ✓</b></div><div v-else-if="dayPlan.done" class="pr"><span>Итог<small v-if="dayPlan.extra>0">+{{ fmt(Math.round(dayPlan.extra)) }} м² сверх плана</small></span><b>выполнен ✓</b></div><div v-else class="pr"><span>{{ dayPlan.plan===null?'Осталось по месяцу':'Осталось' }}</span><b>{{ fmt(Math.round(dayPlan.rest)) }} м²</b></div><button type="button" class="pr pe" aria-label="План на месяц. Нажмите, чтобы изменить" @click="dayPlanEdit"><span><i class="lg">План на месяц</i><i class="sh">На месяц</i></span><b>{{ fmt(dayPlan.pl) }} м²</b></button></template><template v-else><p class="mut dwn">План на месяц не задан, поэтому план на день посчитать не из чего. Сделано за день: <b>{{ fmt(Math.round(dayPlan.today)) }} м²</b>.</p><button type="button" class="btn sm" @click="dayPlanEdit">Задать план на месяц</button></template></div></div></Transition></div>
      </TransitionGroup></div>
      <Transition :css="false" @enter="colIn" @leave="colOut"><div v-if="dayPlan&&!actId" class="g dw">
       <div class="rg" :class="{ok:dayPlan.pl>0&&dayPlan.done,no:!(dayPlan.pl>0)}" role="progressbar" aria-label="Выполнение плана на день" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="dayPlan.pl>0?Math.round(dayPlan.bar):0">
@@ -2772,7 +2765,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 51</small></span><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 52</small></span><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
   <div class="dwb">
     <div class="blk">
     <h2>Отчёты</h2>
@@ -2791,9 +2784,6 @@ template:`
     </div>
     <div class="g opts" role="radiogroup" aria-label="Ввод заказа"><div class="oh">Ввод заказа</div>
      <button v-for="m in INPUTS" :key="m.v" type="button" class="opt" :class="{on:prefs.input===m.v}" role="radio" :aria-checked="prefs.input===m.v" @click="setInput(m.v)"><span class="rd"></span><span class="m"><b>{{ m.t }}</b></span></button>
-    </div>
-    <div class="g opts" role="radiogroup" aria-label="Брак в заказе"><div class="oh">Брак в заказе</div>
-     <button v-for="m in BRAKS" :key="m.v" type="button" class="opt" :class="{on:prefs.brak===m.v}" role="radio" :aria-checked="prefs.brak===m.v" @click="setBrak(m.v)"><span class="rd"></span><span class="m"><b>{{ m.t }}</b></span></button>
     </div>
     </div></Transition>
    </div>
@@ -2904,7 +2894,7 @@ template:`
      <div class="slot">
       <div v-if="s.f[0].k==='rm'"><div class="sug"><span class="cl">Профиль</span><button v-for="p in PROFILES" :key="p.v" type="button" class="chip" :class="{on:W.o.pf===p.v}" @click="setPf(p.v)">{{ p.t }} · {{ p.s }}</button></div><div class="sug nfr"><span class="cl nfl">Заготовок по формату</span><span class="stp" role="group" aria-label="Заготовок по формату"><button type="button" class="chip" aria-label="Меньше" :disabled="nfNum<=1" @click="nfStep(-1)">−</button><b class="sv" aria-live="polite">{{ nfNum }}</b><button type="button" class="chip" aria-label="Больше" :disabled="nfNum>=99" @click="nfStep(1)">+</button></span></div><div v-if="rmNote" class="info">{{ rmNote.charAt(0).toUpperCase()+rmNote.slice(1) }}</div></div>
       <div v-if="s.f[0].k==='fact'" class="info">Площадь: <b>{{ fmt(area(W.o)) }} м²</b></div>
-      <div v-if="s.f[0].k==='bq'" class="info brk" :class="{bad:W.err==='bq'||W.err==='bw'}"><template v-if="W.err==='bq'||W.err==='bw'">Укажите вес одной заготовки или очистите количество брака.</template><template v-else>Брак: <b>{{ fmt(brakNow) }} кг</b><span v-if="W.auto.bw" class="mut"> · {{ bwNote }}</span></template></div>
+      <div v-if="s.f[0].k==='bq'" class="info brk" :class="{bad:W.err==='bq'||W.err==='bw'}"><template v-if="W.err==='bq'||W.err==='bw'">Укажите вес одной заготовки или введите брак в кг.</template><template v-else>Брак: <b>{{ fmt(brakNow) }} кг</b><span v-if="W.auto.bw" class="mut"> · {{ bwNote }}</span></template></div>
       <div v-if="s.f[0].k==='customer'" class="sug"><button v-if="W.mode==='new'" type="button" class="chip paste" @click="pasteOrder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Вставить</button><button v-for="c in sugs" :key="c" type="button" class="chip" @click="pick(c)">{{ c }}</button></div>
       <div v-if="s.f[0].k==='order'&&techChips.length" class="sug"><span class="cl">Техкарты</span><button v-for="c in techChips" :key="c.v" type="button" class="chip" :class="{on:techK(c.v)===techK(W.o.tech)}" @click="pickTech(c)">{{ c.v }}</button></div>
       <div v-if="s.f[0].k==='len'&&sizeChips.length" class="sug"><span v-if="!W.auto.list.length" class="cl">Частые</span><button v-for="z in sizeChips" :key="z.len+'×'+z.wid" type="button" class="chip" :class="{on:z.len===W.o.len&&z.wid===W.o.wid}" @click="pickSize(z)">{{ z.len }}×{{ z.wid }}</button></div>
@@ -2936,9 +2926,9 @@ template:`
         <div v-else-if="rw.x==='size'&&sizeChips.length" class="sug"><span v-if="!W.auto.list.length" class="cl">Частые</span><button v-for="z in sizeChips" :key="z.len+'×'+z.wid" type="button" class="chip" :class="{on:z.len===W.o.len&&z.wid===W.o.wid}" @click="pickSize(z)">{{ z.len }}×{{ z.wid }}</button></div>
         <div v-else-if="rw.x==='size'&&sizeNote" class="info">{{ sizeNote }}</div>
         <div v-else-if="rw.x==='area'" class="info">Площадь: <b>{{ fmt(area(W.o)) }} м²</b></div>
-        <div v-else-if="rw.x==='bw'&&(W.err==='bw'||W.auto.bw)" class="info" :class="{bad:W.err==='bw'}"><template v-if="W.err==='bw'">Укажите вес одной заготовки или очистите количество брака.</template><template v-else>{{ bwNote.charAt(0).toUpperCase()+bwNote.slice(1) }}</template></div>
-        <div v-else-if="rw.x==='fbw'&&fwOn" class="info brk" :class="{bad:W.err==='bw'}"><template v-if="W.err==='bw'">Укажите вес одной заготовки или очистите количество брака.</template><template v-else>Брак: <b>{{ fmt(brakNow) }} кг</b><span v-if="W.auto.bw" class="mut"> · {{ bwNote }}</span></template></div>
-        <div v-else-if="rw.x==='brk'&&!fwOn" class="info brk">Брак: <b>{{ fmt(brakNow) }} кг</b></div>
+        <div v-else-if="rw.x==='bw'&&(W.err==='bw'||W.auto.bw)" class="info" :class="{bad:W.err==='bw'}"><template v-if="W.err==='bw'">Укажите вес одной заготовки или введите брак в кг.</template><template v-else>{{ bwNote.charAt(0).toUpperCase()+bwNote.slice(1) }}</template></div>
+        <div v-else-if="rw.x==='fbw'&&fwOn" class="info brk" :class="{bad:W.err==='bw'}"><template v-if="W.err==='bw'">Укажите вес одной заготовки или введите брак в кг.</template><template v-else>Брак: <b>{{ fmt(brakNow) }} кг</b><span v-if="W.auto.bw" class="mut"> · {{ bwNote }}</span></template></div>
+        <div v-else-if="rw.x==='brk'&&!fwOn&&W.o.bq&&!W.o.bkg" class="info brk">Брак: <b>{{ fmt(brakNow) }} кг</b></div>
         <div v-else-if="rw.x==='rm'"><div class="sug"><span class="cl">Профиль</span><button v-for="p in PROFILES" :key="p.v" type="button" class="chip" :class="{on:W.o.pf===p.v}" @click="setPf(p.v)">{{ p.t }} · {{ p.s }}</button></div><div class="sug nfr"><span class="cl nfl">Заготовок по формату</span><span class="stp" role="group" aria-label="Заготовок по формату"><button type="button" class="chip" aria-label="Меньше" :disabled="nfNum<=1" @click="nfStep(-1)">−</button><b class="sv" aria-live="polite">{{ nfNum }}</b><button type="button" class="chip" aria-label="Больше" :disabled="nfNum>=99" @click="nfStep(1)">+</button></span></div><div v-if="rmNote" class="info">{{ rmNote.charAt(0).toUpperCase()+rmNote.slice(1) }}</div></div>
         </Transition>
        </template>
