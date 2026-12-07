@@ -155,6 +155,7 @@ h2{font-size:20px;margin:18px 0 10px;font-weight:700}
 .oc .ac{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0;max-width:44%}.oc .ac .a{max-width:100%;line-height:1.2}
 .oc .blc{position:relative;display:grid;place-items:center;width:44px;height:24px;padding:0;color:var(--mut);background:var(--fld);border:1px solid var(--edge);border-radius:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s var(--eio),border-color .2s var(--eio),transform .15s var(--eo)}
 .oc .blc::after{content:"";position:absolute;inset:-8px -6px}.oc .blc svg{flex:none}.oc .blc:active{transform:scale(.94);color:var(--ink)}.oc .blc:focus-visible{outline:2px solid #d8923a;outline-offset:2px}
+.oc.act .blc{height:38.4px}
 :root[data-theme=dark] .oc.act .nm .on{color:#f0b967}
 .oc.act .nm .cu{font-size:15px;font-weight:600;color:var(--mut)}
 .oc .ai{margin-top:12px;padding-top:12px;cursor:default;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;background:linear-gradient(var(--edge),var(--edge)) top/100% 1px no-repeat}
@@ -2950,7 +2951,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 58</small></span><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 59</small></span><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
