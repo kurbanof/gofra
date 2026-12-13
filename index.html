@@ -39,7 +39,7 @@ html.tr *,html.tr *::before,html.tr *::after{transition:background-color .2s,col
 .dock::before{bottom:0;height:calc(40px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);opacity:0}
 .dock.on::before{opacity:1}
 .fab{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:52px;height:52px;margin-left:-26px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(8,14,20,.34),0 2px 6px rgba(8,14,20,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--eo),opacity .3s ease,box-shadow .2s}
-.upb{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--eo),background-color .3s var(--eio),opacity .3s ease}.upb:active{transform:scale(.93)}html.kbd .upb{opacity:0;pointer-events:none}
+.upb{position:absolute;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--eo),background-color .3s var(--eio),opacity .3s ease}.upb:active{transform:scale(.93)}html.kbd .upb{opacity:0;pointer-events:none}
 .fab svg{grid-area:1/1;width:28px;height:28px;transition:transform .3s var(--eo)}.fab.x svg{transform:rotate(45deg)}.fab:active{transform:scale(.94)}
 .fabs{position:fixed;inset:0;z-index:4;background:rgba(5,12,18,.34)}.fabs-enter-active,.fabs-leave-active{transition:opacity .3s var(--eio)}.fabs-enter-from,.fabs-leave-to{opacity:0}
 .fabm{position:absolute;left:50%;bottom:calc(14px + 52px + 18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:14px;pointer-events:none}
@@ -68,6 +68,8 @@ html.kbd .fabm,html.kbd .fabs{opacity:0;pointer-events:none}
 .bur:active,.thb:active{transform:scale(.93)}
 .top .bur{left:12px;top:calc(10px + env(safe-area-inset-top,0px))}
 .top.hide .bur{pointer-events:none}
+.top .arb{right:12px;top:calc(10px + env(safe-area-inset-top,0px))}.top.hide .arb{pointer-events:none}
+.top .arb .bd{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 11px/1 Onest,system-ui,sans-serif;font-style:normal;background:linear-gradient(180deg,#f0b967,#d8923a);color:#1a1206;box-shadow:0 2px 6px #0003}
 .scrim{position:fixed;inset:0;z-index:7;background:rgba(5,12,18,.4);opacity:0;visibility:hidden;transition:opacity .3s var(--eio),visibility 0s .3s}
 .scrim.open{opacity:1;visibility:visible;transition:opacity .3s var(--eio),visibility 0s}
 .drw{position:fixed;left:0;top:0;bottom:0;z-index:7;width:min(88vw,380px);display:flex;flex-direction:column;visibility:hidden;transform:translateX(-103%);transition:transform .3s var(--eo),visibility 0s .3s;background:var(--noise),color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--edge);border-radius:0 28px 28px 0;box-shadow:inset -1px 0 0 var(--hi),14px 0 48px var(--sh);outline:none;touch-action:pan-y}
@@ -113,8 +115,11 @@ h2{font-size:20px;margin:18px 0 10px;font-weight:700}
 .btn.big{width:100%;min-height:54px;font-size:18px;margin:6px 0 14px}
 .btn.dng{color:#c0392b}
 .tqh{display:flex;gap:8px;margin-bottom:8px}.tqh .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px}
+.tqh .btn.tqad{background:linear-gradient(180deg,#20865a,#176f47);border-color:#3aa879;color:#fff;font-weight:700}
+.tqh .btn.tqcl{background:linear-gradient(180deg,#d04436,#b3322a);border-color:#e0675b;color:#fff;font-weight:700}
+.dv.tk .orw.tqw{background:var(--card);border:1px solid var(--edge);border-radius:18px;margin-bottom:10px;box-shadow:0 1px 2px var(--sh),0 6px 18px var(--sh)}
 .pill button .pb{position:absolute;top:-5px;right:-1px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;font:700 11px/1 Onest,system-ui,sans-serif;font-style:normal;background:#d8923a;color:#1a1206;pointer-events:none}.pill button .pb.ex{background:#c0392b;color:#fff}
-.dv.tk{max-width:760px;margin-inline:auto}.dv.tk .tkp{padding:12px}.dv.tk .hrow{justify-content:space-between}.dv.tk h1 small{font-size:.6em;font-weight:500}.dv.tk h1 small i{font-style:normal;color:#c0392b;font-weight:700}
+.dv.tk{max-width:900px;margin-inline:auto}.dv.tk .hrow{justify-content:space-between}.dv.tk h1 small{font-size:.6em;font-weight:500}.dv.tk h1 small i{font-style:normal;color:#c0392b;font-weight:700}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.45;pointer-events:none}
 :focus-visible{outline:3px solid #4fb3a9;outline-offset:2px}
@@ -603,7 +608,7 @@ textarea.err{border-color:#d9534f;box-shadow:0 0 0 3px #d9534f44}
  .dnav .bur{left:max(39px,calc((100% - 1240px)/2));top:11px}.dnav .thb{right:max(39px,calc((100% - 1240px)/2));top:11px}
  .dnav .thb.arb{right:calc(max(39px,calc((100% - 1240px)/2)) + 50px)}.dnav .arb .bd{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;font:700 12px/1 Onest,system-ui,sans-serif;font-style:normal;background:linear-gradient(180deg,#f0b967,#d8923a);color:#1a1206;box-shadow:0 2px 6px #0003}
  .dnav .pill{pointer-events:auto}.dnav .pill button{font-size:15px;padding:7px 22px}
- .upb{right:max(28px,calc((100% - 1240px)/2 + 16px));bottom:28px}
+ .upb{left:max(28px,calc((100% - 1240px)/2 + 16px));bottom:28px}
 }
 @media (min-width:1000px){
  .scroll{padding:84px 24px 40px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 55%,transparent) transparent}
@@ -701,7 +706,7 @@ html.guest .pe{pointer-events:none;cursor:default}
 .oc:not(.act) .m b.nm{flex-direction:column;flex-wrap:nowrap;align-items:flex-start}
 .pvl dt{flex:none}.pvl dd.rmd{white-space:normal;min-width:0;overflow-wrap:anywhere}.pvl .rl{display:block}
 .orw.tqw{background:var(--fld);border-radius:16px;margin-bottom:8px}.orw.tqw>.or{background:none}.orw.tqw>.orx{background:none;margin:0;border-top:1px solid var(--edge);border-radius:0}
-.tqa{display:flex;justify-content:flex-end;gap:8px;padding:0 10px 10px}.tqa button{width:45px;height:45px;padding:0;display:grid;place-items:center;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:11px;cursor:pointer}.tqa button.pri{color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a)}
+.tqa{display:flex;gap:8px;padding:0 10px 10px}.tqa button{flex:1 1 0;min-width:0;height:45px;padding:0;display:grid;place-items:center;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:11px;cursor:pointer}.tqa button.pri{color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a)}
 /* v63: оформление «Матовое» (по умолчанию): сплошные непрозрачные окна и фон, без зерна, размытия, полос и цветных пятен. «Прозрачное» — прежний вид, переключается в Настройках: html[data-ds] */
 :root[data-ds=matte]{--bg:#eceff2;--glass:#fff;--card:#fff;--edge:#dde3e8;--hi:transparent;--sh:rgba(28,44,60,.12);--fld:#f1f4f6;--flute:transparent;--div:rgba(19,34,45,.14);--noise:none}
 :root[data-ds=matte][data-theme=dark]{--bg:#12181d;--glass:#1c242b;--card:#1c242b;--edge:#2b353d;--hi:transparent;--sh:rgba(0,0,0,.45);--fld:#252f37;--flute:transparent;--div:rgba(255,255,255,.16);--noise:none}
@@ -732,7 +737,7 @@ html.guest .pe{pointer-events:none;cursor:default}
 :root[data-skin][data-theme] .top::before{display:none}
 :root[data-skin][data-theme] .tbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:560px;padding:3px;border-radius:25px;background:var(--card);box-shadow:0 4px 14px var(--sh)}
 :root[data-skin][data-theme] .top.hide .tbar{pointer-events:none}
-:root[data-skin][data-theme] .tbar .bur{position:relative;left:auto;top:auto;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--ink);box-shadow:none;cursor:pointer}
+:root[data-skin][data-theme] .tbar .bur,:root[data-skin][data-theme] .tbar .arb{position:relative;left:auto;right:auto;top:auto;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--ink);box-shadow:none;cursor:pointer}
 :root[data-skin][data-theme] .tbar .pill{flex:1;min-width:0;max-width:none;background:none;border:0;box-shadow:none}
 :root[data-skin][data-theme] .tbar .pill button{padding:6px 2px}
 :root[data-skin][data-theme] .pill .drop{background:var(--acc);border:0;box-shadow:none}
@@ -741,7 +746,7 @@ html.guest .pe{pointer-events:none;cursor:default}
 :root[data-skin][data-theme] .pill button .pb.ex{background:#c0392b;color:#fff}
 :root[data-skin][data-theme] .btn.pri,:root[data-skin][data-theme] .fab,:root[data-skin][data-theme] .tqa button.pri,:root[data-skin][data-theme] .toast .tshare,:root[data-skin][data-theme] .kb.eq,:root[data-skin][data-theme] .cam .cd{background:var(--acc);border-color:var(--acc);color:#111}
 :root[data-skin][data-theme] .head .btn.ha{background:var(--card);border:0}
-:root[data-skin][data-theme] .head .btn.ha .bd,:root[data-skin][data-theme] .addrow .btn.ico .bd,:root[data-skin][data-theme] .dnav .arb .bd,:root[data-skin][data-theme] .oc .n,:root[data-skin][data-theme] .or .n{background:var(--acc);color:#111}
+:root[data-skin][data-theme] .head .btn.ha .bd,:root[data-skin][data-theme] .addrow .btn.ico .bd,:root[data-skin][data-theme] .dnav .arb .bd,:root[data-skin][data-theme] .tbar .arb .bd,:root[data-skin][data-theme] .oc .n,:root[data-skin][data-theme] .or .n{background:var(--acc);color:#111}
 :root[data-skin][data-theme] .oc{border-radius:16px;border:0}
 :root[data-skin][data-theme] .oc.act{border:2px solid var(--acc)}
 :root[data-skin][data-theme] .oc.act .nm .on{color:var(--acc-t)}
@@ -768,6 +773,12 @@ html.guest .pe{pointer-events:none;cursor:default}
 :root[data-skin=graphite][data-theme] .oc.act .oh{background:var(--acc);width:auto;margin:-14px -16px 0;padding:12px 16px;border-radius:16px 16px 0 0}
 :root[data-skin=graphite][data-theme] .oc.act .oh :is(.cu,.on,small,.a){color:#111}
 :root[data-skin=graphite][data-theme] .oc.act .n{background:#111;color:var(--acc)}
+/* v66: цветные «Добавить все» и «Очистить все», карточки заданий без подложки */
+:root[data-skin][data-theme] .tqh .btn.tqad{background:#1e8559;border-color:#1e8559;color:#fff}
+:root[data-skin][data-theme] .tqh .btn.tqcl{background:#c8392f;border-color:#c8392f;color:#fff}
+:root[data-skin][data-theme] .dv.tk .orw.tqw{border:0;box-shadow:none;border-radius:16px}
+:root[data-skin=monitor][data-theme] .dv.tk .orw.tqw{border-radius:8px}
+:root[data-skin=slate][data-theme] .dv.tk .orw.tqw{border-radius:12px}
 </style>
 </head>
 <body>
@@ -1826,10 +1837,10 @@ function buildPdf(imgs){
  return new Blob(parts,{type:'application/pdf'})}
 
 const TaskRows={props:{q:Object,arch:Boolean},setup(){return{fmt,area,dm}},template:`
-<div><div v-if="(arch?q.arch:q.tasks).length" class="tqh"><button v-if="!arch&&q.tasks.length>1" type="button" class="btn sm" @click="q.all()">Добавить все</button><button type="button" class="btn sm dng" @click="arch?q.delAll():q.stashAll()">{{ arch?'Очистить архив':'Очистить все задания' }}</button></div>
+<div><div v-if="(arch?q.arch:q.tasks).length" class="tqh"><button v-if="!arch&&q.tasks.length>1" type="button" class="btn sm tqad" @click="q.all()">Добавить все</button><button type="button" class="btn sm tqcl" @click="arch?q.delAll():q.stashAll()">{{ arch?'Очистить архив':'Очистить все' }}</button></div>
 <p v-if="!(arch?q.arch:q.tasks).length" class="mut">Пусто</p>
 <div v-for="(a,i) in (arch?q.arch:q.tasks)" :key="a.id" class="orw tqw" :class="{open:q.open===a.id}">
- <button type="button" class="or" :aria-expanded="q.open===a.id" @click="q.toggle(a)"><span class="n">{{ !arch&&q.isNewer(a)?'!':i+1 }}</span><span class="m"><b class="nm"><span class="cu">{{ a.o.customer }}</span><span class="on">{{ a.o.order }}/{{ a.o.tech||'-' }}</span></b><small>{{ a.o.len }}×{{ a.o.wid }} · план {{ a.o.plan }}<template v-if="a.date"> · {{ dm(a.date) }}</template></small><small v-if="a.o.rm">{{ a.o.rm.split('\\n').join(' · ') }}</small></span><span class="a">{{ fmt(area({len:a.o.len,wid:a.o.wid,fact:a.o.plan})) }} м²</span></button>
+ <button type="button" class="or" :aria-expanded="q.open===a.id" @click="q.toggle(a)"><span class="n">{{ !arch&&q.isNewer(a)?'!':i+1 }}</span><span class="m"><b class="nm"><span class="cu">{{ a.o.customer }}</span><span class="on">{{ a.o.order }}/{{ a.o.tech||'-' }}</span></b><small>{{ a.o.len }}×{{ a.o.wid }} · план {{ a.o.plan }}<template v-if="a.date"> · {{ dm(a.date) }}</template></small></span><span class="a">{{ fmt(area({len:a.o.len,wid:a.o.wid,fact:a.o.plan})) }} м²</span></button>
  <div v-if="q.open!==a.id" class="tqa"><button v-if="q.has(a.o)" type="button" aria-label="Посмотреть бланк" @click="q.view(a.o)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 17l2-3 2 2 2-4"/></svg></button><button type="button" class="pri" :aria-label="arch?'Вернуть на '+dm(q.date):'Добавить в отчёт'" @click="q.add(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" :aria-label="arch?'Удалить':'В архив'" @click="arch?q.del(a.id):q.stash(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="arch?'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6':'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4'"/></svg></button></div>
  <div v-if="q.open===a.id" class="orx"><dl><dt>Заготовка, мм</dt><dd>{{ a.o.len }} × {{ a.o.wid }}</dd><dt>План, шт</dt><dd>{{ a.o.plan }}</dd><dt>По формату, шт</dt><dd>{{ a.o.nf||'—' }}</dd><dt>Профиль</dt><dd>{{ a.o.pf||'—' }}</dd><dt>Вес заготовки, г</dt><dd>{{ a.o.bw||'—' }}</dd><dt>Сырьё</dt><dd><template v-if="a.o.rm"><span v-for="(l,k) in a.o.rm.split('\\n')" :key="k" class="rl">{{ l }}</span></template><template v-else>—</template></dd></dl>
   <div v-if="!arch&&q.diff(a).length" class="chgb"><b>Отличается от прежнего</b><div v-for="c in q.diff(a)" :key="c.k" class="chr"><span>{{ c.l }}</span><span>{{ c.cur||'—' }} → {{ c.now }}</span></div></div>
@@ -2795,7 +2806,7 @@ setup(){
   stashAll:()=>{const l=taskL.value.slice();if(!l.length)return;l.forEach(a=>{delete a.sh;a.u=now()});showToast({msg:'Задания убраны в архив: '+l.length,act:'Отменить'},7000);undo={k:'sa',ids:l.map(a=>a.id)}},
   delAll:()=>{const l=archL.value.slice();if(!l.length)return;l.forEach(a=>{a.del=true;a.u=now()});showToast({msg:'Архив очищен: '+l.length,act:'Отменить'},7000);undo={k:'da',ids:l.map(a=>a.id)};if(sheet.value==='arch')close()},
   diff:a=>{const p=a.id.split('|'),i=db.arch.indexOf(a),q=db.arch.slice(0,i).reverse().find(x=>{const w=x.id.split('|');return w[0]==='b'&&w[2]===p[2]&&w[3]===p[3]});return q&&a.id.endsWith('|r')?tblDiff(q.o,a.o):[]}});
- const openArch=()=>{if(archN.value)show('arch')};
+ const openArch=()=>{show('arch')};
  const menuNew=()=>{closeMenu();openDate(true)};   // из бокового меню: меню закрывается, окно выбора даты открывается поверх отчёта
  const archFromSheet=()=>{const id=W.id;if(id&&archOrd(id))close()};
 
@@ -3014,13 +3025,13 @@ setup(){
 template:`
 <div class="shell" @touchstart.passive="tStart" @touchmove.passive="ptrMove" @touchend.passive="tEnd" @touchcancel.passive="ptrCancel">
  <div class="ptr" ref="ptrEl" :class="{spin:ptrBusy}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg></div>
- <header class="dnav"><button type="button" class="g bur" aria-label="Меню" :aria-expanded="menu" @click="openMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><Pill class="nav dn" :items="dnavItems" v-model="dnav"/><button type="button" class="g thb" :aria-label="theme==='dark'?'Светлая тема':'Тёмная тема'" @click="flipTheme"><svg v-if="theme==='dark'" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg v-else width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></header>
- <div class="top" :class="{hide:topHidden}"><div class="tbar"><button type="button" class="g bur" aria-label="Меню" :aria-expanded="menu" @click="openMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><Pill :items="dnavItems" v-model="dnav"/></div></div>
+ <header class="dnav"><button type="button" class="g bur" aria-label="Меню" :aria-expanded="menu" @click="openMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><Pill class="nav dn" :items="dnavItems" v-model="dnav"/><button type="button" class="g thb" :aria-label="theme==='dark'?'Светлая тема':'Тёмная тема'" @click="flipTheme"><svg v-if="theme==='dark'" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg v-else width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button v-if="!G" type="button" class="g thb arb" :aria-label="archN?'Архив: '+archN:'Архив'" @click="openArch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i v-if="archN" class="bd">{{ archN }}</i></button></header>
+ <div class="top" :class="{hide:topHidden}"><div class="tbar"><button type="button" class="g bur" aria-label="Меню" :aria-expanded="menu" @click="openMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><Pill :items="dnavItems" v-model="dnav"/><button v-if="!G" type="button" class="g thb arb" :aria-label="archN?'Архив: '+archN:'Архив'" @click="openArch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i v-if="archN" class="bd">{{ archN }}</i></button></div></div>
  <main class="scroll" ref="scrollEl" @scroll.passive="onScroll" @wheel.passive="upStop" @touchstart.passive="upStop"><div class="wrap">
   <div v-if="showInst" class="g inst"><span>{{ desk?'Установите приложение на компьютер':'Добавьте приложение на главный экран' }}</span><button class="btn sm pri" @click="doInstall">{{ desk?'Установить':'Добавить' }}</button><button class="x" @click="offInst" aria-label="Скрыть">×</button></div>
   <Transition :name="swn" mode="out-in" @before-enter="resetScroll">
    <section v-if="view==='rep'" key="rep" class="dv rep">
-    <div class="head"><div class="hl"><div class="hrow"><h1 class="dtw"><span class="dt">План на {{ dm(viewDate) }}</span><input class="dpk" type="date" :value="viewDate" @change="pickDate" @click="pickOpen" aria-label="Выбрать дату"></h1><div v-if="!G" class="hbs"><button v-if="archN&&!(desk&&cur)" type="button" class="btn ico ha" :aria-label="'Архив заказов: '+archN" @click="openArch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg><i class="bd">{{ archN }}</i></button></div></div><button v-if="viewDate!==nowDay" type="button" class="tdy" @click="toToday">Сегодня, {{ dm(nowDay) }}</button><small v-if="G" class="mut gst" role="status">{{ gSub }}</small></div></div>
+    <div class="head"><div class="hl"><div class="hrow"><h1 class="dtw"><span class="dt">План на {{ dm(viewDate) }}</span><input class="dpk" type="date" :value="viewDate" @change="pickDate" @click="pickOpen" aria-label="Выбрать дату"></h1></div><button v-if="viewDate!==nowDay" type="button" class="tdy" @click="toToday">Сегодня, {{ dm(nowDay) }}</button><small v-if="G" class="mut gst" role="status">{{ gSub }}</small></div></div>
     <template v-if="cur">
      <div class="sa">
      <div class="g total"><span class="tl">Произведено<br>за смену</span><strong class="tn">{{ fmt(total+liveM2) }}<small>м²</small></strong><div class="tb"><span>Погонаж</span><b>{{ fmt(totalLm+liveLm) }} м</b></div><div class="tb t2"><span>Брак<template v-if="curWaste>0"> (в т.ч. отходы {{ fmt(curWaste) }})</template></span><b>{{ fmt(totalBrak+liveBrk) }} кг</b></div></div>
@@ -3099,8 +3110,8 @@ template:`
     <div v-else class="g empty"><p>За {{ dayTxt(viewDate) }} заказов нет.</p><button v-if="!G" class="btn pri big" @click="startReport">Начать отчёт</button></div>
    </section>
    <section v-else-if="view==='tk'" key="tk" class="dv tk">
-    <div class="head"><div class="hl"><div class="hrow"><h1>Задания<small v-if="taskL.length" class="mut"> · {{ taskL.length }}<i v-if="tkAlert"> !</i></small></h1><div class="hbs"><button v-if="archN" type="button" class="btn sm" @click="openArch">Архив · {{ archN }}</button></div></div></div></div>
-    <div class="g tkp"><TaskRows :q="TQ"/></div>
+    <div class="head"><div class="hl"><div class="hrow"><h1>Задания<small v-if="taskL.length" class="mut"> · {{ taskL.length }}<i v-if="tkAlert"> !</i></small></h1></div></div></div>
+    <TaskRows :q="TQ"/>
    </section>
    <section v-else key="mon" class="dv mon">
     <div class="head"><div class="mn"><button class="btn sm" @click="shiftMonth(-1)" aria-label="Предыдущий месяц">‹</button><h1>{{ monthTitle }}</h1><button class="btn sm" @click="shiftMonth(1)" aria-label="Следующий месяц">›</button></div></div>
@@ -3185,7 +3196,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 65</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 66</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
