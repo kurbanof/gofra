@@ -702,7 +702,7 @@ html.kbd .sheet .inw input{padding-right:14px}
 @media (prefers-reduced-motion:reduce){html .calcb.calcb.calcb{transition:none}}
 .gst{display:block;margin-top:6px;font-size:12.5px;line-height:1.3}
 html.guest .pe{pointer-events:none;cursor:default}
-.tkc{padding:10px;margin-bottom:12px;max-height:52vh;overflow:auto}.tkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.tkh>b{font-size:16px}.head .btn.ha .bd.ex{right:auto;left:-6px;background:#d9534f;color:#fff}
+.tkc{padding:10px;margin-bottom:12px;max-height:52vh;overflow:auto}.tkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.tkh b{font-size:16px}.tkt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0;padding:6px 4px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.tkt:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.tkt .tkv{flex:none;transition:transform .2s}.tkc.shut .tkt .tkv{transform:rotate(-90deg)}.tkc.shut .tkh{margin-bottom:0}.head .btn.ha .bd.ex{right:auto;left:-6px;background:#d9534f;color:#fff}
 .oc:not(.act) .m b.nm{flex-direction:column;flex-wrap:nowrap;align-items:flex-start}
 .pvl dt{flex:none}.pvl dd.rmd{white-space:normal;min-width:0;overflow-wrap:anywhere}.pvl .rl{display:block}
 .orw.tqw{background:var(--fld);border-radius:16px;margin-bottom:8px}.orw.tqw>.or{background:none}.orw.tqw>.orx{background:none;margin:0;border-top:1px solid var(--edge);border-radius:0}
@@ -860,7 +860,7 @@ const PAGES=[{v:'rep',t:'Отчёт'},{v:'bl',t:'Бланк'}],TABS=[{v:'rep',t:
 const THEMES=[{v:'auto',t:'Как в системе'},{v:'light',t:'Светлая'},{v:'dark',t:'Тёмная'}],THEME_SEG=[{v:'light',t:'Светлая'},{v:'auto',t:'Как в системе'},{v:'dark',t:'Тёмная'}];   // переключатель темы в настройках: светлая, как в системе, тёмная
 const IDX={bl:0,tk:1,rep:2,mon:3};   // порядок кнопок в панели: Бланк, Задания, Отчёт, Месяц (по нему считается и направление анимации страниц)
 const DNAV=[{v:'bl',t:'Бланк'},{v:'rep',t:'Отчёт'},{v:'mon',t:'Месяц'}];   // клавиши 1-3 (4 - меню)
-const TNAV=[{v:'bl',t:'Бланк'},{v:'tk',t:'Задания'},{v:'rep',t:'Отчёт'},{v:'mon',t:'Месяц'}];   // верхняя панель разделов (телефон и ПК)
+const TNAV=[{v:'bl',t:'Бланк'},{v:'tk',t:'Задания'},{v:'rep',t:'Отчёт'},{v:'mon',t:'Месяц'}];   // верхняя панель разделов: на телефоне все четыре, на ПК без «Заданий» (там сворачиваемая карточка в отчёте)
 // order form: layouts 'one' (one screen, fact and defect folded), 'three' (3 steps), 'six' (the old 6-step wizard); chosen in «Ещё → Настройки»
 const FI={customer:1,order:2,tech:3,len:4,wid:5,plan:6,fact:7,bq:8,bw:9,rm:10,bkg:11};   // neutral field names: nothing that Chrome or the keyboard could take for a login or an address form
 const FL={customer:'Заказчик',order:'Номер заказа',tech:'Техкарта',len:'Длина, мм',wid:'Ширина, мм',plan:'Нужно по заказу, шт',fact:'Произведено, шт',bq:'Брак, шт',bw:'Вес заготовки, г',rm:'Сырьё',bkg:'Брак, кг'};
@@ -1915,23 +1915,26 @@ setup(){
  const totalBrak=computed(()=>cur.value?r2(repBrak(cur.value)):0);
  const customers=computed(()=>db.customers.filter(c=>!c.del).map(c=>c.n));
  const DQ=window.matchMedia?matchMedia('(min-width:1000px)'):null,desk=ref(!!(DQ&&DQ.matches));
- const view=computed(()=>db.mode==='mon'?'mon':tab.value==='rep'&&pg.value==='bl'?'bl':tab.value==='rep'&&pg.value==='tk'&&!G?'tk':'rep');
+ const view=computed(()=>db.mode==='mon'?'mon':tab.value==='rep'&&pg.value==='bl'?'bl':tab.value==='rep'&&pg.value==='tk'&&!G&&!desk.value?'tk':'rep');   // на ПК страницы «Задания» нет: там карточка в отчёте
  // ---- навигация: нижняя панель «Отчёт / Месяц / Ещё»; внутри «Отчёта» страницы «Отчёт / Бланк» переключаются свайпом
  const nav=computed({get:()=>db.mode==='mon'?'mon':tab.value,set:v=>{if(v==='mon'){db.mode='mon'}else{db.mode='day';tab.value=v}}});
  // верхняя панель из четырёх разделов (Бланк, Задания, Отчёт, Месяц)
  // «Задания»: на кнопке число заданий, а при изменённом бланке - «!» (без заданий таблицы и у гостя кнопки нет)
- const dnavItems=computed(()=>(G?TNAV.filter(x=>x.v!=='bl'&&x.v!=='tk'):TNAV).map(x=>x.v==='tk'?{v:x.v,t:x.t,b:tkAlert.value?'!':taskL.value.length||'',x:tkAlert.value}:x));
- const dnav=computed({get:()=>view.value,set:v=>{if(G&&(v==='bl'||v==='tk'))return;if(v==='bl'||v==='tk'||v==='rep'){pg.value=v;nav.value='rep'}else nav.value=v}});
+ const dnavItems=computed(()=>(G?TNAV.filter(x=>x.v!=='bl'&&x.v!=='tk'):desk.value?TNAV.filter(x=>x.v!=='tk'):TNAV).map(x=>x.v==='tk'?{v:x.v,t:x.t,b:tkAlert.value?'!':taskL.value.length||'',x:tkAlert.value}:x));
+ const dnav=computed({get:()=>view.value,set:v=>{if((G&&(v==='bl'||v==='tk'))||(desk.value&&v==='tk'))return;if(v==='bl'||v==='tk'||v==='rep'){pg.value=v;nav.value='rep'}else nav.value=v}});
  watch(view,(n,o)=>{swn.value=(IDX[n]||0)>(IDX[o]||0)?'swf':'swb'},{flush:'sync'});
  // ---- бланк: шапка и почта живут отдельно от отчётов (не уходят в синхронизацию и резервную копию)
  const BK='gofro-blank-v1';
  const loadBlank=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(BK))}catch(e){}d=d&&typeof d==='object'?d:{};return{line:S(d.line)||'1',no:S(d.no),zoom:d.zoom==='big'?'big':'fit',docs:(()=>{const r=!(d.docs&&d.docs.rep===false),m=!(d.docs&&d.docs.sum===false);return r||m?{rep:r,sum:m}:{rep:true,sum:true}})()}};   // docs: какие документы бланка идут в печать и «Поделиться»; хотя бы один
  const blank=reactive(loadBlank());
  watch(blank,()=>{try{localStorage.setItem(BK,JSON.stringify(blank))}catch(e){}},{deep:true});
+ // карточка «Задания» на ПК: свёрнута или развёрнута; помнится на этом устройстве, по умолчанию свёрнута
+ const TKCK='gofro-tkc',tkcOpen=ref(false);try{tkcOpen.value=localStorage.getItem(TKCK)==='1'}catch(e){}
+ const setTkc=v=>{tkcOpen.value=!!v;try{localStorage.setItem(TKCK,v?'1':'0')}catch(e){}};
  const vw=ref(window.innerWidth||390),vh=ref(window.innerHeight||800);window.addEventListener('resize',()=>{vw.value=window.innerWidth||vw.value;vh.value=window.innerHeight||vh.value});
  // широкий экран (ПК, планшет в альбомной ориентации): другая вёрстка; жесты и разметка для телефона остаются как есть
  const fabOn=computed(()=>!G&&view.value==='rep'&&!!cur.value&&!desk.value&&!open.value&&!calcOpen.value&&!menu.value);   // круглая «+» только на телефоне, в дневном отчёте, пока не открыто окно
- if(DQ){const f=e=>{desk.value=!!e.matches};if(DQ.addEventListener)DQ.addEventListener('change',f);else if(DQ.addListener)DQ.addListener(f)}
+ if(DQ){const f=e=>{desk.value=!!e.matches;if(desk.value&&pg.value==='tk')pg.value='rep'};if(DQ.addEventListener)DQ.addEventListener('change',f);else if(DQ.addListener)DQ.addListener(f)}
  const fitW=computed(()=>desk.value?Math.min(1240,vw.value-64)-408:Math.min(560,vw.value-32));      // ширина предпросмотра: на ПК это левая колонка
  const fitZ=computed(()=>Math.min(1,Math.max(.2,(fitW.value-2)/SHEET_W)));
  const bigZ=computed(()=>desk.value?1:.8);
@@ -3059,7 +3062,7 @@ setup(){
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
   openDay,dayOk,delDay,openCalc,applyCalc,K,kVal,kErr,kOk,kIns,kName,kTop,kBig,kHint,kDigit,kDot,kOp,kBack,kClear,kEq,syncKey,syncTitle,syncSub,syncConnect,syncOff,syncNow,showInst,doInstall,offInst,isIos,
-  theme,themePref,setTheme,THEMES,pg,nav,swn,PAGES,blank,bZoom,blankPagesH,blankSumH,blankAllH,isPort,blankInfo,wasteIn,rwIn,pdfBusy,blankDo,PROFILES,rmNote,rmRows,setPf,pend,viewDate,nowDay,desk,MDT,mdTab,mdn,dayPlan,dayPlanEdit,DNAV,dnav,mv,hotkey,bigZ,toToday,pickDate,pickOpen,goToDate,pz,pvEl,setZoom,pvStart,pvMove,pvEnd,startReport,onDay,selOrders,
+  theme,themePref,setTheme,THEMES,tkcOpen,setTkc,pg,nav,swn,PAGES,blank,bZoom,blankPagesH,blankSumH,blankAllH,isPort,blankInfo,wasteIn,rwIn,pdfBusy,blankDo,PROFILES,rmNote,rmRows,setPf,pend,viewDate,nowDay,desk,MDT,mdTab,mdn,dayPlan,dayPlanEdit,DNAV,dnav,mv,hotkey,bigZ,toToday,pickDate,pickOpen,goToDate,pz,pvEl,setZoom,pvStart,pvMove,pvEnd,startReport,onDay,selOrders,
   impText,impDt,impErr,impEl,imp:impParsed,impOrders,impNotes,impDateEff,impM2,dupInfo,openImport,importGo,applyImport,
   canShare,share,plan,planI,PL,openPlan,planOk,planDel,bk,bkTab,bkList,pdCols,pdAvg,pdY,kfmt,pdRead,chEl,chPick,chMove,bkKey,tStart,tEnd,onKey,onFocusIn,STEPS,TABS,fmt,num,dm,dayTxt,area}},
 template:`
@@ -3076,7 +3079,7 @@ template:`
      <div class="sa">
      <div class="g total"><span class="tl">Произведено<br>за смену</span><strong class="tn">{{ fmt(total+liveM2) }}<small>м²</small></strong><div class="tb"><span>Погонаж</span><b>{{ fmt(totalLm+liveLm) }} м</b></div><div class="tb t2"><span>Брак<template v-if="curWaste>0"> (в т.ч. отходы {{ fmt(curWaste) }})</template></span><b>{{ fmt(totalBrak+liveBrk) }} кг</b></div></div>
      <div v-if="desk&&!G" class="addrow"><button class="btn pri big" @click="openOrder()">Добавить заказ</button><button v-if="prefs.photo" class="btn big" @click="fabGal">Из фото</button></div>
-     <div v-if="desk&&!G" class="g tkc"><div class="tkh"><b>Задания · {{ taskL.length }}<i v-if="tkAlert"> !</i></b><button v-if="archN" type="button" class="btn sm" @click="openArch">Архив · {{ archN }}</button></div><TaskRows :q="TQ"/></div>
+     <div v-if="desk&&!G" class="g tkc" :class="{shut:!tkcOpen}"><div class="tkh"><button type="button" class="tkt" :aria-expanded="tkcOpen" @click="setTkc(!tkcOpen)"><svg class="tkv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><b>Задания · {{ taskL.length }}<i v-if="tkAlert"> !</i></b></button><button v-if="archN" type="button" class="btn sm" @click="openArch">Архив · {{ archN }}</button></div><div v-if="tkcOpen" class="tkb"><TaskRows :q="TQ"/></div></div>
      </div>
      <div class="lc">
      <div class="olist" ref="olistEl" @touchstart.passive="drStart" @touchmove="drMove" @touchend="drEnd" @touchcancel="drCancel" @mousedown="drDown" @contextmenu="ctxOl"><TransitionGroup name="li" tag="div">
@@ -3236,7 +3239,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 68</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 69</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
