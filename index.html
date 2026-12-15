@@ -707,6 +707,12 @@ html.guest .pe{pointer-events:none;cursor:default}
 .pvl dt{flex:none}.pvl dd.rmd{white-space:normal;min-width:0;overflow-wrap:anywhere}.pvl .rl{display:block}
 .orw.tqw{background:var(--fld);border-radius:16px;margin-bottom:8px}.orw.tqw>.or{background:none}.orw.tqw>.orx{background:none;margin:0;border-top:1px solid var(--edge);border-radius:0}
 .tqa{display:flex;gap:8px;padding:0 10px 10px}.tqa button{flex:1 1 0;min-width:0;height:45px;padding:0;display:grid;place-items:center;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:11px;cursor:pointer}.tqa button.pri{color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a)}
+/* v71: у каждого окна своя минимальная высота: оно не сжимается и не растягивается при смене вкладки, пустом списке, ошибке в поле или режиме (раньше «Корзина» без заданий была 186 px, а вкладка с заданиями 677 px).
+   Класс s-<название окна> ставится на .sheet из шаблона. Размеры — по замеру самого высокого состояния окна (heights71.js). Не выше экрана: тот же предел, что у max-height, так что с клавиатурой окно по-прежнему ужимается. Окна «Бланк», «Настройки» и маркировка не затронуты (у них своя высота). */
+.sheet{min-height:min(var(--smin,0px),calc(var(--vh,100dvh) - env(safe-area-inset-top,0px) - 12px))}
+.sheet.s-arch,.sheet.s-trash,.sheet.s-imp,.sheet.s-dayord{--smin:min(calc(var(--vh,100dvh)*.82),760px);height:var(--smin)}   /* списки: высота постоянная, длинный список прокручивается внутри окна */
+.sheet.s-date{--smin:360px}.sheet.s-impdup{--smin:390px}.sheet.s-nofact{--smin:290px}.sheet.s-unf{--smin:300px}.sheet.s-waste{--smin:470px}.sheet.s-plan{--smin:390px}.sheet.s-day{--smin:750px}.sheet.s-norm{--smin:380px}.sheet.s-sync{--smin:720px}.sheet.s-inst{--smin:300px}
+@media (min-width:1000px){.sheet{min-height:min(var(--smin,0px),min(86vh,900px))}}   /* на ПК окно по центру, предел — как у его max-height */
 /* v70: «Корзина» — в раскрытой строке «Вернуть» и «В отчёт» в одном ряду, «Удалить навсегда» ниже на всю ширину */
 .blv.tr{flex-wrap:wrap}.blv.tr .btn{flex:1 1 calc(50% - 4px)}.blv.tr .btn:last-child{flex:1 1 100%}
 .orx .blv .btn+.btn{margin-top:0}
@@ -1423,6 +1429,7 @@ const pdfStat=()=>pdfDb().then(d=>new Promise(ok=>{let n=0,bytes=0;const q=d.tra
 const pdfDel=h=>pdfDb().then(d=>new Promise(ok=>{const tx=d.transaction('f','readwrite');tx.objectStore('f').delete(h);tx.oncomplete=()=>ok(true);tx.onerror=tx.onabort=()=>ok(false)})).catch(()=>false);
 const pdfClear=()=>pdfDb().then(d=>new Promise(ok=>{const tx=d.transaction('f','readwrite');tx.objectStore('f').clear();tx.oncomplete=()=>ok(true);tx.onerror=tx.onabort=()=>ok(false)})).catch(()=>false);
 const b64Bytes=t=>{const bin=atob(String(t).replace(/\s+/g,'')),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a};
+const bytesB64=b=>{let t='';for(let i=0;i<b.length;i+=32768)t+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(t)};
 const blHashOf=(snap,it)=>{const m=snap&&snap.pdf,h=m&&it&&Array.isArray(it.blk)?m[String(it.blk[0])]:'';return typeof h==='string'&&BL_HASH.test(h)?h:''};   // номер PDF бланка задания в копии таблицы
 let pdfLib=null;
 function pdfLoad(){if(pdfLib)return pdfLib;
@@ -2132,7 +2139,7 @@ setup(){
   const v=nz(WA.v),rv=nz(WA.rw);if(v===null){WA.err='v';return}if(rv===null){WA.err='rw';return}
   const l=r.orders[r.orders.length-1];
   if(WA.done===false){if(l.op!=='2')l.op='1'}else if(l.op)l.op='';
-  r.waste=v;r.rw=rv;r.u=now();close();doFinish(r)}
+  r.waste=v;r.rw=rv;r.u=now();close();doFinish(r);finSend(r)}
  // unfinished last order of an earlier report becomes the first order of a new report: plan = plan - fact
  function carryIn(r){const out=[];if(r.orders.length)return out;
   const src=[];db.reports.filter(x=>!x.del&&x.id!==r.id).forEach(x=>x.orders.forEach((o,i)=>{if(o.op==='1'&&isUnf(o))src.push({x,o,i})}));
@@ -2570,8 +2577,9 @@ setup(){
  const blc=reactive({keys:{},n:0,bytes:0}),blcReady=pdfKeys().then(k=>{const m={};k.forEach(x=>{m[x]=1});blc.keys=m;blc.n=k.length}).catch(()=>{});
  const blHash=o=>{if(o&&!o.blk&&BL_HASH.test(S(o.bh)))return o.bh;const it=o&&o.blk?o:blOf(o),h=it?blPdf(it):'';return h||(o&&BL_HASH.test(S(o.bh))?o.bh:'')};
  const blHas=o=>!!o&&(!!blOf(o)||BL_HASH.test(S(o.bh)));   // бланк есть в таблице или у задания записан номер бланка: PDF берётся из памяти устройства, а если его тут нет, из базы (там он хранится после ухода из таблицы)
- async function blFetch(h){const r=await fetch(cfg.url+'/'+cfg.code+'-inp/'+h+'.json',{cache:'no-store'});if(!r.ok)throw new Error('http');const j=await r.json();if(!j||typeof j.d!=='string')throw new Error('empty');
-  const b=b64Bytes(j.d);if(!(b.length>4&&b[0]===37&&b[1]===80&&b[2]===68&&b[3]===70))throw new Error('pdf');if(await pdfPut(h,b))blc.keys[h]=1;return b}
+ async function blFetch(h){const get=async(s,soft)=>{const r=await fetch(cfg.url+'/'+cfg.code+s+'/'+h+'.json',{cache:'no-store'});if(!r.ok){if(soft)return null;throw new Error('http')}const j=await r.json();return j&&typeof j.d==='string'?j.d:null};
+  let d=await get('-inp');if(d===null)d=await get('-inq',true);if(d===null)throw new Error('empty');   // v71: сначала копия скрипта таблицы, затем копия, которую в базу положило другое устройство
+  const b=b64Bytes(d);if(!(b.length>4&&b[0]===37&&b[1]===80&&b[2]===68&&b[3]===70))throw new Error('pdf');if(await pdfPut(h,b))blc.keys[h]=1;return b}
  const blRefd=h=>db.reports.some(r=>!r.del&&r.orders.some(o=>o.bh===h))||db.arch.some(a=>(!a.del||a.tr>0)&&a.o&&a.o.bh===h);
  const blUnref=h=>{if(!h||blRefd(h))return;pdfDel(h).then(()=>{delete blc.keys[h]})};   // бланк заказа заменён новым (технолог перепечатал): прежний PDF, если он больше ни у кого не нужен, удаляется
  function blSet(x,h){const old=x.bh;x.bh=h;const r=reports.value.find(q=>q.orders.includes(x));if(r)r.u=now();if(old&&old!==h)blUnref(old)}
@@ -2582,8 +2590,26 @@ setup(){
   for(let i=db.arch.length-1;i>=0;i--){const a=db.arch[i];if(a&&!a.del&&a.o)add(a.o.bh)}
   db.reports.forEach(r=>{if(!r.del)r.orders.forEach(o=>add(o.bh))});
   return hs}
+ // v71: бланки между устройствами. Скрипт таблицы стирает PDF из базы через 30 дней после ухода бланка из листа (в старой версии скрипта сразу), и устройство, не успевшее его скачать, потом бланка не находит.
+ // Устройство, у которого PDF есть, докладывает его в узел «-inq» (скрипт этот узел не трогает), остальные берут оттуда. Докладываются только нужные бланки (заказы отчётов, задания и архив за 60 дней) и только те, которых в базе нет; убирается лишнее старше 14 дней.
+ const blLim=()=>{const c=new Date(now()-60*864e5);return c.getFullYear()+'-'+z2(c.getMonth()+1)+'-'+z2(c.getDate())};
+ const blNeed=()=>{const lim=blLim(),m={};
+  db.reports.forEach(r=>{if(!r.del&&S(r.date)>=lim)r.orders.forEach(o=>{if(BL_HASH.test(S(o.bh)))m[o.bh]=1})});
+  db.arch.forEach(a=>{if(a&&(!a.del||a.tr>0)&&a.o&&S(a.date)>=lim&&BL_HASH.test(S(a.o.bh)))m[a.o.bh]=1});return m};
+ let blShRun=false,blShT=0;   // blShT: когда списки в базе смотрели в последний раз; без force — не чаще раза в 10 минут
+ async function blShare(force){if(G||blShRun||!prefs.blauto||!cfg.url||!cfg.code||(force!==true&&now()-blShT<600000))return;blShRun=true;
+  try{await blcReady;const need=blNeed(),have=Object.keys(need).filter(h=>blc.keys[h]);
+   if(!have.length&&!Object.keys(blGone).length)return;
+   const base=cfg.url+'/'+cfg.code,ls=async s=>{const r=await fetch(base+s+'.json?shallow=true',{cache:'no-store'});if(!r.ok)throw new Error('http');const j=await r.json();return j&&typeof j==='object'?j:{}};
+   const L=await Promise.all([ls('-inp'),ls('-inq')]),p=L[0],q=L[1];blShT=now();
+   Object.keys(q).forEach(h=>{delete blGone[h]});   // другое устройство положило бланк, который тут считался пропавшим: спросим заново
+   let n=0;for(const h of have){if(p[h]||q[h])continue;if(n>=12)break;const b=await pdfGet(h);if(!b||b.length>7e6)continue;
+    const w=await fetch(base+'-inq/'+h+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:bytesB64(b),t:now()})});if(!w.ok)break;n++}
+   let k=0;for(const h of Object.keys(q)){if(need[h]||k>=10)continue;k++;const r=await fetch(base+'-inq/'+h+'/t.json',{cache:'no-store'});if(!r.ok)break;const t=await r.json();
+    if(!(typeof t==='number'&&now()-t<14*864e5))await fetch(base+'-inq/'+h+'.json',{method:'DELETE'})}}
+  catch(e){}finally{blShRun=false}}
  async function blSweep(snap){if(G||blRun||!prefs.blauto||!cfg.url||!cfg.code)return;blRun=true;
-  try{await blcReady;const hs=blWant(snap);
+  try{await blcReady;await blShare();const hs=blWant(snap);
    let bad=0;for(const h of hs.slice(0,80)){try{await blFetch(h);bad=0;delete blGone[h];if(!blc.keys[h])break}catch(e){if(e&&e.message==='empty'){blGone[h]=1;bad=0}else if(++bad>=3)break}}   // три сбоя подряд (нет сети) — до следующего раза; «в базе пусто» сбоем не считается
    if(open.value&&sheet.value==='set')blcStat()}
   finally{blRun=false}}
@@ -2595,7 +2621,7 @@ setup(){
   const my=++bkvTok;Object.assign(bkv,{title:S(o.order)+'/'+(S(o.tech)||'-'),busy:true,err:'',z:1,o:it||o,h,has:false});bkvBytes=null;show('bv');
   try{let b=await pdfGet(h);
    if(!b){if(!cfg.url||!cfg.code)throw new Error('no');b=await blFetch(h)}
-   if(my!==bkvTok)return;bkvBytes=b;bkv.has=true;await nextTick();await nextTick();await pdfRender(bkvBox.value,b);if(my!==bkvTok)return;bkv.busy=false}
+   if(my!==bkvTok)return;bkvBytes=b;bkv.has=true;await nextTick();await nextTick();await pdfRender(bkvBox.value,b);if(my!==bkvTok)return;bkv.busy=false;blShare(true)}
   catch(e){if(my!==bkvTok)return;bkv.busy=false;bkv.err=blc.keys[h]?'Не удалось показать бланк':!cfg.url||!cfg.code?'Бланка нет на этом устройстве':e&&e.message==='empty'?'Бланка нет ни на устройстве, ни в базе':'Не удалось загрузить бланк'}}
  const bkvClose=()=>close();
  const bkvSave=()=>{if(!bkvBytes)return;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bkvBytes],{type:'application/pdf'}));a.download='blank-'+S(bkv.title).replace(/[^0-9A-Za-zА-Яа-я-]+/g,'_')+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(e){say('Не удалось сохранить файл')}}
@@ -2732,10 +2758,31 @@ setup(){
   try{const b=gBody(),sig=JSON.stringify(b);if(sig===gSig&&now()-gAt<900000)return;
    const w=await fetch(cfg.url+'/'+cfg.gc+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({t:now()},b))});
    if(w.ok){gSig=sig;gAt=now()}}catch(e){}}
+ // ---- отправка отчёта в другую программу (v71): по «Закончить отчёт» пакет кладётся в базу рядом с гостевой копией, в узел «<ключ просмотра>-fin»; вторая программа читает его тем же ключом просмотра ----
+ // узел: last = {date,t} (что завершено последним), d/<дата> = пакет дня. Не ушло (нет связи, нет ключа просмотра) — ждёт в очереди и уходит при следующей синхронизации.
+ const FINK='gofro-fin-q';let finQ={};try{const j=JSON.parse(localStorage.getItem(FINK)||'{}');if(j&&typeof j==='object'&&!Array.isArray(j))finQ=j}catch(e){}
+ const finSave=()=>{try{const ks=Object.keys(finQ).sort();while(ks.length>7)delete finQ[ks.shift()];localStorage.setItem(FINK,JSON.stringify(finQ))}catch(e){}};
+ const finOrd=o=>({customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),fact:S(o.fact),m2:rx(area(o)),brak:rx(brk(o)),rm:S(o.rm),pf:S(o.pf),nf:S(o.nf),unfinished:o.op==='1'});
+ const finSum=l=>({m2:rx(l.reduce((s,x)=>s+num(x.m2),0)),orders:l.reduce((s,x)=>s+num(x.ord),0),shifts:l.reduce((s,x)=>s+num(x.sh),0),brak:rx(l.reduce((s,x)=>s+num(x.brak),0))});
+ const finPack=r=>{const d=S(r.date),mk=d.slice(0,7),dd=db.days.find(x=>x.date===d&&!x.del),ms=days.value.filter(x=>x.date.slice(0,7)===mk&&x.date<=d),pl=db.plans.find(x=>!x.del&&x.month===mk);   // день и месяц считаются так же, как лист «За сегодня / За месяц» бланка
+  return{v:1,t:now(),date:d,line:S(blank.line),
+   report:{orders:r.orders.map(finOrd),waste:num(r.waste),rw:num(r.rw),m2:rx(repTotal(r)),brak:rx(repBrak(r)),text:cur.value&&cur.value.id===r.id?repText.value:''},
+   day:dd?finSum([dd]):null,
+   month:Object.assign({key:mk,to:d,plan:pl?num(pl.m2):0},finSum(ms))}};
+ let finP=Promise.resolve();
+ async function finRun(){if(G||!gcOk.value)return false;const ks=Object.keys(finQ).sort();if(!ks.length)return true;
+  try{const base=cfg.url+'/'+cfg.gc+'-fin',put=(path,o)=>fetch(base+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}),sent=[];let top=null;
+   for(const k of ks){const pk=finQ[k],w=await put('/d/'+k,pk);if(!w.ok)return false;sent.push([k,pk]);if(!top||pk.t>=top.t)top=pk}   // пакет берётся до отправки: пока шла запись, его могли заменить более свежим
+   const w=await put('/last',{date:top.date,t:top.t});if(!w.ok)return false;
+   sent.forEach(x=>{if(finQ[x[0]]===x[1])delete finQ[x[0]]});finSave();return true}
+  catch(e){return false}}
+ const finFlush=()=>{const p=finP.then(finRun);finP=p.catch(()=>{});return p};
+ async function finSend(r){if(G||!r)return false;const pk=finPack(r);finQ[pk.date]=pk;finSave();if(!gcOk.value)return false;
+  const ok=await finFlush();if(toast.show&&toast.big&&S(toast.title).indexOf('Отчёт за')===0)toast.note=(toast.note?toast.note+'\n':'')+(ok?'Отправлено в другую программу':'Не отправлено, уйдёт при следующей связи');return ok}
  const gLink=computed(()=>{if(!gcOk.value)return '';const k=JSON.stringify({u:cfg.url,c:cfg.gc});let base='';try{if(location.protocol.indexOf('http')===0)base=location.href.split('#')[0]}catch(x){}
   return base?base+'#g='+btoa(k).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):'gofro-view:'+btoa(k)});
  function gNew(){if(!cfg.url||!cfg.code)return;cfg.gc=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(36).padStart(2,'0')).join('');cfg.gct=Math.max(now(),num(cfg.gct)+1);gSig='';syncNow(true)}
- function gOff(){const old=cfg.gc;cfg.gc='';cfg.gct=Math.max(now(),num(cfg.gct)+1);gSig='';if(GC_RE.test(S(old))&&cfg.url)fetch(cfg.url+'/'+old+'.json',{method:'DELETE'}).catch(()=>{});syncNow(false)}
+ function gOff(){const old=cfg.gc;cfg.gc='';cfg.gct=Math.max(now(),num(cfg.gct)+1);gSig='';if(GC_RE.test(S(old))&&cfg.url){fetch(cfg.url+'/'+old+'.json',{method:'DELETE'}).catch(()=>{});fetch(cfg.url+'/'+old+'-fin.json',{method:'DELETE'}).catch(()=>{})}syncNow(false)}
  const hm=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
  const gSub=computed(()=>sync.status==='err'?sync.msg+(cfg.last&&sync.msg!=='Доступ закрыт'?' · данные от '+hm(cfg.last):''):cfg.last?'Просмотр · обновлено '+hm(cfg.last):'Просмотр · загрузка…');
  async function gPull(manual){
@@ -2765,7 +2812,7 @@ setup(){
    if(!cur.value&&!pend.value){const tr=todayRep();if(tr)db.cur=tr.id}
    const rgt=num(remote&&remote.gct);if(rgt>num(cfg.gct)){cfg.gc=gcClean(remote.gc);cfg.gct=rgt}else if(num(cfg.gct)>rgt)push=true;
    if(push){const w=await fetch(ep,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({reports:db.reports,days:db.days,customers:db.customers,plans:db.plans,arch:db.arch,gc:cfg.gc,gct:num(cfg.gct),t:now()})});if(!w.ok)throw new Error('Не удалось записать: '+w.status)}
-   await gPush();
+   await gPush();await finFlush();
    cfg.last=now();sync.status='ok';if(manual)say('Синхронизировано');inboxPoll()}
   catch(e){sync.status='err';sync.msg=String(e.message||e);if(manual)say('Ошибка синхронизации')}
   finally{sync.busy=false}}
@@ -3084,7 +3131,7 @@ setup(){
 
  if(!G){blcReady.then(()=>{if(inb.value)archSnap(inb.value.snap,inb.value.day,false);blSweep(inb.value&&inb.value.snap)});   // при запуске: задания получают номер PDF, и скачивается всё, чего нет на устройстве (из копии таблицы, архива, отчётов)
   addEventListener('online',blKick);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')blKick()})}
- return{TQ,TRQ,trTab,trT,trA,trN,openTrash,trBack,trToReport,trForever,taskL,tkAlert,noRm,blHas,blc,blcFmt,blClear,setBlauto,setTauto,LOOKS,setLook,SKINS,skin,setSkin,snapState,pairTasks,autoAdd,archSnap,nwRuns,isNew,nwHover,nwTap,nwAct,nwFlush,nwAck,openSet,THEME_SEG,G,gSub,gLink,gNew,gOff,guestExit,dnavItems,TNAV,blView,blPdf,blHash,bkv,bkvBox,bkvSc,bkvClose,bkvSave,bkvZoom,bkvTs,bkvTm,bkvTe,inb,inbLeft,inbChg,inbBadge,inbAria,impUpdateOne,inboxPoll,openInbox,impSnap,impOpen,impTab,impGroups,impShown,impSrc,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,DOCSEG,docMode,docI,setDocs,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,setPhoto,PHOTO_OPTS,blOf,blOpen,setBlink,blOk,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actKgAuto,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
+ return{TQ,TRQ,trTab,trT,trA,trN,openTrash,trBack,trToReport,trForever,taskL,tkAlert,noRm,blHas,blc,blcFmt,blClear,blShare,blNeed,finPack,finSend,finFlush,setBlauto,setTauto,LOOKS,setLook,SKINS,skin,setSkin,snapState,pairTasks,autoAdd,archSnap,nwRuns,isNew,nwHover,nwTap,nwAct,nwFlush,nwAck,openSet,THEME_SEG,G,gSub,gLink,gNew,gOff,guestExit,dnavItems,TNAV,blView,blPdf,blHash,bkv,bkvBox,bkvSc,bkvClose,bkvSave,bkvZoom,bkvTs,bkvTm,bkvTe,inb,inbLeft,inbChg,inbBadge,inbAria,impUpdateOne,inboxPoll,openInbox,impSnap,impOpen,impTab,impGroups,impShown,impSrc,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,DOCSEG,docMode,docI,setDocs,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,setPhoto,PHOTO_OPTS,blOf,blOpen,setBlink,blOk,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actKgAuto,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
   reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,upOn,toTop,upStop,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
@@ -3266,7 +3313,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 70</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 71</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
@@ -3296,7 +3343,7 @@ template:`
   </div>
  </aside>
  <div class="ov" :class="{open:open}" @click="close"></div>
- <div class="g sheet" :class="{open:open,drag:dragging,lblw:sheet==='lbl',bvw:sheet==='bv',setw:sheet==='set'}" ref="sheetEl" @focusin="onFocusIn" @keydown="onKey" @touchstart.passive="shStart" @touchmove="shMove" @touchend="shEnd" @touchcancel="shCancel"><div :key="oc">
+ <div class="g sheet" :class="[{open:open,drag:dragging,lblw:sheet==='lbl',bvw:sheet==='bv',setw:sheet==='set'},'s-'+sheet]" ref="sheetEl" @focusin="onFocusIn" @keydown="onKey" @touchstart.passive="shStart" @touchmove="shMove" @touchend="shEnd" @touchcancel="shCancel"><div :key="oc">
   <template v-if="sheet==='date'">
    <div class="top2"><span></span><b></b><button type="button" class="ghost cx" aria-label="Закрыть" @click="close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <h2>{{ dateF.isNew?'Дата нового отчёта':'Выберите дату' }}</h2>
