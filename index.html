@@ -244,8 +244,8 @@ pre{margin:0 0 12px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 ui-
 .dc.sel{border-color:#d8923a;box-shadow:inset 0 1px 0 var(--hi),0 0 0 2px #d8923a88,0 12px 32px var(--sh)}
 .mn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
 .mtot{padding:16px 18px;margin-bottom:14px}
-/* v38: плитки м² и брака шире и растут вместе с числом (до max: справа остаётся 88px под узкую плитку), заказы и смены — узкие */
-.mg{display:grid;grid-template-columns:minmax(min(calc(100% - 98px),calc(var(--tn,8) * 16.2px + 30px)),3fr) minmax(88px,1fr);gap:10px;margin-top:12px;container-type:inline-size}
+/* v38: плитки м² и брака шире и растут вместе с числом (до max: справа остаётся 96px под узкую плитку; v72: было 88px, подпись «% по весу» не влезала), заказы и смены — узкие */
+.mg{display:grid;grid-template-columns:minmax(min(calc(100% - 106px),calc(var(--tn,8) * 16.2px + 30px)),3fr) minmax(96px,1fr);gap:10px;margin-top:12px;container-type:inline-size}
 .mg span{background:var(--fld);border-radius:16px;padding:12px 14px}
 .mg b{display:block;font-size:20px;font-size:max(15px,min(26px,calc((100cqw - 126px) / (var(--tn,8) * .62))));font-weight:700;line-height:1.15;white-space:nowrap}.mg small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
 .mg span:nth-child(even)>b{font-size:min(22px,max(15px,calc((100cqw - 126px) / (var(--tn,8) * .62))))}
@@ -829,6 +829,7 @@ const now=()=>Date.now(),z2=n=>String(n).padStart(2,'0');
 const uid=()=>now().toString(36)+Math.random().toString(36).slice(2,6);
 const num=v=>parseFloat(String(v).replace(',','.'))||0;
 const fmt=n=>(Math.round(n)||0).toLocaleString('ru-RU');
+const fmt1=n=>(Math.round(n*10)/10||0).toLocaleString('ru-RU');   // с одним знаком после запятой: доля брака по весу (обычно 1-5 %)
 const rx=n=>Math.round(n*1e6)/1e6;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())};
 const dm=d=>d.slice(8)+'.'+d.slice(5,7);
@@ -2035,10 +2036,10 @@ setup(){
  const docMode=computed(()=>blank.docs.rep&&blank.docs.sum?'both':blank.docs.sum?'sum':'rep');
  const docI=computed(()=>Math.max(0,DOCSEG.findIndex(m=>m.v===docMode.value)));
  const setDocs=v=>{blank.docs.rep=v!=='sum';blank.docs.sum=v!=='rep'};
- const mgW=t=>{const L=v=>fmt(v).length;return Math.max(L(t.m2),L(t.brak),4)};
- const mgN=computed(()=>mgW(mTot.value));
+ const mgW=t=>{const L=v=>fmt(v).length;return Math.max(L(t.m2),L(t.brak),L(t.lm||0),4)};
+ const mgN=computed(()=>mgW(Object.assign({},mTot.value,{lm:mAgg.value.lm})));
  const dTot=computed(()=>{const d=selDay.value;return d?{m2:num(d.m2),ord:num(d.ord),sh:num(d.sh),brak:num(d.brak)}:null});
- const dgN=computed(()=>dTot.value?mgW(dTot.value):8);
+ const dgN=computed(()=>dTot.value?mgW(Object.assign({},dTot.value,{lm:dAgg.value.lm})):8);
  // «Гофроагрегат»: месяц и выбранный день одним блоком, переключатель как «Отчёт | Бланк» (кнопки и свайп по блоку)
  const MDT=[{v:'m',t:'Месяц'},{v:'d',t:'День'}],mdTab=ref('m'),mdn=ref('swf');
  watch(mdTab,n=>{mdn.value=n==='d'?'swf':'swb'},{flush:'sync'});
@@ -2635,6 +2636,14 @@ setup(){
   if(e.touches.length===0&&e.changedTouches&&e.changedTouches.length===1){const t=Date.now(),c=e.changedTouches[0],sc=bkvSc.value;if(sc&&t-bkvTap<300){const r=sc.getBoundingClientRect();bkvSet(bkv.z>1.2?1:2.5,c.clientX-r.left,c.clientY-r.top);bkvTap=0}else bkvTap=t}}
  const setPhoto=v=>{prefs.photo=v===true;fabOpen.value=false;savePrefs()};   // «Заказ по фото» выключен: «+» сразу открывает поля, кнопок фото и настроек распознавания нет
  const mem=computed(()=>memBuild(db.reports));
+ // погонаж и доля брака по весу за период (v72), по заказам отчётов. Вес произведённого = штуки × вес заготовки (у заказа есть вес или такая же техкарта и размер встречались раньше с весом);
+ // в долю входят только заказы с известным весом (брак этих же заказов, кг ÷ вес произведённого, кг); отходы смены не входят, как и в «Доле брака» в штуках
+ const wAgg=reps=>{let lm=0,wp=0,wb=0;
+  reps.forEach(r=>r.orders.forEach(o=>{lm+=lmeters(o);let w=num(o.bw);if(!(w>0)){const m=memBw(mem.value,o);if(m&&m.src==='tech')w=num(m.bw)}
+   if(w>0){wp+=num(o.fact)*w/1000;wb+=brk(o)}}));
+  return{lm:r2(lm),wp:r2(wp),wb:r2(wb),pct:wp>0?Math.round(wb/wp*10000)/100:null}};
+ const mAgg=computed(()=>wAgg(db.reports.filter(r=>!r.del&&S(r.date).indexOf(monthKey.value)===0)));
+ const dAgg=computed(()=>{const d=selDay.value;return wAgg(d?db.reports.filter(r=>!r.del&&r.date===d.date):[])});
  // tech cards the same customer+order had before: chips under the order field (never filled silently: half of such orders have several)
  const techChips=computed(()=>W.mode==='new'&&S(W.o.order).trim()?memFind(mem.value,W.o).techs:[]);
  const pickTech=c=>{W.o.tech=c.v;if(W.mode!=='new')return;if(W.layout==='one'){fillSize();fillBwSize();focusK(S(W.o.len).trim()&&S(W.o.wid).trim()?'plan':'len')}else next()};
@@ -2752,7 +2761,7 @@ setup(){
  const gcClean=v=>typeof v==='string'&&GC_RE.test(v)?v:'';
  let gSig='',gAt=0;
  const gCut=()=>{const c=new Date(now()-150*864e5);return c.getFullYear()+'-'+z2(c.getMonth()+1)+'-'+z2(c.getDate())};
- const gOrd=o=>({id:o.id,customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,fact:o.fact,bq:o.bq,bw:o.bw,bkg:o.bkg,op:o.op,rm:o.rm});
+ const gOrd=o=>({id:o.id,customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,fact:o.fact,bq:o.bq,bw:o.bw,bkg:o.bkg,op:o.op,rm:o.rm,nf:o.nf});   // nf (заготовок по формату) нужен для погонажа: без него в просмотре погонаж считался бы по одной заготовке
  const gBody=()=>{const cut=gCut();return{reports:db.reports.filter(r=>!r.del&&r.date>=cut).map(r=>({id:r.id,date:r.date,u:r.u,waste:r.waste,rw:r.rw,orders:r.orders.map(gOrd)})),days:db.days.filter(d=>!d.del&&d.date>=cut).map(d=>({date:d.date,m2:d.m2,ord:d.ord,sh:d.sh,brak:d.brak,u:d.u})),plans:db.plans.filter(p=>!p.del).map(p=>({month:p.month,m2:p.m2,u:p.u})),v:1}};
  async function gPush(){if(!gcOk.value)return;
   try{const b=gBody(),sig=JSON.stringify(b);if(sig===gSig&&now()-gAt<900000)return;
@@ -2764,11 +2773,13 @@ setup(){
  const finSave=()=>{try{const ks=Object.keys(finQ).sort();while(ks.length>7)delete finQ[ks.shift()];localStorage.setItem(FINK,JSON.stringify(finQ))}catch(e){}};
  const finOrd=o=>({customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),fact:S(o.fact),m2:rx(area(o)),brak:rx(brk(o)),rm:S(o.rm),pf:S(o.pf),nf:S(o.nf),unfinished:o.op==='1'});
  const finSum=l=>({m2:rx(l.reduce((s,x)=>s+num(x.m2),0)),orders:l.reduce((s,x)=>s+num(x.ord),0),shifts:l.reduce((s,x)=>s+num(x.sh),0),brak:rx(l.reduce((s,x)=>s+num(x.brak),0))});
- const finPack=r=>{const d=S(r.date),mk=d.slice(0,7),dd=db.days.find(x=>x.date===d&&!x.del),ms=days.value.filter(x=>x.date.slice(0,7)===mk&&x.date<=d),pl=db.plans.find(x=>!x.del&&x.month===mk);   // день и месяц считаются так же, как лист «За сегодня / За месяц» бланка
+ const finAgg=a=>({lm:rx(a.lm),wKg:rx(a.wp),brakPctW:a.pct});   // v72: погонаж, вес произведённого (кг, по заказам с известным весом заготовки), брак в % от этого веса (null - веса нет)
+ const finPack=r=>{const d=S(r.date),mk=d.slice(0,7),dd=db.days.find(x=>x.date===d&&!x.del),ms=days.value.filter(x=>x.date.slice(0,7)===mk&&x.date<=d),pl=db.plans.find(x=>!x.del&&x.month===mk),
+   mr=db.reports.filter(x=>!x.del&&S(x.date).slice(0,7)===mk&&S(x.date)<=d);   // день и месяц считаются так же, как лист «За сегодня / За месяц» бланка
   return{v:1,t:now(),date:d,line:S(blank.line),
    report:{orders:r.orders.map(finOrd),waste:num(r.waste),rw:num(r.rw),m2:rx(repTotal(r)),brak:rx(repBrak(r)),text:cur.value&&cur.value.id===r.id?repText.value:''},
-   day:dd?finSum([dd]):null,
-   month:Object.assign({key:mk,to:d,plan:pl?num(pl.m2):0},finSum(ms))}};
+   day:dd?Object.assign(finSum([dd]),finAgg(wAgg(mr.filter(x=>x.date===d)))):null,
+   month:Object.assign({key:mk,to:d,plan:pl?num(pl.m2):0},finSum(ms),finAgg(wAgg(mr)))}};
  let finP=Promise.resolve();
  async function finRun(){if(G||!gcOk.value)return false;const ks=Object.keys(finQ).sort();if(!ks.length)return true;
   try{const base=cfg.url+'/'+cfg.gc+'-fin',put=(path,o)=>fetch(base+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}),sent=[];let top=null;
@@ -3138,7 +3149,7 @@ setup(){
   openDay,dayOk,delDay,openCalc,applyCalc,K,kVal,kErr,kOk,kIns,kName,kTop,kBig,kHint,kDigit,kDot,kOp,kBack,kClear,kEq,syncKey,syncTitle,syncSub,syncConnect,syncOff,syncNow,showInst,doInstall,offInst,isIos,
   theme,themePref,setTheme,THEMES,tkcOpen,setTkc,pg,nav,swn,PAGES,blank,bZoom,blankPagesH,blankSumH,blankAllH,isPort,blankInfo,wasteIn,rwIn,pdfBusy,blankDo,PROFILES,rmNote,rmRows,setPf,pend,viewDate,nowDay,desk,MDT,mdTab,mdn,dayPlan,dayPlanEdit,DNAV,dnav,mv,hotkey,bigZ,toToday,pickDate,pickOpen,goToDate,pz,pvEl,setZoom,pvStart,pvMove,pvEnd,startReport,onDay,selOrders,
   impText,impDt,impErr,impEl,imp:impParsed,impOrders,impNotes,impDateEff,impM2,dupInfo,openImport,importGo,applyImport,
-  canShare,share,plan,planI,PL,openPlan,planOk,planDel,bk,bkTab,bkList,pdCols,pdAvg,pdY,kfmt,pdRead,chEl,chPick,chMove,bkKey,tStart,tEnd,onKey,onFocusIn,STEPS,TABS,fmt,num,dm,dayTxt,area}},
+  canShare,share,plan,planI,PL,openPlan,planOk,planDel,bk,bkTab,bkList,pdCols,pdAvg,pdY,kfmt,pdRead,chEl,chPick,chMove,bkKey,mAgg,dAgg,wAgg,fmt1,tStart,tEnd,onKey,onFocusIn,STEPS,TABS,fmt,num,dm,dayTxt,area}},
 template:`
 <div class="shell" @touchstart.passive="tStart" @touchmove.passive="ptrMove" @touchend.passive="tEnd" @touchcancel.passive="ptrCancel">
  <div class="ptr" ref="ptrEl" :class="{spin:ptrBusy}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg></div>
@@ -3237,11 +3248,11 @@ template:`
      <div class="mdh"><b>Гофроагрегат</b><Pill class="mdp" :items="MDT" v-model="mdTab"/></div>
      <Transition :name="mdn" mode="out-in">
       <div v-if="mdTab==='m'" key="m">
-       <div class="mg" :style="{'--tn':mgN}"><span><b>{{ fmt(mTot.m2) }}</b><small>м²</small></span><span><b>{{ fmt(mTot.ord) }}</b><small>заказов</small></span><span><b>{{ fmt(mTot.brak) }}</b><small>кг брака</small></span><span><b>{{ fmt(mTot.sh) }}</b><small>смен</small></span></div>
+       <div class="mg" :style="{'--tn':mgN}"><span><b>{{ fmt(mTot.m2) }}</b><small>м²</small></span><span><b>{{ fmt(mTot.ord) }}</b><small>заказов</small></span><span><b>{{ fmt(mTot.brak) }}</b><small>кг брака</small></span><span><b>{{ mAgg.pct===null?'—':fmt1(mAgg.pct) }}</b><small>% по весу</small></span><span><b>{{ mAgg.lm>0?fmt(mAgg.lm):'—' }}</b><small>пог. м</small></span><span><b>{{ fmt(mTot.sh) }}</b><small>смен</small></span></div>
       </div>
       <div v-else key="d">
        <template v-if="selDay">
-        <div class="mg" :style="{'--tn':dgN}"><span><b>{{ fmt(dTot.m2) }}</b><small>м²</small></span><span><b>{{ fmt(dTot.ord) }}</b><small>заказов</small></span><span><b>{{ fmt(dTot.brak) }}</b><small>кг брака</small></span><span><b>{{ fmt(dTot.sh) }}</b><small>смен</small></span></div>
+        <div class="mg" :style="{'--tn':dgN}"><span><b>{{ fmt(dTot.m2) }}</b><small>м²</small></span><span><b>{{ fmt(dTot.ord) }}</b><small>заказов</small></span><span><b>{{ fmt(dTot.brak) }}</b><small>кг брака</small></span><span><b>{{ dAgg.pct===null?'—':fmt1(dAgg.pct) }}</b><small>% по весу</small></span><span><b>{{ dAgg.lm>0?fmt(dAgg.lm):'—' }}</b><small>пог. м</small></span><span><b>{{ fmt(dTot.sh) }}</b><small>смен</small></span></div>
        </template>
        <p v-else class="hint">Нет данных за день</p>
       </div>
@@ -3313,7 +3324,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 71</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 72</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
