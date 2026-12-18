@@ -707,6 +707,20 @@ html.guest .pe{pointer-events:none;cursor:default}
 .pvl dt{flex:none}.pvl dd.rmd{white-space:normal;min-width:0;overflow-wrap:anywhere}.pvl .rl{display:block}
 .orw.tqw{background:var(--fld);border-radius:16px;margin-bottom:8px}.orw.tqw>.or{background:none}.orw.tqw>.orx{background:none;margin:0;border-top:1px solid var(--edge);border-radius:0}
 .tqa{display:flex;gap:8px;padding:0 10px 10px}.tqa button{flex:1 1 0;min-width:0;height:45px;padding:0;display:grid;place-items:center;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:11px;cursor:pointer}.tqa button.pri{color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a)}
+/* v76: подложка панелей (.drop в Pill) двигается как в панели другой программы: transform: translateX на .34 с, cubic-bezier(.3,.8,.3,1), width — тем же переходом (у кнопок ширина разная); никакой «просадки» по высоте. Положение задаёт Pill.place (inline transform и width) */
+.drop{left:0;transform:translateX(0);transition:transform .34s cubic-bezier(.3,.8,.3,1),width .34s cubic-bezier(.3,.8,.3,1);will-change:transform}
+/* v75: карточка «Задания» на ПК: шапка («Задания · N», «Архив») закреплена и не прокручивается — прокручивается только список под ней; в строке задания заказчик и «заказ/техкарта» всегда в один ряд (длинное имя обрезается многоточием, номер целиком) */
+.tkc{display:flex;flex-direction:column;overflow:hidden}
+.tkc .tkh{flex:none}
+.tkc .tkb{flex:1 1 auto;min-height:0;overflow:auto;margin:0 -10px -10px;padding:0 10px 10px}
+.tkc .orw.tqw .m b.nm{flex-wrap:nowrap}.tkc .orw.tqw .nm .cu{flex:0 1 auto}.tkc .orw.tqw .nm .on{flex:none;max-width:none}
+/* v74: «Задания»: строка «Только сегодня» с выключателем; у добавленного в отчёт задания вместо «+» зелёная галочка (кнопка неактивна) */
+.tqt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;margin:0 2px 8px;font-size:14.5px;font-weight:600}.tqt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkc .tqt{min-height:34px;margin-bottom:6px}
+.tqa button.done,.btn.done{color:#1e8559;cursor:default;opacity:1}.tqa button.done{border-color:#1e855955}[data-theme=dark] .tqa button.done,[data-theme=dark] .btn.done{color:#4fc08d}
+/* v73: карточка «Задания» на ПК (раскрытая): высота постоянная, число строк, поиск и фильтр её не меняют; длинный список прокручивается внутри */
+.tkc:not(.shut){height:min(50vh,440px)}
+.tkc .tkh{min-height:40px}   /* заголовок одной высоты с кнопкой «Архив» и без неё (кнопка появляется, когда в архиве есть записи) */
 /* v71: у каждого окна своя минимальная высота: оно не сжимается и не растягивается при смене вкладки, пустом списке, ошибке в поле или режиме (раньше «Корзина» без заданий была 186 px, а вкладка с заданиями 677 px).
    Класс s-<название окна> ставится на .sheet из шаблона. Размеры — по замеру самого высокого состояния окна (heights71.js). Не выше экрана: тот же предел, что у max-height, так что с клавиатурой окно по-прежнему ужимается. Окна «Бланк», «Настройки» и маркировка не затронуты (у них своя высота). */
 .sheet{min-height:min(var(--smin,0px),calc(var(--vh,100dvh) - env(safe-area-inset-top,0px) - 12px))}
@@ -1271,7 +1285,7 @@ const fixCust=c=>{if(typeof c==='string')c={n:c,u:0};if(!c||typeof c!=='object')
 const PM=/^\d{4}-\d{2}$/;
 const fixPlan=x=>x&&typeof x==='object'&&PM.test(S(x.month))&&num(x.m2)>0?Object.assign({},x,{month:S(x.month),m2:S(x.m2),u:+x.u||0}):null;
 const cleanPlan=x=>x&&typeof x==='object'&&PM.test(S(x.month))&&num(x.m2)>0?{month:S(x.month),m2:S(x.m2),u:+x.u||0}:null;
-const fixArch=a=>{if(!a||typeof a!=='object'||!S(a.id)||!a.o||typeof a.o!=='object')return null;const o=a.o;return{id:S(a.id),date:D10.test(S(a.date))?S(a.date):'',u:+a.u||0,del:a.del===true,...(a.del===true&&isFinite(+a.tr)&&+a.tr!==0?{tr:+a.tr}:{}),...(a.sh===true?{sh:true}:{}),...(a.sh===true&&D10.test(S(a.sd))?{sd:S(a.sd)}:{}),...(a.sh===true&&a.ad===true?{ad:true}:{}),o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),...(o.ti&&typeof o.ti==='object'?{ti:fixTi(o.ti)}:{}),...fixBh(o)}}};   // архив заказов: заказы без факта, убранные из отчёта (db.arch)
+const fixArch=a=>{if(!a||typeof a!=='object'||!S(a.id)||!a.o||typeof a.o!=='object')return null;const o=a.o;return{id:S(a.id),date:D10.test(S(a.date))?S(a.date):'',u:+a.u||0,del:a.del===true,...(a.del===true&&isFinite(+a.tr)&&+a.tr!==0?{tr:+a.tr}:{}),...(a.sh===true?{sh:true}:{}),...(a.sh===true&&S(a.ro)?{ro:S(a.ro)}:{}),...(a.sh===true&&D10.test(S(a.sd))?{sd:S(a.sd)}:{}),...(a.sh===true&&a.ad===true?{ad:true}:{}),o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),...(o.ti&&typeof o.ti==='object'?{ti:fixTi(o.ti)}:{}),...fixBh(o)}}};   // архив заказов: заказы без факта, убранные из отчёта (db.arch)
 // «ti» у заказа из таблицы: значения таблицы на момент добавления. По ним видно, что технолог изменил в таблице уже после, и это не путается с правками в приложении (остаток при переносе, ручные поправки)
 const TI_L={plan:'План',len:'Длина',wid:'Ширина',rm:'Сырьё',pf:'Профиль',nf:'По формату',bw:'Вес заготовки'};
 const tiNum=v=>{const s=S(v).trim().replace(',','.');return s!==''&&isFinite(+s)?String(+s):s};
@@ -1699,16 +1713,17 @@ const Pill={props:{items:Array,modelValue:String},emits:['update:modelValue'],
  setup(p){const el=ref(null);let l0=null,w0=null;
   function place(anim){const c=el.value;if(!c)return;const i=p.items.findIndex(x=>x.v===p.modelValue),b=c.querySelectorAll('button')[i],d=c.querySelector('.drop');
    if(!b||!b.offsetWidth)return;const L=b.offsetLeft,W=b.offsetWidth;
-   const run=anim&&l0!==null&&(l0!==L||w0!==W)&&d.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-   let fl=l0,fw=w0;
-   if(run){const cs=getComputedStyle(d);fl=parseFloat(cs.left)||l0;fw=parseFloat(cs.width)||w0;if(d.getAnimations)d.getAnimations().forEach(x=>x.cancel())}   // прерванный переход продолжается оттуда, где подложка сейчас
-   d.style.left=L+'px';d.style.width=W+'px';
-   if(run){
-    // двигаются left и width (не scale): радиус 999px остаётся настоящим полукругом; по пути подложка лишь чуть ниже (на 4 px) и возвращается
-    d.animate([{left:fl+'px',width:fw+'px',top:'3px',bottom:'3px'},{top:'5px',bottom:'5px',offset:.5},{left:L+'px',width:W+'px',top:'3px',bottom:'3px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'})}
+   // v76: подложка едет сдвигом transform: translateX(Lpx) и переходом из CSS (.drop: .34 с, cubic-bezier(.3,.8,.3,1)) — как в панели другой программы; ширина меняется тем же переходом (у кнопок она разная), высота не меняется.
+   // Прерванный переход CSS продолжает от текущего положения сам. Без анимации (первая раскладка, изменение размера) — сразу, без перехода.
+   if(l0===L&&w0===W)return;
+   if(!(anim&&l0!==null))d.style.transition='none';
+   d.style.width=W+'px';d.style.transform='translateX('+L+'px)';
+   if(d.style.transition==='none'){void d.offsetWidth;d.style.transition=''}
    l0=L;w0=W}
   watch(()=>p.modelValue,()=>nextTick(()=>place(true)));
-  onMounted(()=>{place(false);if(window.ResizeObserver)new ResizeObserver(()=>place(false)).observe(el.value)});
+  // v76: подложка следит и за кнопками (не только за панелью): число-значок на «Заданиях» меняет ширину кнопок, а панель при этом не меняется — раньше подложка в таком случае сползала до следующего переключения
+  watch(()=>p.items,()=>nextTick(()=>place(false)));
+  onMounted(()=>{place(false);if(window.ResizeObserver){const ro=new ResizeObserver(()=>place(false));ro.observe(el.value);el.value.querySelectorAll('button').forEach(b=>ro.observe(b))}});
   return{el}},
  template:'<div class="g pill" ref="el"><span class="drop"></span><button v-for="it in items" :key="it.v" :class="{on:it.v===modelValue}" @click="$emit(\'update:modelValue\',it.v)">{{it.t}}<i v-if="it.b" class="pb" :class="{ex:it.x}">{{it.b}}</i></button></div>'};
 
@@ -1874,23 +1889,25 @@ const trDayOf=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+z2(d.getMonth
 const tqGroup=(l,f)=>{const g=[];l.forEach(a=>{const d=S(f?f(a):a.date);let x=g[g.length-1];if(!x||x.d!==d){x={d,t:tqDay(d),l:[]};g.push(x)}x.l.push(a)});return g};   // список уже по дням (новые сверху): подряд идущие одного дня — одна группа
 
 const TaskRows={props:{q:Object,arch:Boolean,trash:Boolean},setup(p){
- const qs=ref(''),fl=ref(''),src=computed(()=>(p.arch?p.q.arch:p.q.tasks)||[]),chips=computed(()=>tqChips(src.value,p.arch,p.q)),
+ const qs=ref(''),fl=ref(''),src0=computed(()=>(p.arch?p.q.arch:p.q.tasks)||[]),tdy=computed(()=>!p.arch&&!!p.q.today),   // v74: «Только сегодня» — задания только с сегодняшней датой (в архиве и корзине переключателя нет)
+ src=computed(()=>tdy.value?src0.value.filter(a=>a.date===today()):src0.value),chips=computed(()=>tqChips(src.value,p.arch,p.q)),
  flv=computed(()=>chips.value.some(c=>c.k===fl.value)?fl.value:''),   // выбранного фильтра больше нет в списке (записи кончились): считается «Все»
  vis=computed(()=>tqView(src.value,qs.value,flv.value,p.q)),groups=computed(()=>p.trash?tqGroup(vis.value,a=>trDayOf(a.tr)):p.arch?[{d:'',t:'',l:vis.value}]:tqGroup(vis.value)),
- filt=computed(()=>!!(tqTok(qs.value).length||flv.value));
- return{fmt,area,dm,qs,fl,src,chips,flv,vis,groups,filt}},template:`
-<div><div v-if="src.length" class="tqh"><button v-if="!arch&&vis.length>1" type="button" class="btn sm tqad" @click="q.all(vis.map(x=>x.id))">Добавить все{{ filt?' · '+vis.length:'' }}</button><button v-if="trash&&vis.length>1" type="button" class="btn sm tqad" @click="q.backAll(vis.map(x=>x.id))">Вернуть все{{ filt?' · '+vis.length:'' }}</button><button v-if="vis.length" type="button" class="btn sm tqcl" @click="arch?q.delAll(vis.map(x=>x.id)):q.clearAll(vis.map(x=>x.id))">{{ trash?'Удалить все':arch?'Очистить архив':'Очистить все' }}{{ filt?' · '+vis.length:'' }}</button></div>
+ pend=computed(()=>p.arch?vis.value:vis.value.filter(a=>!p.q.done(a))),   // ещё не добавленные в отчёт: «Добавить все» берёт только их
+ filt=computed(()=>!!(tqTok(qs.value).length||flv.value||tdy.value));
+ return{fmt,area,dm,qs,fl,src0,src,tdy,pend,chips,flv,vis,groups,filt}},template:`
+<div><div v-if="!arch&&src0.length" class="tqt"><span>Только сегодня</span><button type="button" class="tgl" role="switch" :aria-checked="tdy" aria-label="Только сегодня" @click="q.setToday(!q.today)"></button></div><div v-if="src.length" class="tqh"><button v-if="!arch&&pend.length>1" type="button" class="btn sm tqad" @click="q.all(pend.map(x=>x.id))">Добавить все{{ filt?' · '+pend.length:'' }}</button><button v-if="trash&&vis.length>1" type="button" class="btn sm tqad" @click="q.backAll(vis.map(x=>x.id))">Вернуть все{{ filt?' · '+vis.length:'' }}</button><button v-if="vis.length" type="button" class="btn sm tqcl" @click="arch?q.delAll(vis.map(x=>x.id)):q.clearAll(vis.map(x=>x.id))">{{ trash?'Удалить все':arch?'Очистить архив':'Очистить все' }}{{ filt?' · '+vis.length:'' }}</button></div>
 <div v-if="src.length" class="tqs"><svg class="tqm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" v-model="qs" aria-label="Поиск" placeholder="Поиск" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" @keydown.enter="$event.target.blur()"><button v-if="qs" type="button" class="tqx" aria-label="Очистить поиск" @click="qs=''"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div v-if="chips.length" class="tqc" role="group"><button v-for="c in chips" :key="c.k" type="button" :class="{on:flv===c.k}" :aria-pressed="flv===c.k" @click="fl=c.k">{{ c.t }}<i>{{ c.n }}</i></button></div>
-<p v-if="!src.length" class="mut">Пусто</p><p v-else-if="!vis.length" class="mut">Ничего не найдено</p>
+<p v-if="!src.length" class="mut">{{ tdy&&src0.length?'Сегодня заданий нет':'Пусто' }}</p><p v-else-if="!vis.length" class="mut">Ничего не найдено</p>
 <div v-for="(g,gi) in groups" :key="gi+g.d" class="tqg"><h3 v-if="g.t" class="tqd"><span>{{ trash?'Удалено · ':'' }}{{ g.t }}</span><i>{{ g.l.length }}</i></h3>
 <div v-for="(a,i) in g.l" :key="a.id" class="orw tqw" :class="{open:q.open===a.id}">
  <button type="button" class="or" :aria-expanded="q.open===a.id" @click="q.toggle(a)"><span class="n">{{ !arch&&q.isNewer(a)?'!':i+1 }}</span><span class="m"><b class="nm"><span class="cu">{{ a.o.customer }}</span><span class="on">{{ a.o.order }}/{{ a.o.tech||'-' }}</span></b><small>{{ a.o.len }}×{{ a.o.wid }} · план {{ a.o.plan }}<template v-if="a.date"> · {{ dm(a.date) }}</template></small></span><span class="a">{{ fmt(area({len:a.o.len,wid:a.o.wid,fact:a.o.plan})) }} м²</span></button>
- <div v-if="q.open!==a.id" class="tqa"><button v-if="q.has(a.o)" type="button" aria-label="ТК" @click="q.view(a.o)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 17l2-3 2 2 2-4"/></svg></button><button v-if="trash" type="button" aria-label="Вернуть" @click="q.back(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="pri" :aria-label="trash?'В отчёт':arch?'Вернуть на '+dm(q.date):'Добавить в отчёт'" @click="q.add(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" :aria-label="trash?'Удалить навсегда':arch?'Удалить':'В архив'" @click="arch?q.del(a.id):q.stash(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="arch?'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6':'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4'"/></svg></button></div>
+ <div v-if="q.open!==a.id" class="tqa"><button v-if="q.has(a.o)" type="button" aria-label="ТК" @click="q.view(a.o)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 17l2-3 2 2 2-4"/></svg></button><button v-if="trash" type="button" aria-label="Вернуть" @click="q.back(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button v-if="!arch&&q.done(a)" type="button" class="done" disabled aria-label="Добавлено в отчёт"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><button v-else type="button" class="pri" :aria-label="trash?'В отчёт':arch?'Вернуть на '+dm(q.date):'Добавить в отчёт'" @click="q.add(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" :aria-label="trash?'Удалить навсегда':arch?'Удалить':'В архив'" @click="arch?q.del(a.id):q.stash(a.id)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="arch?'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6':'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4'"/></svg></button></div>
  <div v-if="q.open===a.id" class="orx"><dl><dt>Заготовка, мм</dt><dd>{{ a.o.len }} × {{ a.o.wid }}</dd><dt>План, шт</dt><dd>{{ a.o.plan }}</dd><dt>По формату, шт</dt><dd>{{ a.o.nf||'—' }}</dd><dt>Профиль</dt><dd>{{ a.o.pf||'—' }}</dd><dt>Вес заготовки, г</dt><dd>{{ a.o.bw||'—' }}</dd><dt>Сырьё</dt><dd><template v-if="a.o.rm"><span v-for="(l,k) in a.o.rm.split('\\n')" :key="k" class="rl">{{ l }}</span></template><template v-else>—</template></dd></dl>
   <div v-if="!arch&&q.diff(a).length" class="chgb"><b>Отличается от прежнего</b><div v-for="c in q.diff(a)" :key="c.k" class="chr"><span>{{ c.l }}</span><span>{{ c.cur||'—' }} → {{ c.now }}</span></div></div>
   <div class="blv" v-if="q.has(a.o)"><button type="button" class="btn" @click="q.view(a.o)">ТК</button></div>
-  <div class="blv" :class="{tr:trash}"><button v-if="trash" type="button" class="btn" @click="q.back(a.id)">Вернуть</button><button type="button" class="btn pri" @click="q.add(a.id)">{{ trash?'В отчёт':arch?'Вернуть на '+dm(q.date):'Добавить в отчёт' }}</button><button type="button" class="btn" @click="arch?q.del(a.id):q.stash(a.id)">{{ trash?'Удалить навсегда':arch?'Удалить':'В архив' }}</button></div>
+  <div class="blv" :class="{tr:trash}"><button v-if="trash" type="button" class="btn" @click="q.back(a.id)">Вернуть</button><button v-if="!arch&&q.done(a)" type="button" class="btn done" disabled aria-label="Добавлено в отчёт">✓ В отчёте</button><button v-else type="button" class="btn pri" @click="q.add(a.id)">{{ trash?'В отчёт':arch?'Вернуть на '+dm(q.date):'Добавить в отчёт' }}</button><button type="button" class="btn" @click="arch?q.del(a.id):q.stash(a.id)">{{ trash?'Удалить навсегда':arch?'Удалить':'В архив' }}</button></div>
  </div></div></div></div>`};
 
 const App={components:{Pill,TaskRows},
@@ -2637,11 +2654,12 @@ setup(){
  const setPhoto=v=>{prefs.photo=v===true;fabOpen.value=false;savePrefs()};   // «Заказ по фото» выключен: «+» сразу открывает поля, кнопок фото и настроек распознавания нет
  const mem=computed(()=>memBuild(db.reports));
  // погонаж и доля брака по весу за период (v72), по заказам отчётов. Вес произведённого = штуки × вес заготовки (у заказа есть вес или такая же техкарта и размер встречались раньше с весом);
- // в долю входят только заказы с известным весом (брак этих же заказов, кг ÷ вес произведённого, кг); отходы смены не входят, как и в «Доле брака» в штуках
- const wAgg=reps=>{let lm=0,wp=0,wb=0;
-  reps.forEach(r=>r.orders.forEach(o=>{lm+=lmeters(o);let w=num(o.bw);if(!(w>0)){const m=memBw(mem.value,o);if(m&&m.src==='tech')w=num(m.bw)}
-   if(w>0){wp+=num(o.fact)*w/1000;wb+=brk(o)}}));
-  return{lm:r2(lm),wp:r2(wp),wb:r2(wb),pct:wp>0?Math.round(wb/wp*10000)/100:null}};
+ // v73: доля = (брак заказов + отходы смены, кг) ÷ вес произведённого, кг. Рулонные отходы (rw) не входят. В долю идут только заказы с известным весом
+ // (их брак и их вес) и отходы тех смен, у которых есть вес произведённого: смена без веса в знаменателе не участвует, значит и её отходы не считаются
+ const wAgg=reps=>{let lm=0,wp=0,wb=0,ww=0;
+  reps.forEach(r=>{let rp=0;r.orders.forEach(o=>{lm+=lmeters(o);let w=num(o.bw);if(!(w>0)){const m=memBw(mem.value,o);if(m&&m.src==='tech')w=num(m.bw)}
+   if(w>0){rp+=num(o.fact)*w/1000;wb+=brk(o)}});wp+=rp;if(rp>0)ww+=num(r.waste)});
+  return{lm:r2(lm),wp:r2(wp),wb:r2(wb),ww:r2(ww),pct:wp>0?Math.round((wb+ww)/wp*10000)/100:null}};
  const mAgg=computed(()=>wAgg(db.reports.filter(r=>!r.del&&S(r.date).indexOf(monthKey.value)===0)));
  const dAgg=computed(()=>{const d=selDay.value;return wAgg(d?db.reports.filter(r=>!r.del&&r.date===d.date):[])});
  // tech cards the same customer+order had before: chips under the order field (never filled silently: half of such orders have several)
@@ -2773,7 +2791,7 @@ setup(){
  const finSave=()=>{try{const ks=Object.keys(finQ).sort();while(ks.length>7)delete finQ[ks.shift()];localStorage.setItem(FINK,JSON.stringify(finQ))}catch(e){}};
  const finOrd=o=>({customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),fact:S(o.fact),m2:rx(area(o)),brak:rx(brk(o)),rm:S(o.rm),pf:S(o.pf),nf:S(o.nf),unfinished:o.op==='1'});
  const finSum=l=>({m2:rx(l.reduce((s,x)=>s+num(x.m2),0)),orders:l.reduce((s,x)=>s+num(x.ord),0),shifts:l.reduce((s,x)=>s+num(x.sh),0),brak:rx(l.reduce((s,x)=>s+num(x.brak),0))});
- const finAgg=a=>({lm:rx(a.lm),wKg:rx(a.wp),brakPctW:a.pct});   // v72: погонаж, вес произведённого (кг, по заказам с известным весом заготовки), брак в % от этого веса (null - веса нет)
+ const finAgg=a=>({lm:rx(a.lm),wKg:rx(a.wp),wBrakKg:rx(a.wb+a.ww),brakPctW:a.pct});   // v72: погонаж, вес произведённого (кг, по заказам с известным весом заготовки), брак в % от этого веса (null - веса нет)
  const finPack=r=>{const d=S(r.date),mk=d.slice(0,7),dd=db.days.find(x=>x.date===d&&!x.del),ms=days.value.filter(x=>x.date.slice(0,7)===mk&&x.date<=d),pl=db.plans.find(x=>!x.del&&x.month===mk),
    mr=db.reports.filter(x=>!x.del&&S(x.date).slice(0,7)===mk&&S(x.date)<=d);   // день и месяц считаются так же, как лист «За сегодня / За месяц» бланка
   return{v:1,t:now(),date:d,line:S(blank.line),
@@ -2870,7 +2888,7 @@ setup(){
  function toastAct(){const u=undo;undo=null;if(!u)return;const r=db.reports.find(x=>x.id===u.rid&&!x.del);
   if(u.k==='fa'){const o=r&&r.orders.find(x=>x.id===u.id);if(o){Object.assign(o,u.prev);r.u=now();nextTick(()=>Object.assign(AC,u.draft))}hideToast();return}   // отмена ввода факта: заказ снова активный, введённые цифры возвращаются в поля
   if(u.k==='ar'){const a=db.arch.find(x=>x.id===u.aid);if(a){a.del=true;a.u=now()}if(r&&!r.orders.some(x=>x.id===u.o.id)){r.orders.splice(Math.min(u.i,r.orders.length),0,u.o);r.u=now()}hideToast();return}   // отмена «В архив»
-  if(u.k==='ab'){const a=db.arch.find(x=>x.id===u.aid);if(a){if(u.tr){a.del=true;a.tr=u.tr}else a.del=false;a.u=now()}if(r){const j=r.orders.findIndex(x=>x.id===u.nid);if(j>-1){r.orders.splice(j,1);r.u=now()}}hideToast();return}   // отмена «Вернуть из архива»
+  if(u.k==='ab'){const a=db.arch.find(x=>x.id===u.aid);if(a){delete a.ro;if(u.tr){a.del=true;a.tr=u.tr}else a.del=false;a.u=now()}if(r){const j=r.orders.findIndex(x=>x.id===u.nid);if(j>-1){r.orders.splice(j,1);r.u=now()}}hideToast();return}   // отмена «Вернуть из архива»
   if(u.k==='ad'){const a=db.arch.find(x=>x.id===u.aid);if(a){a.del=false;delete a.tr;a.u=now()}hideToast();return}
   if(u.k==='st'){const a=db.arch.find(x=>x.id===u.aid);if(a){a.sh=true;a.u=now()}hideToast();return}   // отмена «В архив» у задания из таблицы
   if(u.k==='da'){u.ids.forEach(id=>{const a=db.arch.find(x=>x.id===id);if(a){a.del=false;delete a.tr;a.u=now()}});hideToast();return}   // отмена «Очистить все» (задания) и «Очистить архив»: запись выходит из корзины обратно
@@ -2884,7 +2902,12 @@ setup(){
 
  // ---- архив: заказы без факта, которые убрали из отчёта (их вводят заранее, а потом переносят на другую дату); достать можно в любой отчёт
  const archL=computed(()=>db.arch.filter(a=>!a.del&&!a.sh).sort((a,b)=>(b.u||0)-(a.u||0)));
- const taskL=computed(()=>db.arch.filter(a=>a.sh&&!a.del&&!a.ad&&(a.id[0]==='b'||a.o.rm||a.o.bh)).map((a,i)=>[a,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date)||y[1]-x[1]).map(x=>x[0]));
+ // v74: список заданий (taskV) включает и добавленные в отчёт; taskL — только ещё не добавленные (число на кнопке и в заголовке, «Добавить все»). Задание считается добавленным, пока заказ ro есть в отчёте; убрали заказ из отчёта — задание снова с «+»
+ const roSet=computed(()=>{const s=new Set();db.reports.forEach(r=>{if(!r.del)r.orders.forEach(o=>s.add(o.id))});return s}),isAdded=a=>!!a.ro&&roSet.value.has(a.ro);
+ const taskV=computed(()=>db.arch.filter(a=>a.sh&&!a.del&&!a.ad&&(a.id[0]==='b'||a.o.rm||a.o.bh)).map((a,i)=>[a,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date)||y[1]-x[1]).map(x=>x[0]));
+ const taskL=computed(()=>taskV.value.filter(a=>!isAdded(a)));
+ const TKDK='gofro-tkday',todayOn=ref(false);try{todayOn.value=localStorage.getItem(TKDK)==='1'}catch(e){}   // переключатель «Только сегодня» в заданиях: помнится на этом устройстве, по умолчанию выключен
+ const setToday=v=>{todayOn.value=!!v;try{localStorage.setItem(TKDK,v?'1':'0')}catch(e){}};
  const archN=computed(()=>archL.value.length);
  const canArch=o=>!!o&&num(o.fact)<=0&&num(o.bq)<=0&&num(o.bkg)<=0;
  const willArch=id=>{const r=cur.value;return canArch(r&&r.orders.find(x=>x.id===id))};
@@ -2895,7 +2918,7 @@ setup(){
   showToast({msg:'Заказ '+nm+' убран в архив',act:'Отменить'},6000);undo={k:'ar',rid:r.id,o,i,aid:a.id};return true}
  function archBack(aid){let r=cur.value;const a=db.arch.find(x=>x.id===aid&&!x.del);if(!a)return;
   if(!r){r={id:uid(),date:viewDate.value,orders:[],u:now()};db.reports.push(r);db.cur=r.id;pend.value=null}
-  const n=Object.assign({id:uid(),fact:'0',bq:'',bkg:'',op:''},a.o);if(n.ti)n.ti=Object.assign({},n.ti);r.orders.push(n);r.u=now();a.del=true;a.u=now();
+  const n=Object.assign({id:uid(),fact:'0',bq:'',bkg:'',op:''},a.o);if(n.ti)n.ti=Object.assign({},n.ti);r.orders.push(n);r.u=now();if(a.sh)a.ro=n.id;else a.del=true;a.u=now();   // v74: задание остаётся в списке (ro — номер добавленного заказа, пока он в отчёте у задания галочка); запись архива, как раньше, уходит из архива
   showToast({msg:'Заказ «'+a.o.customer+' '+a.o.order+'» возвращён в отчёт на '+dm(r.date),act:'Отменить'},5000);undo={k:'ab',rid:r.id,nid:n.id,aid:a.id};
   if(sheet.value==='arch'&&!archN.value)close()}
  function archDel(aid){const a=db.arch.find(x=>x.id===aid&&!x.del);if(!a)return;a.del=true;a.tr=now();a.u=now();
@@ -2904,12 +2927,12 @@ setup(){
  let sn={};try{sn=JSON.parse(localStorage.getItem('gofro-tk-seen'))||{}}catch(e){}
  const seen=reactive(sn),tkOpen=ref(''),isNewer=a=>a.id.endsWith('|r')&&!seen[a.id]&&TQ.diff(a).length>0,   // «!» - только если бланк правда отличается от прежнего (тот же бланк на новую дату — просто новое задание)
  tkAlert=computed(()=>taskL.value.some(isNewer));
- const TQ=reactive({tasks:taskL,arch:archL,open:tkOpen,date:computed(()=>viewDate.value),isNewer,has:o=>blHas(o),view:o=>blView(o),add:id=>archBack(id),del:id=>archDel(id),
+ const TQ=reactive({tasks:taskV,done:isAdded,today:computed(()=>todayOn.value),setToday,arch:archL,open:tkOpen,date:computed(()=>viewDate.value),isNewer,has:o=>blHas(o),view:o=>blView(o),add:id=>archBack(id),del:id=>archDel(id),
   toggle:a=>{tkOpen.value=tkOpen.value===a.id?'':a.id;seen[a.id]=1;try{localStorage.setItem('gofro-tk-seen',JSON.stringify(seen))}catch(e){}},
   stash:id=>{const a=db.arch.find(x=>x.id===id);if(!a)return;delete a.sh;a.u=now();showToast({msg:'Задание «'+a.o.customer+' '+a.o.order+'» убрано в архив',act:'Отменить'},5000);undo={k:'st',aid:id}},
   all:ids=>{const l=taskL.value.filter(a=>!ids||ids.includes(a.id)).reverse();l.forEach(a=>archBack(a.id));say('Добавлено: '+l.length)},
   // «Очистить все» в заданиях: задания в архив не попадают, а уходят в корзину (запись del:true с меткой tr; из таблицы то же задание заново не придёт); «Очистить архив»: всё из архива уходит в корзину. При поиске или фильтре — только найденное. Отменить можно
-  clearAll:ids=>{if(G)return;const l=taskL.value.filter(a=>!ids||ids.includes(a.id));if(!l.length)return;const t=now();l.forEach(a=>{a.del=true;a.tr=t;a.u=t});showToast({msg:'Задания в корзине: '+l.length,act:'Отменить'},7000);undo={k:'da',ids:l.map(a=>a.id)}},
+  clearAll:ids=>{if(G)return;const l=taskV.value.filter(a=>!ids||ids.includes(a.id));if(!l.length)return;const t=now();l.forEach(a=>{a.del=true;a.tr=t;a.u=t});showToast({msg:'Задания в корзине: '+l.length,act:'Отменить'},7000);undo={k:'da',ids:l.map(a=>a.id)}},
   delAll:ids=>{const l=archL.value.filter(a=>!ids||ids.includes(a.id));if(!l.length)return;const t=now();l.forEach(a=>{a.del=true;a.tr=t;a.u=t});showToast({msg:'Архив в корзине: '+l.length,act:'Отменить'},7000);undo={k:'da',ids:l.map(a=>a.id)};if(sheet.value==='arch'&&!archN.value)close()},
   diff:a=>{const p=a.id.split('|'),i=db.arch.indexOf(a),q=db.arch.slice(0,i).reverse().find(x=>{const w=x.id.split('|');return w[0]==='b'&&w[2]===p[2]&&w[3]===p[3]});return q&&a.id.endsWith('|r')?tblDiff(q.o,a.o):[]}});
  const openArch=()=>{show('arch')};
@@ -2924,7 +2947,7 @@ setup(){
  function trToReport(id){if(G)return;const a=trRec(id);if(!a)return;const tr=a.tr;a.del=false;delete a.tr;archBack(id);if(undo&&undo.k==='ab')undo.tr=tr}   // сразу в отчёт; «Отменить» возвращает запись в корзину
  function trForever(ids){if(G)return;const l=(ids?trAll:trCur).value.filter(a=>!ids||ids.includes(a.id));if(!l.length)return;const was=l.map(a=>({id:a.id,tr:a.tr})),t=now();l.forEach(a=>{a.tr=-t;a.u=t});
   showToast({msg:'Удалено из корзины: '+l.length,act:'Отменить'},7000);undo={k:'tp',ids:was}}
- const TRQ=reactive({tasks:[],arch:trCur,open:trOpen,date:computed(()=>viewDate.value),isNewer:()=>false,has:o=>blHas(o),view:o=>blView(o),add:trToReport,del:id=>trForever([id]),back:trBack,backAll:trBackAll,delAll:trForever,
+ const TRQ=reactive({tasks:[],done:()=>false,today:false,setToday:()=>{},arch:trCur,open:trOpen,date:computed(()=>viewDate.value),isNewer:()=>false,has:o=>blHas(o),view:o=>blView(o),add:trToReport,del:id=>trForever([id]),back:trBack,backAll:trBackAll,delAll:trForever,
   toggle:a=>{trOpen.value=trOpen.value===a.id?'':a.id},stash:()=>{},all:()=>{},clearAll:()=>{},diff:()=>[]});
  const openTrash=()=>{if(G)return;closeMenu();trTab.value=trT.value.length||!trA.value.length?'t':'a';show('trash')};
  // однократно при первом запуске v70: удалённые раньше задания и записи архива (del без метки tr) тоже попадают в корзину. Не берём то, что ушло в отчёт или заменено новой версией (такая запись есть среди заказов отчётов или живых записей), и записи, созданные уже убранными (u=1)
@@ -3324,7 +3347,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 72</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 76</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
