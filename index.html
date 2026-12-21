@@ -136,7 +136,6 @@ h2{font-size:20px;margin:18px 0 10px;font-weight:700}
 .pt b,.pt small,.pt>div>em{min-width:0;overflow:hidden;text-overflow:ellipsis}.pt small{white-space:nowrap}.pt small em{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis}
 .by{max-width:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pch b,.pch span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}.bro b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rk .rh b{flex:0 1 auto;min-width:0;max-width:55%;overflow:hidden;text-overflow:ellipsis}.rk small{overflow:hidden;text-overflow:ellipsis}
 .or .m>small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .hint,.mut{overflow-wrap:anywhere}
 .toast .tm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;min-width:0;overflow:hidden;overflow-wrap:anywhere}.toast.act .tm{flex:1 1 auto}
@@ -290,13 +289,9 @@ pre{margin:0 0 12px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 ui-
 :root[data-theme=dark] .pt>div{--ta:13%}
 .pt>div::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--tc)}
 .pt>div.bd{--tc:#e6c53f;grid-column:1/-1}.pt>div.ok{--tc:#3fae8f}
-.mdh{display:flex;align-items:center;justify-content:space-between;gap:10px}.mdh>b{font-size:16px}
-.mdp{flex:none}.mdp button{flex:none;padding:5px clamp(10px,3.4vw,14px);font-size:13px}
-.mdp.pill{gap:0;border-radius:11px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.mdp.pill button{border-radius:8px}.mdp.pill button.on{color:#1a1206;font-weight:700}
-.mdp .drop{border-radius:8px;border:0;background:linear-gradient(180deg,#f0b967,#d8923a);box-shadow:none}
+.mdh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.mdh>b{font-size:16px}
 .mdsw .mg{margin-top:12px}
-@media(max-width:340px){.mdh>b{font-size:15px}.mdp button{padding:5px 9px}}
+@media(max-width:340px){.mdh>b{font-size:15px}}
 .pt>div.w{grid-column:1/-1}
 .pln{container-type:inline-size}
 @container (min-width:420px){.pt{grid-template-columns:repeat(3,minmax(0,1fr))}.pt>div.bd{grid-column:auto}}
@@ -323,9 +318,6 @@ pre{margin:0 0 12px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 ui-
 .bx span{display:flex;justify-content:center;min-width:0;font-size:11px;color:var(--mut)}.bx em{flex:none;font-style:normal;white-space:nowrap}
 .bkey{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mut)}.bkey i{display:block;width:14px;border-top:1px solid var(--ink);opacity:.55}
 .imp .seg{margin:12px 0 10px}.seg{display:flex;gap:8px;margin:16px 0 12px}.seg .btn{flex:1;transition:border-color .3s ease,box-shadow .3s ease}.seg .btn.on{border-color:#d8923a;box-shadow:0 0 0 1px #d8923a inset}
-.rk{margin:0 0 12px}.rk .rh{display:flex;justify-content:space-between;gap:10px;font-size:15px}.rk .rn{min-width:0;overflow-wrap:anywhere;font-weight:500}.rk .rh b{white-space:nowrap}
-.rb{display:block;height:6px;margin:5px 0 3px;border-radius:3px;background:rgba(216,146,58,.18);overflow:hidden}.rb i{display:block;height:100%;border-radius:0 3px 3px 0;background:#d8923a}
-.rk small{display:block;font-size:13px;color:var(--mut)}.nb{white-space:nowrap}
 .inst{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;margin-bottom:12px}.inst span{flex:1;font-size:14px;line-height:1.3}
 .inst .x{background:none;border:0;color:var(--mut);font-size:22px;line-height:1;padding:6px 10px;cursor:pointer}
 .pill{position:relative;display:flex;gap:2px;padding:3px;border-radius:999px}
@@ -707,6 +699,19 @@ html.guest .pe{pointer-events:none;cursor:default}
 .pvl dt{flex:none}.pvl dd.rmd{white-space:normal;min-width:0;overflow-wrap:anywhere}.pvl .rl{display:block}
 .orw.tqw{background:var(--fld);border-radius:16px;margin-bottom:8px}.orw.tqw>.or{background:none}.orw.tqw>.orx{background:none;margin:0;border-top:1px solid var(--edge);border-radius:0}
 .tqa{display:flex;gap:8px;padding:0 10px 10px}.tqa button{flex:1 1 0;min-width:0;height:45px;padding:0;display:grid;place-items:center;color:var(--ink);background:var(--fld);border:1px solid var(--edge);border-radius:11px;cursor:pointer}.tqa button.pri{color:#1a1206;background:linear-gradient(180deg,#f0b967,#d8923a)}
+/* v80: «Месяц» — чип выбранного дня («сбросить») у заголовка «Гофроагрегат», строка «с начала месяца», профили B / E / C под плитками, кнопка «Добавить день» у заголовка «История» */
+.mg span:last-child:nth-child(odd){grid-column:1/-1}   /* плиток нечётное число: последняя занимает всю строку */
+.mdh .mdx{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 12px 0 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.mdx svg{flex:none;color:var(--mut)}
+.mcm{margin:10px 2px 0;font-size:13px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}.mcm b{font-weight:600;color:var(--ink)}
+.pfs{display:grid;grid-template-columns:minmax(min-content,max-content) repeat(3,auto);column-gap:0;align-items:start;margin-top:14px}
+.pfs>*{min-width:0;padding:9px 0 9px 10px;line-height:22px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.pfs>small{padding:0 0 6px 10px;border-top:0;font-size:12px;line-height:1.2;color:var(--mut);text-align:right;white-space:nowrap}.pfs>small:first-child,.pfl{padding-left:0;text-align:left}
+.pfs>b{font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:359px){.pfs{grid-template-columns:min-content repeat(3,auto)}}   /* совсем узкий экран: подпись «без профиля» переносится, числам остаётся место */
+.pfl{font-size:16px;font-weight:700;white-space:nowrap}.pfl.no{font-size:12.5px;line-height:1.15;padding-top:13px;font-weight:500;color:var(--mut);white-space:normal}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:10px}.hh h2{margin:18px 0 10px}
+.btn.hadd{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;margin-top:8px}
 /* v78: связь заказов («Один рулон»): значок-звено рядом с размером на карточках связанных заказов */
 .oc .m small .lk{display:inline-block;vertical-align:-2px;margin-left:6px;color:var(--mut);opacity:.85}
 /* v77: фильтры «Заданий», «Архива» и «Корзины» спрятаны за кнопкой «Фильтр» (значок воронки) рядом с поиском: по нажатию раскрывается панель с «Только сегодня» и кнопками отбора; пока панель закрыта и что-то включено — на кнопке число включённых. Панель сворачивается по высоте (grid 0fr → 1fr), закрытая невидима и недоступна с клавиатуры */
@@ -802,9 +807,8 @@ html.guest .pe{pointer-events:none;cursor:default}
 :root[data-skin][data-theme] .oc.act{border:2px solid var(--acc)}
 :root[data-skin][data-theme] .oc.act .nm .on{color:var(--acc-t)}
 :root[data-skin][data-theme] .oc .blc{background:var(--fld);color:var(--ink);border:0}
-:root[data-skin][data-theme] .pvbar i,:root[data-skin][data-theme] .pm i,:root[data-skin][data-theme] .bar i,:root[data-skin][data-theme] .rb i{background:var(--acc)}
+:root[data-skin][data-theme] .pvbar i,:root[data-skin][data-theme] .pm i,:root[data-skin][data-theme] .bar i{background:var(--acc)}
 :root[data-skin][data-theme] .sgm .th{background:color-mix(in srgb,var(--acc) 26%,transparent);border:1px solid var(--acc)}
-:root[data-skin][data-theme] .mdp .drop{background:var(--acc);border:0}
 :root[data-skin][data-theme] .tgl[aria-checked=true]{background:color-mix(in srgb,var(--acc) 30%,transparent);border-color:var(--acc)}
 :root[data-skin][data-theme] .tgl[aria-checked=true]::after,:root[data-skin][data-theme] .opt .rd::after{background:var(--acc)}
 :root[data-skin][data-theme] .seg .btn.on,:root[data-skin][data-theme] .chip.on,:root[data-skin][data-theme] .opt.on,:root[data-skin][data-theme] .ain:focus{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
@@ -1955,7 +1959,7 @@ const App={components:{Pill,TaskRows},
 setup(){
  const db=reactive(load()),cfg=reactive(Object.assign({url:'',code:'',last:0,gc:'',gct:0},(()=>{try{const c=JSON.parse(localStorage.getItem(KS));if(c&&typeof c==='object')return c}catch(e){}return G&&gTmp?gTmp:{}})()));
  const sync=reactive({busy:false,status:'',msg:''}),toast=reactive({msg:'',show:false,big:false,title:'',rows:[],note:'',act:'',text:''}),armed=ref('');
- const fold=reactive({sett:false,ai:false,cust:false,bk:false}),toggleFold=k=>{fold[k]=!fold[k]};
+ const fold=reactive({sett:false,ai:false,cust:false}),toggleFold=k=>{fold[k]=!fold[k]};
  const tab=ref('rep'),pg=ref('rep'),swn=ref('sw'),dragging=ref(false),scrollEl=ref(null),sheetEl=ref(null),fileEl=ref(null),topHidden=ref(false),upOn=ref(false),menu=ref(false),drwEl=ref(null);
  const sheet=ref(''),open=ref(false),oc=ref(0),calcOpen=ref(false),syncInp=ref('');
  const W=reactive({mode:'new',layout:'one',more:false,ph:null,q:[],qi:0,step:0,id:null,err:'',o:{},auto:{size:null,bw:null,list:[],top:[]},bwTry:false,wk:false}),dateF=reactive({isNew:false,v:'',err:false}),D=reactive({orig:null,date:'',m2:'',ord:'',sh:'',brak:'',err:''});
@@ -2096,13 +2100,19 @@ setup(){
  const docI=computed(()=>Math.max(0,DOCSEG.findIndex(m=>m.v===docMode.value)));
  const setDocs=v=>{blank.docs.rep=v!=='sum';blank.docs.sum=v!=='rep'};
  const mgW=t=>{const L=v=>fmt(v).length;return Math.max(L(t.m2),L(t.brak),L(t.lm||0),4)};
- const mgN=computed(()=>mgW(Object.assign({},mTot.value,{lm:mAgg.value.lm})));
- const dTot=computed(()=>{const d=selDay.value;return d?{m2:num(d.m2),ord:num(d.ord),sh:num(d.sh),brak:num(d.brak)}:null});
- const dgN=computed(()=>dTot.value?mgW(Object.assign({},dTot.value,{lm:dAgg.value.lm})):8);
- // «Гофроагрегат»: месяц и выбранный день одним блоком, переключатель как «Отчёт | Бланк» (кнопки и свайп по блоку)
- const MDT=[{v:'m',t:'Месяц'},{v:'d',t:'День'}],mdTab=ref('m'),mdn=ref('swf');
- watch(mdTab,n=>{mdn.value=n==='d'?'swf':'swb'},{flush:'sync'});
- const dTitle=computed(()=>{const d=selDay.value;return d?(d.date===today()?'Гофроагрегат за сегодня':'Гофроагрегат за '+dayTxt(d.date)):''});
+ // v80: плитки «Гофроагрегат» показывают месяц, а после выбора дня (нажатие в «Истории», на графике, стрелки на графике) - этот день; чип рядом с заголовком («сбросить») возвращает месяц.
+ // tPick - день, выбранный именно для плиток. mSel может быть выставлен и без выбора (после «Закончить отчёт», при открытии вкладки): тогда плитки остаются за месяц
+ const tPick=ref(null);
+ const picked=computed(()=>{const k=tPick.value;return k?mdays.value.find(x=>x.date===k)||null:null});
+ const vTot=computed(()=>{const d=picked.value;return d?{m2:num(d.m2),ord:num(d.ord),sh:num(d.sh),brak:num(d.brak)}:mTot.value});
+ const vReps=computed(()=>{const d=picked.value;return db.reports.filter(r=>!r.del&&(d?r.date===d.date:S(r.date).indexOf(monthKey.value)===0))});
+ const vAgg=computed(()=>picked.value?wAgg(vReps.value):mAgg.value);
+ const vPf=computed(()=>pfAgg(vReps.value));
+ const vgN=computed(()=>mgW(Object.assign({},vTot.value,{lm:vAgg.value.lm})));
+ // «с начала месяца по выбранный день»: чем были итоги месяца на тот день. Не показывается, если совпадает с самим днём (первый день месяца)
+ const upTo=computed(()=>{const d=picked.value;if(!d)return null;const c=cum(d.date),a=wAgg(db.reports.filter(r=>!r.del&&S(r.date).indexOf(monthKey.value)===0&&r.date<=d.date)),
+  o={m2:c.m2,ord:c.ord,brak:c.brak,lm:a.lm};
+  return Math.abs(o.m2-num(d.m2))<.005&&o.ord===num(d.ord)&&Math.abs(o.brak-num(d.brak))<.005&&Math.abs(o.lm-vAgg.value.lm)<.005?null:o});
  // plan of the month (db.plans: {month:'YYYY-MM', m2, u, del}); the pace is counted per shift: shifts = all Mon-Fri days of the month (not calendar days)
  const plan=computed(()=>{const p=db.plans.find(x=>x.month===monthKey.value&&!x.del);return p&&num(p.m2)>0?num(p.m2):0});
  const planI=computed(()=>{const pl=plan.value;if(!pl)return null;
@@ -2135,20 +2145,7 @@ setup(){
   const pct=plan>0?Math.round(today/plan*1000)/10:need<=0?100:0;
   return{pl,month:mk,before,need,left,plan,today,pct,bar:Math.min(100,pct),done,rest:plan===null?need:Math.max(0,plan-today),extra:plan!==null&&today>plan?today-plan:0,weekend:shiftsIn(mk,+d.slice(8),+d.slice(8))===0}});
  function dayPlanEdit(){if(G)return;mMonth.value=viewDate.value.slice(0,7);openPlan()}
- // defects of the month: kg per 1000 m² (all defects + waste, from the days), % of pieces and top lists (from the orders of the reports)
- const bkTab=ref('tech'),chEl=ref(null);
- const bk=computed(()=>{const t=mTot.value,per=t.m2>0?t.brak/t.m2*1000:null,reps=db.reports.filter(r=>!r.del&&r.date.indexOf(monthKey.value)===0);
-  let prod=0,bad=0,wst=0,ob=0;const T=new Map(),C=new Map();
-  const add=(M,k,name,a,b)=>{let g=M.get(k);if(!g)M.set(k,g={name,kg:0,m2:0,n:0});g.kg+=b;g.m2+=a;g.n++};
-  reps.forEach(r=>{wst+=num(r.waste);r.orders.forEach(o=>{const s=num(o.len)*num(o.wid)/1e6,a=s*num(o.fact),b=brk(o),tk=techK(o.tech);if(!(num(o.bkg)>0&&!(num(o.bq)>0))){prod+=a;bad+=s*num(o.bq)}ob+=b;
-   add(T,tk,tk?S(o.tech).trim():'',a,b);add(C,nk(o.customer),S(o.customer).trim()||'—',a,b)})});
-  const top=(M,skip)=>{const l=[...M.values()].filter(g=>g.kg>0&&g!==skip).sort((a,b)=>b.kg-a.kg||b.m2-a.m2).slice(0,5),mx=l.length?l[0].kg:1;
-   return l.map(g=>({name:g.name,kg:r2(g.kg),m2:r2(g.m2),n:g.n,per:g.m2>0?Math.round(g.kg/g.m2*10000)/10:null,w:Math.max(3,g.kg/mx*100)}))};
-  const pk=shiftM(monthKey.value,-1),pt=days.value.filter(x=>x.date.indexOf(pk)===0).reduce((a,x)=>({m2:a.m2+num(x.m2),brak:a.brak+num(x.brak)}),{m2:0,brak:0}),
-   prev=pt.m2>0&&pt.brak>0?pt.brak/pt.m2*1000:null,pr=per==null?null:Math.round(per*10)/10;
-  return{per:pr,pct:prod>0?Math.round(bad/prod*10000)/100:null,ob:r2(ob),wst:r2(wst),prev:prev==null?null:Math.round(prev*10)/10,
-   cmp:prev!=null&&pr!=null?Math.round((pr-prev)/prev*100):null,tech:top(T,T.get('')),cust:top(C),nt:T.get('')&&T.get('').kg>0?{kg:r2(T.get('').kg),n:T.get('').n}:null}});
- const bkList=computed(()=>bkTab.value==='cust'?bk.value.cust:bk.value.tech);
+ const chEl=ref(null);
  // график месяца: сколько произведено по дням (м²); текущий идущий день тоже показан
  const pdCols=computed(()=>{const mk=monthKey.value,mp=new Map(mdays.value.map(d=>[d.date,d]));
   return Array.from({length:dimOf(mk)},(_,i)=>{const dt=mk+'-'+z2(i+1),d=mp.get(dt);return{n:i+1,date:dt,v:d?num(d.m2):0}})});
@@ -2159,16 +2156,16 @@ setup(){
  const pdRead=computed(()=>{const d=selDay.value;if(!d)return'Нет данных';const k=num(d.brak),m=num(d.m2);
   return dayTxt(d.date)+': '+fmt(m)+' м²'+(k>0?' · брак '+fmt(k)+' кг'+(m>0?' ('+fmt(Math.round(k/m*10000)/10)+' на 1000 м²)':''):'')+(d.live?' · идёт':'')});
  function chPick(e){const el=chEl.value;if(!el||!mdays.value.length)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*dimOf(monthKey.value);
-  let b=null,bd=1e9;mdays.value.forEach(d=>{const dd=Math.abs(+d.date.slice(8)-.5-x);if(dd<bd){bd=dd;b=d}});if(b&&mSel.value!==b.date)mSel.value=b.date}
+  let b=null,bd=1e9;mdays.value.forEach(d=>{const dd=Math.abs(+d.date.slice(8)-.5-x);if(dd<bd){bd=dd;b=d}});if(b){tPick.value=b.date;if(mSel.value!==b.date)mSel.value=b.date}}
  const chMove=e=>{if(e.buttons)chPick(e)};
  function bkKey(e){const k=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!k)return;e.preventDefault();
-  const l=mdays.value,i=l.findIndex(d=>selDay.value&&d.date===selDay.value.date),j=Math.min(l.length-1,Math.max(0,i+k));if(l[j])mSel.value=l[j].date}
+  const l=mdays.value,i=l.findIndex(d=>selDay.value&&d.date===selDay.value.date),j=Math.min(l.length-1,Math.max(0,i+k));if(l[j]){mSel.value=l[j].date;tPick.value=l[j].date}}
  const hq=ref('');
  const hRes=computed(()=>{const tk=hTok(hq.value);if(!tk.length)return null;const by=new Map();
   db.reports.forEach(r=>{if(r.del)return;const a=by.get(r.date);if(a)a.push(...r.orders);else by.set(r.date,[...r.orders])});
   return days.value.map(d=>({d,hit:(by.get(d.date)||[]).filter(o=>ordHit(o,tk))})).filter(x=>x.hit.length).sort((a,b)=>b.d.date.localeCompare(a.d.date))});
  const hRows=computed(()=>hRes.value||mdaysDesc.value.map(d=>({d,hit:[]})));
- const shiftMonth=n=>{mMonth.value=shiftM(monthKey.value,n);mSel.value=null};
+ const shiftMonth=n=>{mMonth.value=shiftM(monthKey.value,n);mSel.value=null;tPick.value=null};
  const dayTotals=r=>{const rs=db.reports.filter(x=>!x.del&&x.date===r.date);return{m2:Math.round(rs.reduce((s,x)=>s+repTotal(x),0)*1e6)/1e6,ord:rs.reduce((s,x)=>s+ordN(x),0),brak:rx(rs.reduce((s,x)=>s+repBrak(x),0))}};
  const finState=computed(()=>{const r=cur.value;if(!r)return'';const e=realDays.value.find(x=>x.date===r.date);if(!e)return'new';const t=dayTotals(r);return Math.abs(num(e.m2)-t.m2)<.005&&num(e.ord)===t.ord&&(!e.ba||Math.abs(num(e.brak)-t.brak)<.005)?'ok':'stale'});
  const finLabel=computed(()=>({new:'Закончить отчёт',stale:'Обновить в месячном отчёте',ok:'Сохранено в месячном отчёте ✓'})[finState.value]||'');
@@ -2231,7 +2228,7 @@ setup(){
  const close=()=>{if(open.value&&sheet.value==='lbl')lbSave();if(open.value&&sheet.value==='bv')bkvTok++;if(open.value&&sheet.value==='order'&&W.ph&&!photoKeep&&photoQ.value.length){say('Остальные фото пропущены: '+photoQ.value.length);photoQ.value=[]}const a=document.activeElement;if(a&&a.blur)a.blur();open.value=false;calcOpen.value=false};
  const sw=sheetSwipe(()=>sheetEl.value,()=>open.value,close,v=>{dragging.value=v});
  const cdrag=ref(false),calcEl=ref(null),cw=sheetSwipe(()=>calcEl.value,()=>calcOpen.value,()=>{calcOpen.value=false},v=>{cdrag.value=v},{center:true,skip:'.kp'});
- const onDay=d=>{if(d.slice(0,7)!==monthKey.value){mMonth.value=d.slice(0,7);mSel.value=d;return}if(selDay.value&&selDay.value.date===d)show('dayord');else mSel.value=d};
+ const onDay=d=>{tPick.value=d;if(d.slice(0,7)!==monthKey.value){mMonth.value=d.slice(0,7);mSel.value=d;return}if(selDay.value&&selDay.value.date===d)show('dayord');else mSel.value=d};
  function addCust(n){const l=n.toLowerCase(),c=db.customers.find(x=>x.n.toLowerCase()===l);if(c){if(c.del){c.del=false;c.u=now()}}else db.customers.push({n,u:now()})}
  const delCust=n=>{const c=db.customers.find(x=>x.n===n);if(c){c.del=true;c.u=now()}};
  function exportData(){
@@ -2703,12 +2700,17 @@ setup(){
  // погонаж и доля брака по весу за период (v72), по заказам отчётов. Вес произведённого = штуки × вес заготовки (у заказа есть вес или такая же техкарта и размер встречались раньше с весом);
  // v73: доля = (брак заказов + отходы смены, кг) ÷ вес произведённого, кг. Рулонные отходы (rw) не входят. В долю идут только заказы с известным весом
  // (их брак и их вес) и отходы тех смен, у которых есть вес произведённого: смена без веса в знаменателе не участвует, значит и её отходы не считаются
+ const bwOf=o=>{let w=num(o.bw);if(!(w>0)){const m=memBw(mem.value,o);if(m&&m.src==='tech')w=num(m.bw)}return w};   // вес заготовки заказа, г: свой или по такой же техкарте и размеру из прежних отчётов
  const wAgg=reps=>{let lm=0,wp=0,wb=0,ww=0;
-  reps.forEach(r=>{let rp=0;const le=lmEach(r.orders);r.orders.forEach((o,oi)=>{lm+=le[oi];let w=num(o.bw);if(!(w>0)){const m=memBw(mem.value,o);if(m&&m.src==='tech')w=num(m.bw)}
+  reps.forEach(r=>{let rp=0;const le=lmEach(r.orders);r.orders.forEach((o,oi)=>{lm+=le[oi];const w=bwOf(o);
    if(w>0){rp+=num(o.fact)*w/1000;wb+=brk(o)}});wp+=rp;if(rp>0)ww+=num(r.waste)});
   return{lm:r2(lm),wp:r2(wp),wb:r2(wb),ww:r2(ww),pct:wp>0?Math.round((wb+ww)/wp*10000)/100:null}};
+ // v80: статистика по профилям B / E / C (и «без профиля», если такие заказы есть): м², погонаж (пара «Связь» один раз) и доля брака по весу: брак заказов ÷ вес произведённого
+ // по заказам с известным весом заготовки. Отходы смены (waste) к профилю не относятся и сюда не входят, поэтому проценты по профилям не складываются в общий.
+ const pfAgg=reps=>{const by=new Map([...PROFILES.map(x=>x.v),''].map(v=>[v,{v,m2:0,lm:0,wp:0,wb:0}]));
+  reps.forEach(r=>{const le=lmEach(r.orders);r.orders.forEach((o,oi)=>{const g=by.get(PF(o.pf));g.m2+=area(o);g.lm+=le[oi];const w=bwOf(o);if(w>0){g.wp+=num(o.fact)*w/1000;g.wb+=brk(o)}})});
+  return[...by.values()].filter(g=>g.v||g.m2>0||g.lm>0).map(g=>({v:g.v,m2:r2(g.m2),lm:r2(g.lm),pct:g.wp>0?Math.round(g.wb/g.wp*10000)/100:null}))};
  const mAgg=computed(()=>wAgg(db.reports.filter(r=>!r.del&&S(r.date).indexOf(monthKey.value)===0)));
- const dAgg=computed(()=>{const d=selDay.value;return wAgg(d?db.reports.filter(r=>!r.del&&r.date===d.date):[])});
  // tech cards the same customer+order had before: chips under the order field (never filled silently: half of such orders have several)
  const techChips=computed(()=>W.mode==='new'&&S(W.o.order).trim()?memFind(mem.value,W.o).techs:[]);
  const pickTech=c=>{W.o.tech=c.v;if(W.mode!=='new')return;if(W.layout==='one'){fillSize();fillBwSize();focusK(S(W.o.len).trim()&&S(W.o.wid).trim()?'plan':'len')}else next()};
@@ -2901,14 +2903,13 @@ setup(){
  window.addEventListener('appinstalled',()=>{instOff.value=true;say('Приложение установлено')});
  const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
 
- let tx=0,ty=0,t0=0,tok=false,tmd=false;
- const tStart=e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;t0=Date.now();tmd=!!(e.target.closest&&e.target.closest('.mdsw'));tok=e.touches.length===1&&!open.value&&!calcOpen.value&&!menu.value&&!e.target.closest('.bch,.pvz.big,.ai,.tqs');ptrStart(e)};
+ let tx=0,ty=0,t0=0,tok=false;
+ const tStart=e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;t0=Date.now();tok=e.touches.length===1&&!open.value&&!calcOpen.value&&!menu.value&&!e.target.closest('.bch,.pvz.big,.ai,.tqs');ptrStart(e)};
  // свайп между разделами в порядке панели: Бланк - Задания - Отчёт - Месяц
  const swipeNav=d=>{const L=dnavItems.value,i=L.findIndex(x=>x.v===view.value),j=i+d;if(i<0||j<0||j>=L.length)return;dnav.value=L[j].v};
  const tEnd=e=>{ptrEnd();if(!tok)return;tok=false;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
   if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.7&&Date.now()-t0<900){
-   if(view.value==='mon'&&tmd){if(dx<0)mdTab.value='d';else if(mdTab.value==='d')mdTab.value='m';else swipeNav(-1)}   // над плиткой «Месяц / День» свайп сначала переключает её, а из крайнего положения уходит на соседний раздел
-   else swipeNav(dx<0?1:-1)}};
+   swipeNav(dx<0?1:-1)}};
   const olistEl=ref(null);
  // обновление страницы: в самом начале страницы потянуть вниз (телефон) или нажать кнопку в углу (компьютер)
  const ptrEl=ref(null),ptrBusy=ref(false);let ptr=null;const PTR_HIT=64,PTR_MAX=110;
@@ -3222,13 +3223,13 @@ setup(){
  if(!G){blcReady.then(()=>{if(inb.value)archSnap(inb.value.snap,inb.value.day,false);blSweep(inb.value&&inb.value.snap)});   // при запуске: задания получают номер PDF, и скачивается всё, чего нет на устройстве (из копии таблицы, архива, отчётов)
   addEventListener('online',blKick);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')blKick()})}
  return{dpId,srOpts,lkSet,TQ,TRQ,trTab,trT,trA,trN,openTrash,trBack,trToReport,trForever,taskL,tkAlert,noRm,blHas,blc,blcFmt,blClear,blShare,blNeed,finPack,finSend,finFlush,setBlauto,setTauto,LOOKS,setLook,SKINS,skin,setSkin,snapState,pairTasks,autoAdd,archSnap,nwRuns,isNew,nwHover,nwTap,nwAct,nwFlush,nwAck,openSet,THEME_SEG,G,gSub,gLink,gNew,gOff,guestExit,dnavItems,TNAV,blView,blPdf,blHash,bkv,bkvBox,bkvSc,bkvClose,bkvSave,bkvZoom,bkvTs,bkvTm,bkvTe,inb,inbLeft,inbChg,inbBadge,inbAria,impUpdateOne,inboxPoll,openInbox,impSnap,impOpen,impTab,impGroups,impShown,impSrc,impAddOne,impKeep,ai,aiMsg,aiBusy,AI_ENG,AI_SIZES,aiKeyV,aiModelV,setKey,setModel,setEng,aiPaste,aiTest,aiClearCache,cam,camVideo,camShot,camClose,camGal,camDone,docOn,DOCSEG,docMode,docI,setDocs,blankOutH,nfNum,nfStep,totalLm,liveLm,menuNew,pvFact,pvPct,pvW,menu,drwEl,openMenu,closeMenu,dwStart,dwEnd,flipTheme,swipeNav,fabOn,fabOpen,fabToggle,setPhoto,PHOTO_OPTS,blOf,blOpen,setBlink,blOk,fabCam,fabGal,fabMan,photoGal,photoPick,ocrS,ocrCancel,lbSave,pvId,pvOn,pvBrak,bqN,brkShort,groupsV,onHead,needScroll,scrollAct,scrollActSoon,ddK,ddI,ddLbl,ddTog,ddPick,ddKey,AC,actId,oArea,liveM2,liveBrk,canArch,willArch,loadAct,archOrd,archL,archN,archBack,archDel,openArch,archFromSheet,edArch,onAct,actFw,actBrk,actKgAuto,actArea,actNote,actSave,actEnter,actFocus,mvKey,ctxOl,LB,LBI,LBDI,DDF,lbNoQ,lbSuf,lbFs,ddSt,onLbIn,lbPl,lbZ,lbPrev,lbInfo,openLabel,onLb,lblPrint,db,cfg,sync,toast,armed,tab,fold,toggleFold,foldIn,foldOut,colIn,colOut,dragging,resetScroll,shStart:sw.start,shMove:sw.move,shEnd:e=>sw.end(e,false),shCancel:e=>sw.end(e,true),backStep,isRoot,cwStart:cw.start,cwMove:cw.move,cwEnd:e=>cw.end(e,false),cwCancel:e=>cw.end(e,true),cdrag,calcEl,scrollEl,sheetEl,sheet,open,oc,calcOpen,syncInp,W,dateF,D,mMonth,mSel,
-  reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,mgN,dTot,dgN,dTitle,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,upOn,toTop,upStop,
+  reports,cur,repTotal,total,customers,view,repText,monthTitle,days,realDays,liveDays,mLive,mdays,mdaysDesc,selDay,mTot,tPick,picked,vTot,vAgg,vPf,vgN,upTo,hq,hRes,hRows,shiftMonth,finState,finLabel,finishReport,exportData,pickFile,onFile,fileEl,topHidden,onScroll,upOn,toTop,upStop,
   toastEl,landToday,ptrEl,ptrBusy,ptrMove,ptrCancel,refreshApp,tsStart:ts.start,tsMove:ts.move,tsEnd:e=>ts.end(e,false),tsCancel:e=>ts.end(e,true),lastOrd,unfLeft,isOpen,finAns,WA,wasteOk,ordBrak,wasteSum,curWaste,hideToast,olistEl,drStart:dr.start,drDown:dr.mdown,drMove:dr.move,drEnd:e=>dr.end(e,false),drCancel:e=>dr.end(e,true),onCard,moveOrder,onSwipe,toastAct,toastShare,orderText,copyOrder,pasteOrder,onPaste,copy,sure,show,close,delCust,openDate,dateOk,goDate,renameDate,openReport,delReport,shownSteps,brakNow,totalBrak,brk,nextLabel,sugs,openOrder,next,back,pick,onType,pickTech,techChips,techK,pickSize,sizeChips,sizeNote,delOrder,
   bwNote,fwOn,prefs,setInput,INPUTS,GROUPS,FL,FI,three,oneNew,gOn,gHead,lastK,focusK0,orderTitle,orderCnt,barOn,barPct,onCommit,toggleMore,saveNow,saveMore,factNext,openFacts,pendN,nfN,finishNow,
   openDay,dayOk,delDay,openCalc,applyCalc,K,kVal,kErr,kOk,kIns,kName,kTop,kBig,kHint,kDigit,kDot,kOp,kBack,kClear,kEq,syncKey,syncTitle,syncSub,syncConnect,syncOff,syncNow,showInst,doInstall,offInst,isIos,
-  theme,themePref,setTheme,THEMES,tkcOpen,setTkc,tkcH,tkcFit,pg,nav,swn,PAGES,blank,bZoom,blankPagesH,blankSumH,blankAllH,isPort,blankInfo,wasteIn,rwIn,pdfBusy,blankDo,PROFILES,rmNote,rmRows,setPf,pend,viewDate,nowDay,desk,MDT,mdTab,mdn,dayPlan,dayPlanEdit,DNAV,dnav,mv,hotkey,bigZ,toToday,pickDate,pickOpen,goToDate,pz,pvEl,setZoom,pvStart,pvMove,pvEnd,startReport,onDay,selOrders,
+  theme,themePref,setTheme,THEMES,tkcOpen,setTkc,tkcH,tkcFit,pg,nav,swn,PAGES,blank,bZoom,blankPagesH,blankSumH,blankAllH,isPort,blankInfo,wasteIn,rwIn,pdfBusy,blankDo,PROFILES,rmNote,rmRows,setPf,pend,viewDate,nowDay,desk,dayPlan,dayPlanEdit,DNAV,dnav,mv,hotkey,bigZ,toToday,pickDate,pickOpen,goToDate,pz,pvEl,setZoom,pvStart,pvMove,pvEnd,startReport,onDay,selOrders,
   impText,impDt,impErr,impEl,imp:impParsed,impOrders,impNotes,impDateEff,impM2,dupInfo,openImport,importGo,applyImport,
-  canShare,share,plan,planI,PL,openPlan,planOk,planDel,bk,bkTab,bkList,pdCols,pdAvg,pdY,kfmt,pdRead,chEl,chPick,chMove,bkKey,mAgg,dAgg,wAgg,fmt1,tStart,tEnd,onKey,onFocusIn,STEPS,TABS,fmt,num,dm,dayTxt,area}},
+  canShare,share,plan,planI,PL,openPlan,planOk,planDel,pdCols,pdAvg,pdY,kfmt,pdRead,chEl,chPick,chMove,bkKey,mAgg,wAgg,pfAgg,bwOf,fmt1,tStart,tEnd,onKey,onFocusIn,STEPS,TABS,fmt,num,dm,dayTxt,area}},
 template:`
 <div class="shell" @touchstart.passive="tStart" @touchmove.passive="ptrMove" @touchend.passive="tEnd" @touchcancel.passive="ptrCancel">
  <div class="ptr" ref="ptrEl" :class="{spin:ptrBusy}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg></div>
@@ -3324,20 +3325,14 @@ template:`
     <div class="head"><div class="mn"><button class="btn sm" @click="shiftMonth(-1)" aria-label="Предыдущий месяц">‹</button><h1>{{ monthTitle }}</h1><button class="btn sm" @click="shiftMonth(1)" aria-label="Следующий месяц">›</button></div></div>
      <div class="ca">
      <div class="g mtot mdsw">
-     <div class="mdh"><b>Гофроагрегат</b><Pill class="mdp" :items="MDT" v-model="mdTab"/></div>
-     <Transition :name="mdn" mode="out-in">
-      <div v-if="mdTab==='m'" key="m">
-       <div class="mg" :style="{'--tn':mgN}"><span><b>{{ fmt(mTot.m2) }}</b><small>м²</small></span><span><b>{{ fmt(mTot.ord) }}</b><small>заказов</small></span><span><b>{{ fmt(mTot.brak) }}</b><small>кг брака</small></span><span><b>{{ mAgg.pct===null?'—':fmt1(mAgg.pct) }}</b><small>% по весу</small></span><span><b>{{ mAgg.lm>0?fmt(mAgg.lm):'—' }}</b><small>пог. м</small></span><span><b>{{ fmt(mTot.sh) }}</b><small>смен</small></span></div>
-      </div>
-      <div v-else key="d">
-       <template v-if="selDay">
-        <div class="mg" :style="{'--tn':dgN}"><span><b>{{ fmt(dTot.m2) }}</b><small>м²</small></span><span><b>{{ fmt(dTot.ord) }}</b><small>заказов</small></span><span><b>{{ fmt(dTot.brak) }}</b><small>кг брака</small></span><span><b>{{ dAgg.pct===null?'—':fmt1(dAgg.pct) }}</b><small>% по весу</small></span><span><b>{{ dAgg.lm>0?fmt(dAgg.lm):'—' }}</b><small>пог. м</small></span><span><b>{{ fmt(dTot.sh) }}</b><small>смен</small></span></div>
-       </template>
-       <p v-else class="hint">Нет данных за день</p>
-      </div>
-     </Transition>
+     <div class="mdh"><b>Гофроагрегат</b><button v-if="picked" type="button" class="chip mdx" aria-label="Показать весь месяц" @click="tPick=null"><span>{{ dayTxt(picked.date) }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+     <div class="mg" :style="{'--tn':vgN}"><span><b>{{ fmt(vTot.m2) }}</b><small>м²</small></span><span><b>{{ fmt(vTot.ord) }}</b><small>заказов</small></span><span><b>{{ vAgg.lm>0?fmt(vAgg.lm):'—' }}</b><small>пог. м</small></span><span><b>{{ fmt(vTot.sh) }}</b><small>смен</small></span><span><b>{{ fmt(vTot.brak) }}</b><small>кг брака</small></span></div>
+     <p v-if="upTo" class="mcm"><b>С начала месяца по {{ dayTxt(picked.date) }}:</b> {{ fmt(upTo.m2) }} м² · {{ fmt(upTo.ord) }} зак. · {{ upTo.lm>0?fmt(upTo.lm):'—' }} пог. м · брак {{ fmt(upTo.brak) }} кг</p>
+     <div v-if="mdays.length" class="pfs" role="group" aria-label="По профилям">
+      <small>Профиль</small><small>м²</small><small>пог. м</small><small>брак, %</small>
+      <template v-for="p in vPf" :key="p.v||'-'"><span class="pfl" :class="{no:!p.v}">{{ p.v||'без профиля' }}</span><b>{{ p.m2>0?fmt(Math.round(p.m2)):'—' }}</b><b>{{ p.lm>0?fmt(p.lm):'—' }}</b><b>{{ p.pct===null?'—':fmt1(p.pct) }}</b></template>
+     </div>
     </div>
-    <button v-if="!G" class="btn pri big" @click="openDay()">Добавить день</button>
     <div class="g mtot pln">
      <div class="plh"><b>План на месяц</b><button v-if="!G" type="button" class="pen" @click="openPlan" aria-label="Изменить план на месяц"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div>
      <p v-if="!planI" class="hint plq">План не задан <button v-if="!G" type="button" class="btn sm" @click="openPlan">Задать план</button></p>
@@ -3347,7 +3342,7 @@ template:`
       <div v-if="planI&&planI.fc!==null"><small>Прогноз</small><b>{{ fmt(planI.fc) }} м²</b><em>{{ fmt(planI.fpct) }} % плана</em></div>
       <div v-if="planI&&planI.need!==null"><small>Нужно в смену</small><b>{{ fmt(planI.need) }} м²</b><em v-if="planI.now!==null">сейчас {{ fmt(planI.now) }}</em></div>
       <div v-if="planI"><small>{{ planI.closed?'Смен в месяце':'Осталось смен' }}</small><b>{{ planI.closed?planI.sh:planI.left }}</b><em>{{ planI.closed?'пн–пт':'из '+planI.sh+', пн–пт' }}</em></div>
-      <div v-if="mdays.length" class="bd bd1"><small>Доля брака</small><b>{{ bk.pct===null?'—':fmt(bk.pct)+' %' }}</b><em>в штуках</em></div>
+      <div v-if="mdays.length" class="bd bd1"><small>Доля брака</small><b>{{ mAgg.pct===null?'—':fmt1(mAgg.pct)+' %' }}</b><em>по весу, с отходами</em></div>
      </div>
      <template v-if="mdays.length">
       <div class="pch"><b>Выработка по дням</b><span v-if="pdAvg>0"><i class="avl"></i>в среднем {{ fmt(pdAvg) }} м² в день</span></div>
@@ -3358,19 +3353,11 @@ template:`
       </div>
       <div class="bx" :style="{'--dn':pdCols.length}"><span v-for="c in pdCols" :key="c.n"><em v-if="c.n===1||c.n%5===0">{{ c.n }}</em></span></div>
       <div class="bro" aria-live="polite"><b>{{ pdRead }}</b></div>
-      <button type="button" class="sech sm" :class="{on:fold.bk}" :aria-expanded="fold.bk" @click="toggleFold('bk')"><span>Брак по техкартам и заказчикам</span><i class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></button>
-      <Transition :css="false" @enter="foldIn" @leave="foldOut"><div v-if="fold.bk" class="fold">
-       <div class="seg"><button type="button" class="btn sm" :class="{on:bkTab==='tech'}" @click="bkTab='tech'">Техкарты</button><button type="button" class="btn sm" :class="{on:bkTab==='cust'}" @click="bkTab='cust'">Заказчики</button></div>
-       <div v-for="g in bkList" :key="bkTab+g.name" class="rk"><span class="rh"><span class="rn">{{ g.name }}</span><b>{{ fmt(g.kg) }} кг</b></span><span class="rb"><i :style="{width:g.w+'%'}"></i></span><small><template v-if="g.per!==null"><span class="nb">{{ fmt(g.per) }} кг на 1000 м²</span> · </template><span class="nb">{{ fmt(Math.round(g.m2)) }} м²</span> · <span class="nb">{{ g.n }} зак.</span></small></div>
-       <p v-if="bkTab==='tech'&&bk.nt" class="hint">Без номера техкарты: {{ fmt(bk.nt.kg) }} кг ({{ bk.nt.n }} зак.)</p>
-       <p v-if="!bkList.length&&!(bkTab==='tech'&&bk.nt)" class="hint">В заказах за этот месяц брак в штуках не введён.</p>
-       <p v-if="bk.ob>0||bk.wst>0" class="hint">Брак по заказам {{ fmt(bk.ob) }} кг, отходы {{ fmt(bk.wst) }} кг</p>
-      </div></Transition>
      </template>
     </div>
      </div><div class="cb">
+     <div class="hh"><h2>История</h2><button v-if="!G" type="button" class="btn hadd" aria-label="Добавить день" @click="openDay()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
      <template v-if="days.length">
-     <h2>История</h2>
      <div class="srch"><input type="search" v-model="hq" placeholder="Заказчик, заказ, размер" enterkeyhint="search" autocomplete="off" name="x18" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocapitalize="off" @keydown.enter.prevent="$event.target.blur()"><button v-if="hq" type="button" class="clr" aria-label="Очистить поиск" @click="hq=''">×</button></div>
      <p v-if="hRes&&hRows.length" class="mut hcnt">Найдено дней: {{ hRows.length }}</p>
     </template>
@@ -3403,7 +3390,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 79</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 80</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
