@@ -1553,8 +1553,13 @@ function parseSnapshot(snap,nowD){nowD=nowD||new Date();
 // one order out of free text: own "copy order" format, a line of the report list, or a message
 // "Денеб ООО 1085/574 / 1449×1279. 5200шт / Вес заготовки: 523,5 г"; the plan is read too, weight of one blank is optional
 function parseOne(text){
- const raw=String(text||'').replace(/[   ]/g,' ').replace(/\r/g,'');let bw='';
- const body=raw.replace(/(?<![A-Za-zА-Яа-яЁё])вес(?:\s+(?:одной|1)?\s*(?:заготовки|заготовка|шт))?\s*[:=\-–]?\s*(\d+(?:[.,]\d+)?)(?:\s*(кг|грамм[а-яё]*|гр|г)(?![а-яё]))?/i,(m,n,u)=>{
+ const raw=String(text||'').replace(/[   ]/g,' ').replace(/\r/g,'');let bw='',rm='',pf='',nf='',bh='';
+ // v82: строки «Сырьё: …; …», «Профиль: B», «По формату: 2», «Бланк ТК: номер» из копии заказа читаются до разбора остального текста
+ const body=raw.replace(/^[ \t]*(сырь[её]|профиль|по\s*формату|бланк(?:\s*тк)?)[ \t]*[:=][ \t]*(.*)$/gim,(m,k,v)=>{k=k.toLowerCase();v=v.trim();
+  if(/^сыр/.test(k))rm=v.split(';').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,8).map(x=>x.slice(0,80)).join('\n').toUpperCase();
+  else if(/^проф/.test(k))pf=PF(v);else if(/^по/.test(k))nf=NFM(v);
+  else{const h=v.toLowerCase();if(BL_HASH.test(h))bh=h}
+  return''}).replace(/(?<![A-Za-zА-Яа-яЁё])вес(?:\s+(?:одной|1)?\s*(?:заготовки|заготовка|шт))?\s*[:=\-–]?\s*(\d+(?:[.,]\d+)?)(?:\s*(кг|грамм[а-яё]*|гр|г)(?![а-яё]))?/i,(m,n,u)=>{
   bw=/^кг/i.test(u||'')?String(Math.round(parseFloat(n.replace(',','.'))*1e5)/100).replace('.',','):n;return ' '});
  const lines=body.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x&&!/^(план(?![а-яё])|по\s*факт|произведено|итого|брак)/i.test(x));
  const first=[];let more=false;
@@ -1562,7 +1567,7 @@ function parseOne(text){
   if(m&&first.length&&+m[1]>1){more=true;break}
   first.push(m&&!first.length&&+m[1]===1?m[2]:l)}
  const t=first.map(x=>x.replace(/^[\s.·•]+/,'').trim()).filter(Boolean).join(' '),o=t?impItem(t,true):null;
- return o?{customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,bw,more}:null}
+ return o?{customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:o.plan,bw,rm,pf,nf,bh,more}:null}
 const nk=v=>String(v).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,'');
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m+n;let p=Array.from({length:n+1},(_,j)=>j);
  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
@@ -2208,13 +2213,19 @@ setup(){
   const v=nz(WA.v),rv=nz(WA.rw);if(v===null){WA.err='v';return}if(rv===null){WA.err='rw';return}
   const l=r.orders[r.orders.length-1];
   if(WA.done===false){if(l.op!=='2')l.op='1'}else if(l.op)l.op='';
+  {const pid=partnerOf(r.orders,l),pp=pid&&r.orders.find(q=>q.id===pid);   // v82: связанный заказ отмечается вместе с последним (если по нему тоже остался план), снимается вместе с ним
+   if(pp){if(WA.done===false){if(l.op==='1'&&!pp.op&&num(pp.fact)<num(pp.plan))pp.op='1'}else if(pp.op==='1')pp.op=''}}
   r.waste=v;r.rw=rv;r.u=now();close();doFinish(r);finSend(r)}
  // unfinished last order of an earlier report becomes the first order of a new report: plan = plan - fact
  function carryIn(r){const out=[];if(r.orders.length)return out;
-  const src=[],nid=new Map();db.reports.filter(x=>!x.del&&x.id!==r.id).forEach(x=>x.orders.forEach((o,i)=>{if(o.op==='1'&&isUnf(o))src.push({x,o,i})}));
+  const src=[],nid=new Map();
+  db.reports.filter(x=>!x.del&&x.id!==r.id).forEach(x=>{const own=[];x.orders.forEach((o,i)=>{if(o.op==='1'&&isUnf(o))own.push({x,o,i})});
+   // v82: связанный заказ (второй из рулона) едет вместе с незавершённым, если по нему тоже остался план
+   own.slice().forEach(({o})=>{const pid=partnerOf(x.orders,o),p=pid&&x.orders.find(q=>q.id===pid);if(p&&!own.some(q=>q.o===p)&&p.op!=='2'&&num(p.fact)<num(p.plan))own.push({x,o:p,i:x.orders.indexOf(p)})});
+   src.push(...own)});
   src.sort((a,b)=>a.x.date.localeCompare(b.x.date)||(a.x.u||0)-(b.x.u||0)||a.i-b.i).forEach(({x,o})=>{
     const left=r2(num(o.plan)-num(o.fact));
-    const id=uid();nid.set(o.id,id);r.orders.push({id,customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:String(left),fact:'0',bq:'',bw:'',bkg:'',rm:S(o.rm),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),op:'',...(o.bh?{bh:o.bh}:{})});
+    const id=uid();nid.set(o.id,id);r.orders.push({id,customer:o.customer,order:o.order,tech:o.tech,len:o.len,wid:o.wid,plan:String(left),fact:'0',bq:'',bw:S(o.bw),bkg:'',rm:S(o.rm),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),op:'',...(o.bh?{bh:o.bh}:{})});
     o.op='2';x.u=now();out.push({customer:o.customer,order:o.order,left})});
   src.forEach(({o})=>{const p=nid.get(S(o.sr));if(p&&p!==nid.get(o.id))r.orders.find(q=>q.id===nid.get(o.id)).sr=p});   // v78: оба заказа одного рулона перенесены - связь сохраняется
   if(out.length)r.u=now();return out}
@@ -2765,15 +2776,19 @@ setup(){
  function onType(k,e){W.err='';
   if(k==='rm'&&e&&e.target){const t=e.target,v=t.value,u=v.toUpperCase();if(u!==v){const a=t.selectionStart,b=t.selectionEnd;t.value=u;try{t.setSelectionRange(a,b)}catch(_){}}W.o.rm=u}   // «Сырьё» всегда заглавными; курсор остаётся на месте
   if(k==='len'||k==='wid')W.auto.size=null;else if(k==='bw')W.auto.bw=null;else if(k==='rm')W.auto.rm=null;else if(k==='bq')fillBw()}
- const orderText=o=>{const g=k=>S(o[k]).trim(),bw=g('bw');return g('customer')+' '+g('order')+'/'+(g('tech')||'-')+'\n        '+g('len')+'×'+g('wid')+'. '+g('plan')+'шт'+(bw?'\nВес заготовки: '+bw+' г':'')};
- const copyOrder=()=>copy(orderText(W.o));
+ // v82: в копию заказа входят и сырьё (слои через «;»), профиль, «по формату» и номер бланка ТК: вставка возвращает их в заказ
+ const orderText=o=>{const g=k=>S(o[k]).trim(),bw=g('bw'),rm=S(o.rm).split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean).join('; '),pf=PF(o.pf),nf=NFM(o.nf),bh=BL_HASH.test(S(o.bh))?S(o.bh):'';return g('customer')+' '+g('order')+'/'+(g('tech')||'-')+'\n        '+g('len')+'×'+g('wid')+'. '+g('plan')+'шт'+(bw?'\nВес заготовки: '+bw+' г':'')+(rm?'\nСырьё: '+rm:'')+(pf?'\nПрофиль: '+pf:'')+(nf&&nf!=='1'?'\nПо формату: '+nf:'')+(bh?'\nБланк ТК: '+bh:'')};
+ const copyOrder=()=>{let h='';try{h=blHash(W.o)}catch(e){}copy(orderText(h?Object.assign({},W.o,{bh:h}):W.o))};
  function applyPaste(p){
   const c=canonNames([p.customer],customers.value).get(p.customer)||p.customer;
-  Object.assign(W.o,{customer:c,order:p.order,tech:p.tech,len:p.len,wid:p.wid});Object.assign(W.auto,{size:null,list:[],top:[]});fillRm();if(p.bw){W.o.bw=p.bw;W.auto.bw=null}else fillBwSize();
+  Object.assign(W.o,{customer:c,order:p.order,tech:p.tech,len:p.len,wid:p.wid});Object.assign(W.auto,{size:null,list:[],top:[]});
+  if(p.rm||p.pf||p.nf){W.o.rm=p.rm||'';W.o.pf=p.pf||'';W.o.nf=p.nf||'';W.auto.rm=null}else fillRm();   // v82: сырьё из текста важнее сырья техкарты из памяти
+  if(p.bh)W.o.bh=p.bh;else delete W.o.bh;   // номер бланка ТК: по нему приложение находит PDF
+  if(p.bw){W.o.bw=p.bw;W.auto.bw=null}else fillBwSize();
   W.err='';
   if(W.layout==='six'){const i=STEPS.findIndex(st=>st.f.some(f=>!f.opt&&!S(W.o[f.k]).trim()));W.step=i<0?STEPS.length-1:i}
   else{const m=keysOf(groupsV.value).find(k=>REQ.has(k)&&!S(W.o[k]).trim())||'plan';if(three.value)W.step=groupOf(m);focusK(m)}
-  say('Вставлено: '+c+' '+p.order+'/'+(p.tech||'-')+', '+p.len+'×'+p.wid+(p.bw?', вес '+p.bw+' г':'')+(p.more?'. В тексте несколько заказов, взят первый':''))}
+  say('Вставлено: '+c+' '+p.order+'/'+(p.tech||'-')+', '+p.len+'×'+p.wid+(p.bw?', вес '+p.bw+' г':'')+(p.rm?', сырьё':'')+(p.bh?', бланк ТК':'')+(p.more?'. В тексте несколько заказов, взят первый':''))}
  async function pasteOrder(){let t='';
   try{t=await navigator.clipboard.readText()}catch(e){say('Нет доступа к буферу обмена. Нажмите в поле и вставьте текст долгим нажатием');return}
   if(!open.value||sheet.value!=='order'||W.mode!=='new')return;
@@ -2950,7 +2965,7 @@ setup(){
  function toastAct(){const u=undo;undo=null;if(!u)return;const r=db.reports.find(x=>x.id===u.rid&&!x.del);
   if(u.k==='fa'){const o=r&&r.orders.find(x=>x.id===u.id);if(o){Object.assign(o,u.prev);r.u=now();nextTick(()=>Object.assign(AC,u.draft))}hideToast();return}   // отмена ввода факта: заказ снова активный, введённые цифры возвращаются в поля
   if(u.k==='ar'){const a=db.arch.find(x=>x.id===u.aid);if(a){a.del=true;a.u=now()}if(r&&!r.orders.some(x=>x.id===u.o.id)){r.orders.splice(Math.min(u.i,r.orders.length),0,u.o);r.u=now()}hideToast();return}   // отмена «В архив»
-  if(u.k==='ab'){const a=db.arch.find(x=>x.id===u.aid);if(a){delete a.ro;if(u.tr){a.del=true;a.tr=u.tr}else a.del=false;a.u=now()}if(r){const j=r.orders.findIndex(x=>x.id===u.nid);if(j>-1){unlinkO(r.orders,r.orders[j]);r.orders.splice(j,1);r.u=now()}}hideToast();return}   // отмена «Вернуть из архива»
+  if(u.k==='ab'){const a=db.arch.find(x=>x.id===u.aid);if(a){delete a.ro;if(u.tr){a.del=true;a.tr=u.tr}else a.del=false;a.u=now()}if(u.aid2){const b=db.arch.find(x=>x.id===u.aid2);if(b){delete b.ro;b.u=now()}}if(r)[u.nid,u.nid2].forEach(id=>{const j=id?r.orders.findIndex(x=>x.id===id):-1;if(j>-1){unlinkO(r.orders,r.orders[j]);r.orders.splice(j,1);r.u=now()}});hideToast();return}   // отмена «Вернуть из архива»
   if(u.k==='ad'){const a=db.arch.find(x=>x.id===u.aid);if(a){a.del=false;delete a.tr;a.u=now()}hideToast();return}
   if(u.k==='st'){const a=db.arch.find(x=>x.id===u.aid);if(a){a.sh=true;a.u=now()}hideToast();return}   // отмена «В архив» у задания из таблицы
   if(u.k==='da'){u.ids.forEach(id=>{const a=db.arch.find(x=>x.id===id);if(a){a.del=false;delete a.tr;a.u=now()}});hideToast();return}   // отмена «Очистить все» (задания) и «Очистить архив»: запись выходит из корзины обратно
@@ -2978,10 +2993,21 @@ setup(){
   const a={id:uid(),date:r.date,u:now(),del:false,o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),...(o.bh?{bh:S(o.bh)}:{})}};
   db.arch.push(a);r.orders.splice(i,1);r.u=now();
   showToast({msg:'Заказ '+nm+' убран в архив',act:'Отменить'},6000);undo={k:'ar',rid:r.id,o,i,aid:a.id};return true}
+ // v82: у задания «Стаканы / посуда» есть парное «Посуда / стаканы». Пары собираются по порядку записей одного дня: задание берёт первое следующее подходящее по названию, ещё не занятое парой. Так две пары с одними именами не путаются.
+ // Если парное задание уже в отчёте, его не добавляют второй раз.
+ function taskPair(a){if(!a||!a.sh)return null;
+  const L=taskV.value.filter(t=>t.date===a.date).sort((x,y)=>db.arch.indexOf(x)-db.arch.indexOf(y)),sp=L.map(t=>splitCust(t.o.customer)),used=new Set();
+  for(let i=0;i<L.length;i++){if(used.has(i)||!sp[i].m)continue;
+   for(let j=i+1;j<L.length;j++){if(used.has(j)||!sp[j].m||!nmEq(sp[j].n,sp[i].m)||!nmEq(sp[i].n,sp[j].m))continue;
+    used.add(i);used.add(j);if(L[i]===a||L[j]===a){const q=L[L[i]===a?j:i];return isAdded(q)?null:q}break}}
+  return null}
  function archBack(aid){let r=cur.value;const a=db.arch.find(x=>x.id===aid&&!x.del);if(!a)return;
   if(!r){r={id:uid(),date:viewDate.value,orders:[],u:now()};db.reports.push(r);db.cur=r.id;pend.value=null}
-  const n=Object.assign({id:uid(),fact:'0',bq:'',bkg:'',op:''},a.o);if(n.ti)n.ti=Object.assign({},n.ti);const sp=splitCust(n.customer);n.customer=sp.n;if(sp.m)n.mt=sp.m;r.orders.push(n);pairUp(r.orders,n);r.u=now();if(a.sh)a.ro=n.id;else a.del=true;a.u=now();   // v74: задание остаётся в списке (ro — номер добавленного заказа, пока он в отчёте у задания галочка); запись архива, как раньше, уходит из архива
-  showToast({msg:'Заказ «'+a.o.customer+' '+a.o.order+'» возвращён в отчёт на '+dm(r.date),act:'Отменить'},5000);undo={k:'ab',rid:r.id,nid:n.id,aid:a.id};
+  const add=t=>{const n=Object.assign({id:uid(),fact:'0',bq:'',bkg:'',op:''},t.o);if(n.ti)n.ti=Object.assign({},n.ti);const sp=splitCust(n.customer);n.customer=sp.n;if(sp.m)n.mt=sp.m;r.orders.push(n);if(t.sh)t.ro=n.id;else t.del=true;t.u=now();return n};   // v74: задание остаётся в списке (ro — номер добавленного заказа, пока он в отчёте у задания галочка); запись архива, как раньше, уходит из архива
+  const n=add(a);pairUp(r.orders,n);let b=null,n2=null;
+  if(!partnerOf(r.orders,n)){b=taskPair(a);if(b){n2=add(b);linkO(r.orders,n,n2)}}   // v82: пары в отчёте ещё нет - второе задание пары приходит само, и они связываются
+  r.u=now();
+  showToast({msg:n2?'Пара «'+n.customer+' '+n.order+'» и «'+n2.customer+' '+n2.order+'» возвращена в отчёт на '+dm(r.date):'Заказ «'+a.o.customer+' '+a.o.order+'» возвращён в отчёт на '+dm(r.date),act:'Отменить'},5000);undo={k:'ab',rid:r.id,nid:n.id,aid:a.id,...(n2?{nid2:n2.id,aid2:b.id}:{})};
   if(sheet.value==='arch'&&!archN.value)close()}
  function archDel(aid){const a=db.arch.find(x=>x.id===aid&&!x.del);if(!a)return;a.del=true;a.tr=now();a.u=now();
   showToast({msg:'Заказ «'+a.o.customer+' '+a.o.order+'» в корзине',act:'Отменить'},5000);undo={k:'ad',aid};
@@ -3426,7 +3452,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 81</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 82</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
