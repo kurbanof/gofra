@@ -889,7 +889,10 @@ const lmEach=orders=>{const ix=new Map(orders.map((o,i)=>[o.id,i])),nb=orders.ma
 const lmSum=orders=>lmEach(orders).reduce((t,v)=>t+v,0);
 const lkIds=orders=>{const ix=new Map(orders.map((o,i)=>[o.id,i])),out=new Set();orders.forEach((o,i)=>{const j=ix.get(S(o.sr));if(j!==undefined&&j!==i){out.add(o.id);out.add(orders[j].id)}});return out};
 // «Стаканы / посуда»: первое имя - заказчик этого задания, второе - имя пары (следом идёт задание «Посуда / стакан»). В заказе остаётся одно имя, второе запоминается в «mt» - по нему ищется пара
-const splitCust=v=>{const s=S(v).trim().replace(/\s+/g,' '),i=s.indexOf('/');if(i<0)return{n:s,m:''};const a=s.slice(0,i).trim(),b=s.slice(i+1).split('/')[0].trim();return a&&b?{n:a,m:b}:{n:s,m:''}};
+// v83: в бланках технолога пара записана через обратную косую («Магомедова … \ Мурзаев …»): она значит то же, что «/»
+const PAIRSEP=/[\/\\]/;
+const slashN=v=>S(v).replace(/\s*\\\s*/g,' / ').trim();   // «A \ B» → «A / B»
+const splitCust=v=>{const s=S(v).trim().replace(/\s+/g,' '),i=s.search(PAIRSEP);if(i<0)return{n:s,m:''};const a=s.slice(0,i).trim(),b=s.slice(i+1).split(PAIRSEP)[0].trim();return a&&b?{n:a,m:b}:{n:s,m:''}};
 const nmN=v=>S(v).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 const nmEq=(a,b)=>{a=nmN(a);b=nmN(b);if(!a||!b)return false;if(a===b)return true;if(a.indexOf(' ')>-1||b.indexOf(' ')>-1)return false;const n=Math.min(a.length,b.length);let k=0;while(k<n&&a[k]===b[k])k++;return n>=5&&k>=n-1&&Math.abs(a.length-b.length)<=2};   // «стакан» = «стаканы»: окончание слова может отличаться
 const partnerOf=(L,o)=>{const id=S(o.sr);if(id&&id!==o.id&&L.some(x=>x.id===id))return id;const x=L.find(y=>y!==o&&S(y.sr)===o.id);return x?x.id:''};
@@ -1190,7 +1193,7 @@ function ocrOrder(p,known){
  const f=k=>p.fields[k]?S(p.fields[k].v):'',sc=k=>p.fields[k]?p.fields[k].s:0,o=blankO(),warn=[];
  let cu=f('customer').trim();
  if(cu){const n=nk(cu);let best='',bs=0;for(const c of known||[]){const s=OCR.sim(nk(c),n);if(s>bs){bs=s;best=c}}if(bs>=.84)cu=best}   // «ТПК Мастерпак» → как уже записано в списке заказчиков
- o.customer=cu;o.order=f('order');o.tech=f('tk');
+ o.customer=slashN(cu);o.order=f('order');o.tech=f('tk');
  const z=f('size').split('×');o.len=z[0]||'';o.wid=z[1]||'';o.plan=f('plan');
  const m=parseFloat(f('mass'));if(m>0&&m<100)o.bw=String(Math.round(m*1000));   // «Масса заготовки, кг» → вес заготовки, г
  {const n=parseInt(f('nfmt'),10);if(n>=1&&n<=99)o.nf=String(n)}   // заготовок по формату (из рулона поперёк): по нему считается погонаж
@@ -1332,7 +1335,7 @@ const fixCust=c=>{if(typeof c==='string')c={n:c,u:0};if(!c||typeof c!=='object')
 const PM=/^\d{4}-\d{2}$/;
 const fixPlan=x=>x&&typeof x==='object'&&PM.test(S(x.month))&&num(x.m2)>0?Object.assign({},x,{month:S(x.month),m2:S(x.m2),u:+x.u||0}):null;
 const cleanPlan=x=>x&&typeof x==='object'&&PM.test(S(x.month))&&num(x.m2)>0?{month:S(x.month),m2:S(x.m2),u:+x.u||0}:null;
-const fixArch=a=>{if(!a||typeof a!=='object'||!S(a.id)||!a.o||typeof a.o!=='object')return null;const o=a.o;return{id:S(a.id),date:D10.test(S(a.date))?S(a.date):'',u:+a.u||0,del:a.del===true,...(a.del===true&&isFinite(+a.tr)&&+a.tr!==0?{tr:+a.tr}:{}),...(a.sh===true?{sh:true}:{}),...(a.sh===true&&S(a.ro)?{ro:S(a.ro)}:{}),...(a.sh===true&&D10.test(S(a.sd))?{sd:S(a.sd)}:{}),...(a.sh===true&&a.ad===true?{ad:true}:{}),o:{customer:S(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),...(o.ti&&typeof o.ti==='object'?{ti:fixTi(o.ti)}:{}),...fixBh(o)}}};   // архив заказов: заказы без факта, убранные из отчёта (db.arch)
+const fixArch=a=>{if(!a||typeof a!=='object'||!S(a.id)||!a.o||typeof a.o!=='object')return null;const o=a.o;return{id:S(a.id),date:D10.test(S(a.date))?S(a.date):'',u:+a.u||0,del:a.del===true,...(a.del===true&&isFinite(+a.tr)&&+a.tr!==0?{tr:+a.tr}:{}),...(a.sh===true?{sh:true}:{}),...(a.sh===true&&S(a.ro)?{ro:S(a.ro)}:{}),...(a.sh===true&&D10.test(S(a.sd))?{sd:S(a.sd)}:{}),...(a.sh===true&&a.ad===true?{ad:true}:{}),o:{customer:slashN(o.customer),order:S(o.order),tech:S(o.tech),len:S(o.len),wid:S(o.wid),plan:S(o.plan),bw:S(o.bw),rm:S(o.rm).toUpperCase(),pf:PF(o.pf),nf:NFM(o.nf),pt:PTM(o.pt),...(o.ti&&typeof o.ti==='object'?{ti:fixTi(o.ti)}:{}),...fixBh(o)}}};   // архив заказов: заказы без факта, убранные из отчёта (db.arch)
 // «ti» у заказа из таблицы: значения таблицы на момент добавления. По ним видно, что технолог изменил в таблице уже после, и это не путается с правками в приложении (остаток при переносе, ручные поправки)
 const TI_L={plan:'План',len:'Длина',wid:'Ширина',rm:'Сырьё',pf:'Профиль',nf:'По формату',bw:'Вес заготовки'};
 const tiNum=v=>{const s=S(v).trim().replace(',','.');return s!==''&&isFinite(+s)?String(+s):s};
@@ -1439,7 +1442,8 @@ function blBlock(rows){
  const nextVal=h=>h?S(h.r.slice(h.j+1).find(x=>x)||''):'';
  const c1=cell(/^заказчик\s*:?\s*(.*)$/i);if(c1)F.customer=(c1.m[1]||nextVal(c1)).trim();
  const c2=cell(/заяв\w*\.?\s*[№N#]?\s*([0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я\-\/]*)/i);if(c2)F.order=c2.m[1];
- const c3=cell(/^т[кk]\s*[№N#:]?\s*([0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я\-]*)\s*$/i);if(c3)F.tk=c3.m[1].toUpperCase();else{const c=cell(/^т[кk]\s*[№N#:]?$/i);if(c)F.tk=nextVal(c).replace(/\s+/g,'').toUpperCase()}
+ // v83: у пары в бланке два номера через «\» («ТК 1041 \ 1075»): у этого заказа первый
+ const c3=cell(/^т[кk]\s*[№N#:]?\s*([0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я\-]*)(?:\s*[\\\/]\s*[0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я\-]*)*\s*$/i);if(c3)F.tk=c3.m[1].toUpperCase();else{const c=cell(/^т[кk]\s*[№N#:]?$/i);if(c)F.tk=((/^\s*([0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я\-]*)/.exec(nextVal(c))||[])[1]||'').toUpperCase()}
  const c4=cell(/дата\s+смены\s*:?\s*(\d{1,2}\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{2,4})/i);if(c4)F.date=c4.m[1];
  for(const r of rows){
   const hits=[];r.forEach((x,j)=>{const k=blNorm(x);if(!k)return;for(const [n,re] of BL_LAB)if(re.test(k)){hits.push({n,j});break}});
@@ -1497,10 +1501,14 @@ let pdfLib=null;
 function pdfLoad(){if(pdfLib)return pdfLib;
  pdfLib=(async()=>{if(!window.pdfjsLib){for(const u of PDFJS){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc=u.replace('pdf.min.js','pdf.worker.min.js');break}}catch(e){}}}
   if(!window.pdfjsLib)throw new Error('pdf.js');return window.pdfjsLib})().catch(e=>{pdfLib=null;throw e});return pdfLib}
+// страница без единой тёмной точки (прозрачная тоже считается пустой): проверяется полосами по 64 строки, на первой же точке останавливается
+const cvBlank=c=>{try{const x=c.getContext('2d'),w=c.width,h=c.height;for(let y=0;y<h;y+=64){const d=x.getImageData(0,y,w,Math.min(64,h-y)).data;for(let i=0;i<d.length;i+=4)if(d[i+3]>8&&(d[i]<246||d[i+1]<246||d[i+2]<246))return false}return true}catch(e){return false}};
 // все страницы PDF (бланк обычно одна) в холсты внутри box; ширина холста 2000 точек - хватает, чтобы мелкий текст читался при увеличении
 async function pdfRender(box,bytes){if(!box)throw new Error('box');const lib=await pdfLoad(),doc=await lib.getDocument({data:bytes.slice()}).promise;box.textContent='';
  try{for(let i=1;i<=Math.min(doc.numPages,4);i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:2000/v0.width}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
-   await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;box.appendChild(c)}}finally{try{doc.destroy()}catch(e){}}
+   await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+   if(i>1&&cvBlank(c))continue;   // v83: пустой лист в конце PDF (бывает второй, совсем белый) не показывается
+   box.appendChild(c)}}finally{try{doc.destroy()}catch(e){}}
  return doc.numPages}
 function parseTable(text,nowD){return parseTableRows(tsvRows(text),nowD)}
 function parseTableRows(rows,nowD){nowD=nowD||new Date();
@@ -1517,12 +1525,12 @@ function parseTableRows(rows,nowD){nowD=nowD||new Date();
  const g=(r,n)=>n in col?S(r[col[n]]):'';
  let n=0;
  for(const r of rows.slice(hi+1)){if(!r.some(x=>x))continue;
-  const ord=tblStr(g(r,'order')),len=tblNum(g(r,'len')),wid=tblNum(g(r,'wid')),plan=tblNum(g(r,'plan'));
+  const ord=tblStr(g(r,'order')).split('\\')[0],len=tblNum(g(r,'len')),wid=tblNum(g(r,'wid')),plan=tblNum(g(r,'plan'));
   if(!/\d/.test(ord)||!/^[0-9A-Za-zА-Яа-я\-\/]+$/.test(ord))continue;       // «Итого», служебные строки, пустые номера
   n++;
   if(!(len>0&&wid>0&&plan>0)){R.bad.push({n,raw:r.filter(x=>x).join(' ').slice(0,70)});continue}
-  const cu=g(r,'customer').replace(/\s+/g,' ');if(!cu){R.bad.push({n,raw:r.filter(x=>x).join(' ').slice(0,70)});continue}
-  const tk=tblStr(g(r,'tech')).toUpperCase(),nf=tblNf(len,wid,plan,tblNum(g(r,'pm')),tblNum(g(r,'fmt')));
+  const cu=slashN(g(r,'customer').replace(/\s+/g,' '));if(!cu){R.bad.push({n,raw:r.filter(x=>x).join(' ').slice(0,70)});continue}
+  const tk=tblStr(g(r,'tech')).split('\\')[0].toUpperCase(),nf=tblNf(len,wid,plan,tblNum(g(r,'pm')),tblNum(g(r,'fmt')));
   if(nf.diff)R.tnotes.push('№'+n+': заготовок по формату по п.м. — '+nf.diff.a+', по формату — '+nf.diff.b+'; взято '+nf.diff.a+'.');
   R.items.push({n,customer:cu,order:ord,tech:/^[-–—]+$/.test(tk)?'':tk,len:tblStr(g(r,'len')),wid:tblStr(g(r,'wid')),plan:String(plan),fact:'',
    pf:tblPf(g(r,'prof'),g(r,'prod')),nf:nf.nf,pt:PTM(g(r,'part')),src:'tbl'})}
@@ -3452,7 +3460,7 @@ template:`
  <Transition name="ocr"><div v-if="ocrS.on" class="ocrp" role="alertdialog" aria-live="polite" aria-label="Распознавание заказа"><div class="ocrc g"><b>Распознаю заказ</b><span v-if="ocrS.n>1" class="dim"> · фото {{ ocrS.k }} из {{ ocrS.n }}</span><div class="bar"><i :style="{transform:'scaleX('+Math.max(.04,Math.min(1,ocrS.p))+')'}"></i></div><p class="mut">{{ ocrS.msg }}</p><button type="button" class="btn" @click="ocrCancel">Отмена</button></div></div></Transition>
  <div class="scrim" :class="{open:menu}" @click="closeMenu"></div>
  <aside class="drw" :class="{open:menu}" ref="drwEl" role="dialog" aria-modal="true" aria-label="Меню" :aria-hidden="!menu" tabindex="-1" @touchstart.passive="dwStart" @touchend.passive="dwEnd">
-  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 82</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
+  <div class="dwh"><span class="vw"><b>Меню</b><small class="vern">версия 83</small></span><span class="dwa"><button type="button" class="g dwx" aria-label="Настройки" @click="openSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="g dwx" aria-label="Закрыть" @click="closeMenu">×</button></span></div>
   <div class="dwb">
     <div v-if="G" class="blk">
     <h2>Просмотр</h2>
@@ -3631,7 +3639,7 @@ template:`
      </template>
   <template v-else-if="sheet==='bv'">
    <div class="top2"><span></span><b>Бланк {{ bkv.title }}</b><button type="button" class="ghost cx" aria-label="Закрыть" @click="bkvClose"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-   <div class="bvt"><button type="button" class="btn sm" aria-label="Уменьшить" :disabled="bkv.z<=1" @click="bkvZoom(-.5)">−</button><button type="button" class="btn sm bvf" @click="bkvZoom(0)">{{ Math.round(bkv.z*100) }} %</button><button type="button" class="btn sm" aria-label="Увеличить" :disabled="bkv.z>=5" @click="bkvZoom(.5)">+</button><span class="sp"></span><button v-if="bkv.has" type="button" class="btn sm" @click="bkvSave">Скачать</button><button v-if="blOk" type="button" class="btn sm" @click="blOpen(bkv.o)">В Google</button></div>
+   <div class="bvt"><button type="button" class="btn sm" aria-label="Уменьшить" :disabled="bkv.z<=1" @click="bkvZoom(-.5)">−</button><button type="button" class="btn sm bvf" @click="bkvZoom(0)">{{ Math.round(bkv.z*100) }} %</button><button type="button" class="btn sm" aria-label="Увеличить" :disabled="bkv.z>=5" @click="bkvZoom(.5)">+</button><span class="sp"></span><button v-if="bkv.has" type="button" class="btn sm" @click="bkvSave">Скачать</button></div>
    <div class="bvs" ref="bkvSc" data-noswipe @touchstart.passive="bkvTs" @touchmove="bkvTm" @touchend.passive="bkvTe" @touchcancel.passive="bkvTe"><div class="bvc" ref="bkvBox" :style="{width:(bkv.z*100)+'%'}"></div><p v-if="bkv.busy" class="bvm">Загружаю бланк…</p><p v-else-if="bkv.err" class="bvm bad">{{ bkv.err }}</p></div>
   </template>
   <template v-else-if="sheet==='nofact'">
